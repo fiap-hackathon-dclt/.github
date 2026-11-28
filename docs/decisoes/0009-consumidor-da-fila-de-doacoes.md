@@ -1,6 +1,8 @@
 # 0009 — Um consumidor da fila de doações, para o tracing atravessar microsserviços
 
-**Status:** aceita · **Domínio:** Observabilidade · Serviços · **Validação:** não validada · **Data:** 27/11/2026 · **Fase:** 5
+**Status:** aceita, exceto no que o consumidor faz com cada evento, superado pela 0010 · **Domínio:** Observabilidade · Serviços · **Validação:** não validada · **Data:** 27/11/2026 · **Fase:** 5
+
+> **28/11/2026 — superada em parte pela [0010](0010-consumidor-soma-arrecadacao-por-causa.md).** Caiu: notificar a ONG e marcar a doação como suspeita. Continua valendo: existir um consumidor da fila de doações, ele consultar o `ngo-service`, o contexto do trace viajar nos atributos da mensagem e o caminho crítico da doação não mudar.
 
 ## Contexto
 
