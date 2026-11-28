@@ -53,6 +53,9 @@ A implementação entra na frente de observabilidade.
 - O contrato do evento: tipo, versão e atributos da mensagem
 - Escalonamento por KEDA, *dead-letter queue* e indicador de idade da fila: cada um, se for feito, é decisão própria
 
+  > 28/11/2026 — o KEDA entrou na plataforma pela [0020](0020-keda-na-plataforma.md). Se e como ele escala o consumidor fica para o rightsizing. A *dead-letter queue* e o indicador de idade da fila continuam em aberto.
+
+
 ## Onde aprofundar
 
 O fluxo da doação no board de estudo do Miro, e o [desafio 0004](../desafios/0004-erro-do-banco-some-do-log.md) para o comportamento atual do `donation-service`.

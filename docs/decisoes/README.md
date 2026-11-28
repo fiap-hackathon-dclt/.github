@@ -54,12 +54,14 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0001](0001-servicos-juntos-plataforma-separada.md) | Serviços juntos exigem CI por subdiretório e filtro de caminho por serviço | aceita, exceto no `.github` |
 | [0002](0002-base-do-togglemaster-copiada-para-a-org.md) | Os workflows do ToggleMaster são copiados e adaptados aqui, por tag nova | aceita |
 | [0005](0005-imagens-minimas-com-cache.md) | O build da imagem no CI ganha cache de camadas por serviço | aceita |
+| [0019](0019-relatorios-no-s3-importados-pelo-keda.md) | A esteira grava os relatórios dos scanners no S3, só no push para a `main`, sem bloquear | aceita |
 
 ### GitOps
 
 | # | Decisão | Status |
 |---|---|---|
 | [0001](0001-servicos-juntos-plataforma-separada.md) | O estado desejado do cluster tem repositório próprio, e o CD escreve nele | aceita, exceto no `.github` |
+| [0018](0018-defectdojo-no-eks-pelo-argo-cd.md) | O DefectDojo entra pelo chart oficial, gerido pelo Argo CD | aceita |
 
 ### Documentação
 
@@ -82,6 +84,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0012](0012-totais-do-consumidor-no-dynamodb.md) | Sob demanda: custo quase zero com a tabela parada, sem outra instância paga 24 horas por dia | aceita, exceto no modelo da causa e do marcador |
 | [0013](0013-valor-gravado-no-evento-e-causas-conhecidas-na-metrica.md) | O rótulo da métrica aceita só causas conhecidas: entrada não autenticada não cria séries cobradas | aceita |
 | [0016](0016-ranking-le-so-o-dia-e-marcador-expira.md) | O ranking lê uma partição, não a tabela inteira; o TTL apaga os marcadores sem custo | aceita |
+| [0020](0020-keda-na-plataforma.md) | O importador do DefectDojo é um ScaledJob: zero pods enquanto ninguém roda a esteira | aceita |
 
 ### IaC
 
@@ -90,6 +93,8 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0002](0002-base-do-togglemaster-copiada-para-a-org.md) | Os módulos do ToggleMaster são copiados para a org, consumidos sempre por tag | aceita |
 | [0003](0003-dr-em-warm-standby-em-outra-regiao.md) | A região é parâmetro desde o primeiro módulo; estado da região secundária independente | aceita |
 | [0012](0012-totais-do-consumidor-no-dynamodb.md) | Uma tabela pelo módulo `dynamodb`, sob demanda, acessada pelo papel IAM do pod, sem senha | aceita, exceto no modelo da causa e do marcador |
+| [0019](0019-relatorios-no-s3-importados-pelo-keda.md) | O bucket de relatórios e a fila de notificação ficam no stage de infra; o bucket tem `force_destroy` | aceita |
+| [0020](0020-keda-na-plataforma.md) | O KEDA entra na plataforma; o operador tem papel IAM próprio, só para ler o tamanho da fila | aceita |
 
 ### Observabilidade
 
@@ -107,6 +112,8 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | # | Decisão | Status |
 |---|---|---|
 | [0007](0007-imagem-base-por-tag-e-digest.md) | O digest torna a base imutável: tag reapontada na origem não chega ao build | aceita |
+| [0018](0018-defectdojo-no-eks-pelo-argo-cd.md) | O DefectDojo é o destino dos achados que não bloqueiam; o gate continua na esteira | aceita |
+| [0019](0019-relatorios-no-s3-importados-pelo-keda.md) | Nada fica exposto: a esteira grava no S3, o cluster importa, e a interface só abre por port-forward | aceita |
 
 ### Serviços
 
@@ -150,6 +157,9 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0015](0015-processamento-filho-do-trace-da-doacao.md) | O processamento de cada mensagem é filho do trace da doação, com link | 28/11 |
 | [0016](0016-ranking-le-so-o-dia-e-marcador-expira.md) | O ranking lê só o dia: chave da causa invertida e marcador com expiração | 28/11 |
 | [0017](0017-analytics-se-declara-doente-quando-o-laco-para.md) | O analytics-service se declara doente quando o laço para, e a fila faz o retry | 28/11 |
+| [0018](0018-defectdojo-no-eks-pelo-argo-cd.md) | DefectDojo no EKS, pelo Argo CD, como destino dos achados que não bloqueiam | 28/11 |
+| [0019](0019-relatorios-no-s3-importados-pelo-keda.md) | Relatórios dos scanners no S3, importados no DefectDojo por um Job do KEDA | 28/11 |
+| [0020](0020-keda-na-plataforma.md) | KEDA na plataforma, começando pelo importador do DefectDojo | 28/11 |
 
 ---
 
