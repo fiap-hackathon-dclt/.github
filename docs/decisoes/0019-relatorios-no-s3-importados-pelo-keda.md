@@ -1,6 +1,8 @@
 # 0019 — Relatórios dos scanners no S3, importados no DefectDojo por um Job do KEDA
 
-**Status:** aceita · **Domínio:** Segurança · CI/CD · IaC · **Validação:** não validada · **Data:** 28/11/2026 · **Fase:** 5
+**Status:** aceita, exceto no caminho dos relatórios, superado pela 0022 · **Domínio:** Segurança · CI/CD · IaC · **Validação:** não validada · **Data:** 28/11/2026 · **Fase:** 5
+
+> **28/11/2026 — superada em parte pela [0022](0022-relatorios-antes-dos-gates-e-produto-por-servico.md).** Caiu: o caminho `<repositório>/<commit>/<ferramenta>.json`, que passa a ter o serviço. Continua valendo: nada exposto, a esteira grava no S3, o KEDA importa, e o bucket e a fila ficam no stage de infra.
 
 ## Contexto
 

@@ -1,6 +1,8 @@
 # 0018 — DefectDojo no EKS, pelo Argo CD, como destino dos achados que não bloqueiam
 
-**Status:** aceita · **Domínio:** Segurança · GitOps · **Data:** 28/11/2026 · **Fase:** 5
+**Status:** aceita, exceto no produto por repositório, superado pela 0022 · **Domínio:** Segurança · GitOps · **Data:** 28/11/2026 · **Fase:** 5
+
+> **28/11/2026 — superada em parte pela [0022](0022-relatorios-antes-dos-gates-e-produto-por-servico.md).** Caiu: cada repositório ser um produto. Continua valendo: o DefectDojo pelo Argo CD, cada ferramenta como um teste, nada bloqueado por ele e o DR fora do escopo.
 
 ## Contexto
 
