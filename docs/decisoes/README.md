@@ -79,6 +79,8 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 |---|---|---|
 | [0010](0010-consumidor-soma-arrecadacao-por-causa.md) | A métrica de arrecadação tem um rótulo só: no APM, cada série customizada é cobrada | aceita |
 | [0011](0011-consumidor-em-go-pelo-custo-de-execucao.md) | Medido parado: Go com 3,8 MiB e 26,6 MB, contra 62 MiB e 137 MB em Python. Requests menores põem mais pods por nó | aceita |
+| [0012](0012-totais-do-consumidor-no-dynamodb.md) | Sob demanda: custo quase zero com a tabela parada, sem outra instância paga 24 horas por dia | aceita |
+| [0013](0013-valor-gravado-no-evento-e-causas-conhecidas-na-metrica.md) | O rótulo da métrica aceita só causas conhecidas: entrada não autenticada não cria séries cobradas | aceita |
 
 ### IaC
 
@@ -86,6 +88,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 |---|---|---|
 | [0002](0002-base-do-togglemaster-copiada-para-a-org.md) | Os módulos do ToggleMaster são copiados para a org, consumidos sempre por tag | aceita |
 | [0003](0003-dr-em-warm-standby-em-outra-regiao.md) | A região é parâmetro desde o primeiro módulo; estado da região secundária independente | aceita |
+| [0012](0012-totais-do-consumidor-no-dynamodb.md) | Uma tabela pelo módulo `dynamodb`, sob demanda, acessada pelo papel IAM do pod, sem senha | aceita |
 
 ### Observabilidade
 
@@ -112,6 +115,8 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0009](0009-consumidor-da-fila-de-doacoes.md) | Um consumidor da fila confere a ONG e notifica, sem tocar o caminho crítico | aceita, exceto no que o consumidor faz |
 | [0010](0010-consumidor-soma-arrecadacao-por-causa.md) | O consumidor soma a arrecadação por ONG, causa e dia, cada doação uma vez só | aceita |
 | [0011](0011-consumidor-em-go-pelo-custo-de-execucao.md) | O consumidor em Go, distroless como o `donation-service` | aceita |
+| [0012](0012-totais-do-consumidor-no-dynamodb.md) | Totais e marcadores numa tabela DynamoDB; uma transação soma cada doação uma vez só | aceita |
+| [0013](0013-valor-gravado-no-evento-e-causas-conhecidas-na-metrica.md) | O evento e a resposta da API carregam o valor gravado, não o recebido | aceita |
 
 ---
 
@@ -132,6 +137,8 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0009](0009-consumidor-da-fila-de-doacoes.md) | Um consumidor da fila de doações, para o tracing atravessar microsserviços | 27/11 |
 | [0010](0010-consumidor-soma-arrecadacao-por-causa.md) | O consumidor da fila soma a arrecadação por ONG, causa e dia | 28/11 |
 | [0011](0011-consumidor-em-go-pelo-custo-de-execucao.md) | O consumidor da fila em Go, pelo custo de execução | 28/11 |
+| [0012](0012-totais-do-consumidor-no-dynamodb.md) | Totais e marcadores do consumidor no DynamoDB, sob demanda | 28/11 |
+| [0013](0013-valor-gravado-no-evento-e-causas-conhecidas-na-metrica.md) | O evento leva o valor gravado, e a métrica só as causas conhecidas | 28/11 |
 
 ---
 

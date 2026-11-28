@@ -49,6 +49,9 @@ Continua valendo da 0009: o contexto do trace viaja nos atributos da mensagem, e
 ## O que esta decisão não resolve
 
 - Onde ficam os totais e os marcadores
+
+  > 28/11/2026 — respondido pela [0012](0012-totais-do-consumidor-no-dynamodb.md): DynamoDB, sob demanda.
+
 - Linguagem, nome e localização no repositório do consumidor
 
   > 28/11/2026 — a linguagem foi respondida pela [0011](0011-consumidor-em-go-pelo-custo-de-execucao.md): Go. Nome e localização continuam em aberto.
