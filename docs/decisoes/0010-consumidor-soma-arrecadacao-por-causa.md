@@ -50,6 +50,9 @@ Continua valendo da 0009: o contexto do trace viaja nos atributos da mensagem, e
 
 - Onde ficam os totais e os marcadores
 - Linguagem, nome e localização no repositório do consumidor
+
+  > 28/11/2026 — a linguagem foi respondida pela [0011](0011-consumidor-em-go-pelo-custo-de-execucao.md): Go. Nome e localização continuam em aberto.
+
 - Como consultar a ONG: rota nova de busca por id no `ngo-service`, ou a lista inteira
 - O que fazer com a doação de uma ONG inexistente
 - Em que fuso o "dia" dos totais começa e termina: o `created_at` não carrega essa decisão

@@ -73,6 +73,13 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 |---|---|---|
 | [0003](0003-dr-em-warm-standby-em-outra-regiao.md) | Warm standby em outra região, e o dado das doações replicado fora do cluster | aceita |
 
+### FinOps
+
+| # | Decisão | Status |
+|---|---|---|
+| [0010](0010-consumidor-soma-arrecadacao-por-causa.md) | A métrica de arrecadação tem um rótulo só: no APM, cada série customizada é cobrada | aceita |
+| [0011](0011-consumidor-em-go-pelo-custo-de-execucao.md) | Medido parado: Go com 3,8 MiB e 26,6 MB, contra 62 MiB e 137 MB em Python. Requests menores põem mais pods por nó | aceita |
+
 ### IaC
 
 | # | Decisão | Status |
@@ -104,6 +111,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0008](0008-ambiente-local-com-emuladores.md) | O sistema roda local em docker-compose, com DynamoDB Local e ElasticMQ, sem conta na AWS | aceita |
 | [0009](0009-consumidor-da-fila-de-doacoes.md) | Um consumidor da fila confere a ONG e notifica, sem tocar o caminho crítico | aceita, exceto no que o consumidor faz |
 | [0010](0010-consumidor-soma-arrecadacao-por-causa.md) | O consumidor soma a arrecadação por ONG, causa e dia, cada doação uma vez só | aceita |
+| [0011](0011-consumidor-em-go-pelo-custo-de-execucao.md) | O consumidor em Go, distroless como o `donation-service` | aceita |
 
 ---
 
@@ -123,6 +131,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0008](0008-ambiente-local-com-emuladores.md) | Ambiente local em docker-compose, com emuladores da AWS | 25/11 |
 | [0009](0009-consumidor-da-fila-de-doacoes.md) | Um consumidor da fila de doações, para o tracing atravessar microsserviços | 27/11 |
 | [0010](0010-consumidor-soma-arrecadacao-por-causa.md) | O consumidor da fila soma a arrecadação por ONG, causa e dia | 28/11 |
+| [0011](0011-consumidor-em-go-pelo-custo-de-execucao.md) | O consumidor da fila em Go, pelo custo de execução | 28/11 |
 
 ---
 
