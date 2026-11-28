@@ -1,6 +1,8 @@
 # 0012 — Totais e marcadores do consumidor no DynamoDB, sob demanda
 
-**Status:** aceita · **Domínio:** Serviços · IaC · FinOps · **Validação:** não validada · **Data:** 28/11/2026 · **Fase:** 5
+**Status:** aceita, exceto no modelo da causa e do marcador, superado pela 0016 · **Domínio:** Serviços · IaC · FinOps · **Validação:** não validada · **Data:** 28/11/2026 · **Fase:** 5
+
+> **28/11/2026 — superada em parte pela [0016](0016-ranking-le-so-o-dia-e-marcador-expira.md).** Caiu: a chave do total da causa (`CAUSA#<causa>` · `DIA#<data>`) e o marcador sem expiração. Continua valendo: o DynamoDB sob demanda, a transação que soma cada doação uma vez só, o total da ONG e o acesso pelo papel IAM do pod.
 
 ## Contexto
 
@@ -46,11 +48,17 @@ O consumidor acessa a tabela pelo papel IAM do pod, sem senha.
 ## O que esta decisão não resolve
 
 - O nome da tabela
+
+  > 28/11/2026 — respondido pela [0016](0016-ranking-le-so-o-dia-e-marcador-expira.md): `SolidaryTechAnalytics`.
+
 - Em que fuso o "dia" começa, que vem da 0010
 
   > 28/11/2026 — respondido na 0010: horário de Brasília.
 
 - O ranking quando a tabela crescer: índice secundário ou leitura completa
+
+  > 28/11/2026 — respondido pela [0016](0016-ranking-le-so-o-dia-e-marcador-expira.md): nenhum dos dois. A chave da causa foi invertida, e o ranking do dia é uma consulta a uma partição.
+
 - O DR da tabela, conforme a [0003](0003-dr-em-warm-standby-em-outra-regiao.md): replicar para a região secundária ou reconstruir
 - A proteção contra exclusão, que no módulo vem desligada por padrão
 

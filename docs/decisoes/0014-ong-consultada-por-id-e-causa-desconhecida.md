@@ -39,6 +39,9 @@ O consumidor trata cada resposta assim:
 ## O que esta decisão não resolve
 
 - O timeout e o número de tentativas da chamada ao `ngo-service`
+
+  > 28/11/2026 — respondido pela [0017](0017-analytics-se-declara-doente-quando-o-laco-para.md): 3 s, sem retentativa no código. A fila faz o retry.
+
 - Um cache da consulta, para não buscar de novo a mesma ONG a cada doação
 - Autenticação entre o consumidor e o `ngo-service`, que hoje não existe em nenhuma rota
 

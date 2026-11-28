@@ -79,8 +79,9 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 |---|---|---|
 | [0010](0010-consumidor-soma-arrecadacao-por-causa.md) | A métrica de arrecadação tem um rótulo só: no APM, cada série customizada é cobrada | aceita |
 | [0011](0011-consumidor-em-go-pelo-custo-de-execucao.md) | Medido parado: Go com 3,8 MiB e 26,6 MB, contra 62 MiB e 137 MB em Python. Requests menores põem mais pods por nó | aceita |
-| [0012](0012-totais-do-consumidor-no-dynamodb.md) | Sob demanda: custo quase zero com a tabela parada, sem outra instância paga 24 horas por dia | aceita |
+| [0012](0012-totais-do-consumidor-no-dynamodb.md) | Sob demanda: custo quase zero com a tabela parada, sem outra instância paga 24 horas por dia | aceita, exceto no modelo da causa e do marcador |
 | [0013](0013-valor-gravado-no-evento-e-causas-conhecidas-na-metrica.md) | O rótulo da métrica aceita só causas conhecidas: entrada não autenticada não cria séries cobradas | aceita |
+| [0016](0016-ranking-le-so-o-dia-e-marcador-expira.md) | O ranking lê uma partição, não a tabela inteira; o TTL apaga os marcadores sem custo | aceita |
 
 ### IaC
 
@@ -88,7 +89,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 |---|---|---|
 | [0002](0002-base-do-togglemaster-copiada-para-a-org.md) | Os módulos do ToggleMaster são copiados para a org, consumidos sempre por tag | aceita |
 | [0003](0003-dr-em-warm-standby-em-outra-regiao.md) | A região é parâmetro desde o primeiro módulo; estado da região secundária independente | aceita |
-| [0012](0012-totais-do-consumidor-no-dynamodb.md) | Uma tabela pelo módulo `dynamodb`, sob demanda, acessada pelo papel IAM do pod, sem senha | aceita |
+| [0012](0012-totais-do-consumidor-no-dynamodb.md) | Uma tabela pelo módulo `dynamodb`, sob demanda, acessada pelo papel IAM do pod, sem senha | aceita, exceto no modelo da causa e do marcador |
 
 ### Observabilidade
 
@@ -98,6 +99,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0009](0009-consumidor-da-fila-de-doacoes.md) | O trace atravessa a fila: donation-service, consumidor e ngo-service num trace só | aceita, exceto no que o consumidor faz |
 | [0014](0014-ong-consultada-por-id-e-causa-desconhecida.md) | Uma métrica de doações para ONG inexistente, como sinal de qualidade de dado, fora da DLQ | aceita |
 | [0015](0015-processamento-filho-do-trace-da-doacao.md) | O processamento de cada mensagem é filho do trace da doação, com link: uma linha do tempo só no APM | aceita |
+| [0017](0017-analytics-se-declara-doente-quando-o-laco-para.md) | O `/health` responde 503 se o laço parar; logs em JSON | aceita |
 | [0010](0010-consumidor-soma-arrecadacao-por-causa.md) | A métrica de arrecadação leva só o rótulo de causa, para não multiplicar séries cobradas no APM | aceita |
 
 ### Segurança
@@ -117,9 +119,11 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0009](0009-consumidor-da-fila-de-doacoes.md) | Um consumidor da fila confere a ONG e notifica, sem tocar o caminho crítico | aceita, exceto no que o consumidor faz |
 | [0010](0010-consumidor-soma-arrecadacao-por-causa.md) | O consumidor soma a arrecadação por ONG, causa e dia, cada doação uma vez só | aceita |
 | [0011](0011-consumidor-em-go-pelo-custo-de-execucao.md) | O consumidor em Go, distroless como o `donation-service` | aceita |
-| [0012](0012-totais-do-consumidor-no-dynamodb.md) | Totais e marcadores numa tabela DynamoDB; uma transação soma cada doação uma vez só | aceita |
+| [0012](0012-totais-do-consumidor-no-dynamodb.md) | Totais e marcadores numa tabela DynamoDB; uma transação soma cada doação uma vez só | aceita, exceto no modelo da causa e do marcador |
 | [0013](0013-valor-gravado-no-evento-e-causas-conhecidas-na-metrica.md) | O evento e a resposta da API carregam o valor gravado, não o recebido | aceita |
 | [0014](0014-ong-consultada-por-id-e-causa-desconhecida.md) | O `ngo-service` ganha `GET /ngos/<id>`; a doação para ONG inexistente soma como causa `desconhecida` | aceita |
+| [0016](0016-ranking-le-so-o-dia-e-marcador-expira.md) | Total da causa com chave `DIA#` · `CAUSA#`; marcador da doação expira em 15 dias | aceita |
+| [0017](0017-analytics-se-declara-doente-quando-o-laco-para.md) | Timeout de 3 s no `ngo-service` sem retentativa; lote processado uma mensagem por vez | aceita |
 
 ---
 
@@ -144,6 +148,8 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0013](0013-valor-gravado-no-evento-e-causas-conhecidas-na-metrica.md) | O evento leva o valor gravado, e a métrica só as causas conhecidas | 28/11 |
 | [0014](0014-ong-consultada-por-id-e-causa-desconhecida.md) | A ONG é consultada por id, e a doação de ONG inexistente soma como causa desconhecida | 28/11 |
 | [0015](0015-processamento-filho-do-trace-da-doacao.md) | O processamento de cada mensagem é filho do trace da doação, com link | 28/11 |
+| [0016](0016-ranking-le-so-o-dia-e-marcador-expira.md) | O ranking lê só o dia: chave da causa invertida e marcador com expiração | 28/11 |
+| [0017](0017-analytics-se-declara-doente-quando-o-laco-para.md) | O analytics-service se declara doente quando o laço para, e a fila faz o retry | 28/11 |
 
 ---
 
