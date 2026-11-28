@@ -56,10 +56,24 @@ Continua valendo da 0009: o contexto do trace viaja nos atributos da mensagem, e
 
   > 28/11/2026 — a linguagem foi respondida pela [0011](0011-consumidor-em-go-pelo-custo-de-execucao.md): Go. Nome e localização continuam em aberto.
 
+  > 28/11/2026 — nome e localização: `analytics-service`, em `solidarytech-microservices/analytics-service/`, ao lado dos outros três serviços.
+
 - Como consultar a ONG: rota nova de busca por id no `ngo-service`, ou a lista inteira
+
+  > 28/11/2026 — respondido pela [0014](0014-ong-consultada-por-id-e-causa-desconhecida.md): rota nova `GET /ngos/<id>`.
+
 - O que fazer com a doação de uma ONG inexistente
+
+  > 28/11/2026 — respondido pela [0014](0014-ong-consultada-por-id-e-causa-desconhecida.md): soma com a causa `desconhecida`, com aviso no log e métrica.
+
 - Em que fuso o "dia" dos totais começa e termina: o `created_at` não carrega essa decisão
+
+  > 28/11/2026 — horário de Brasília (`America/Sao_Paulo`), porque os totais são relatório de negócio. Logs, métricas e traces continuam em UTC.
+
 - Se o trace do consumidor é filho do trace da doação ou um trace separado, ligado por span link, como fez o ToggleMaster. Isso decide se a 0009 pode dizer "num trace só"
+
+  > 28/11/2026 — respondido pela [0015](0015-processamento-filho-do-trace-da-doacao.md): filho do trace da doação, com link. O "num trace só" se sustenta.
+
 - Os demais itens em aberto da 0009: evento perdido na origem, contrato do evento, KEDA e *dead-letter queue*
 
 ## Onde aprofundar

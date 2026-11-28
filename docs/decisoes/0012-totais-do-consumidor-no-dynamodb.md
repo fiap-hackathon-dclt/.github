@@ -47,6 +47,9 @@ O consumidor acessa a tabela pelo papel IAM do pod, sem senha.
 
 - O nome da tabela
 - Em que fuso o "dia" começa, que vem da 0010
+
+  > 28/11/2026 — respondido na 0010: horário de Brasília.
+
 - O ranking quando a tabela crescer: índice secundário ou leitura completa
 - O DR da tabela, conforme a [0003](0003-dr-em-warm-standby-em-outra-regiao.md): replicar para a região secundária ou reconstruir
 - A proteção contra exclusão, que no módulo vem desligada por padrão
