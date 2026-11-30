@@ -19,3 +19,7 @@ Seções: **Sintoma · Investigação · Causa · Solução · Como verificar.**
 | [0003](0003-gunicorn-27-control-socket.md) | O gunicorn 27 tenta criar um socket de controle no home do usuário | `ngo-service`, `volunteer-service` |
 | [0004](0004-erro-do-banco-some-do-log.md) | O erro de conexão com o banco some do log | `donation-service` |
 | [0005](0005-gosec-aprova-sem-analisar.md) | O Gosec da action aprova código Go 1.27 sem analisar nada | `reusable-workflows` |
+| [0006](0006-trivy-action-herda-configuracao.md) | A `trivy-action` herda a configuração de uma chamada para a outra no mesmo job | `reusable-workflows` |
+| [0007](0007-lint-acha-doacao-zerada.md) | O lint achou um bug: o `GET /donations` podia devolver doação zerada | `donation-service` |
+| [0008](0008-testes-python-morrem-no-import.md) | Os testes dos serviços Python morriam antes de começar | `ngo-service`, `volunteer-service` |
+| [0009](0009-assert-dos-testes-viram-ruido-no-bandit.md) | Os `assert` dos testes viravam mais de 90% do relatório do Bandit | `reusable-workflows` |

@@ -57,6 +57,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0019](0019-relatorios-no-s3-importados-pelo-keda.md) | A esteira grava os relatórios dos scanners no S3, só no push para a `main`, sem bloquear | aceita, exceto no caminho dos relatórios |
 | [0021](0021-workflows-reutilizaveis-v1.md) | `reusable-workflows` v1.0.0: por subdiretório, Go do `go.mod`, `publish` opcional, cache por serviço | aceita |
 | [0022](0022-relatorios-antes-dos-gates-e-produto-por-servico.md) | Cada scanner gera o relatório antes do gate, para um CRITICAL não deixar de ser enviado | aceita |
+| [0023](0023-testes-fora-do-bandit.md) | No `python-ci` v1.1.0, o Bandit ignora `tests/` e `conftest.py` | aceita |
 
 ### GitOps
 
@@ -117,6 +118,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0018](0018-defectdojo-no-eks-pelo-argo-cd.md) | O DefectDojo é o destino dos achados que não bloqueiam; o gate continua na esteira | aceita, exceto no produto por repositório |
 | [0019](0019-relatorios-no-s3-importados-pelo-keda.md) | Nada fica exposto: a esteira grava no S3, o cluster importa, e a interface só abre por port-forward | aceita, exceto no caminho dos relatórios |
 | [0022](0022-relatorios-antes-dos-gates-e-produto-por-servico.md) | Cada serviço é um produto no DefectDojo; o achado mais grave é enviado antes de o gate reprovar | aceita |
+| [0023](0023-testes-fora-do-bandit.md) | Os `assert` dos testes deixam de afogar o achado real do Bandit: de 17 e 19 achados para 1 | aceita |
 
 ### Serviços
 
@@ -165,6 +167,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0020](0020-keda-na-plataforma.md) | KEDA na plataforma, começando pelo importador do DefectDojo | 28/11 |
 | [0021](0021-workflows-reutilizaveis-v1.md) | Os workflows reutilizáveis na v1.0.0: por subdiretório, com a versão do código e publicação opcional | 28/11 |
 | [0022](0022-relatorios-antes-dos-gates-e-produto-por-servico.md) | Relatórios antes dos gates, e o produto no DefectDojo é o serviço | 28/11 |
+| [0023](0023-testes-fora-do-bandit.md) | Os testes ficam fora do Bandit | 30/11 |
 
 ---
 
