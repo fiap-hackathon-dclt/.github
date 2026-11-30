@@ -58,6 +58,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0021](0021-workflows-reutilizaveis-v1.md) | `reusable-workflows` v1.0.0: por subdiretório, Go do `go.mod`, `publish` opcional, cache por serviço | aceita |
 | [0022](0022-relatorios-antes-dos-gates-e-produto-por-servico.md) | Cada scanner gera o relatório antes do gate, para um CRITICAL não deixar de ser enviado | aceita |
 | [0023](0023-testes-fora-do-bandit.md) | No `python-ci` v1.1.0, o Bandit ignora `tests/` e `conftest.py` | aceita |
+| [0025](0025-variables-pelo-terraform-segredos-na-aws.md) | As variables das esteiras são gravadas pelo provider `github` do Terraform, sem cópia manual | aceita |
 
 ### GitOps
 
@@ -98,6 +99,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0012](0012-totais-do-consumidor-no-dynamodb.md) | Uma tabela pelo módulo `dynamodb`, sob demanda, acessada pelo papel IAM do pod, sem senha | aceita, exceto no modelo da causa e do marcador |
 | [0019](0019-relatorios-no-s3-importados-pelo-keda.md) | O bucket de relatórios e a fila de notificação ficam no stage de infra; o bucket tem `force_destroy` | aceita, exceto no caminho dos relatórios |
 | [0020](0020-keda-na-plataforma.md) | O KEDA entra na plataforma; o operador tem papel IAM próprio, só para ler o tamanho da fila | aceita |
+| [0024](0024-bootstrap-em-bash.md) | O backend e as roles da esteira de IaC nascem de um script bash local e idempotente; o resto, no Terraform | aceita |
 
 ### Observabilidade
 
@@ -119,6 +121,8 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0019](0019-relatorios-no-s3-importados-pelo-keda.md) | Nada fica exposto: a esteira grava no S3, o cluster importa, e a interface só abre por port-forward | aceita, exceto no caminho dos relatórios |
 | [0022](0022-relatorios-antes-dos-gates-e-produto-por-servico.md) | Cada serviço é um produto no DefectDojo; o achado mais grave é enviado antes de o gate reprovar | aceita |
 | [0023](0023-testes-fora-do-bandit.md) | Os `assert` dos testes deixam de afogar o achado real do Bandit: de 17 e 19 achados para 1 | aceita |
+| [0024](0024-bootstrap-em-bash.md) | Duas roles de IaC: só leitura no PR, admin só na `main`; `sub` exata, sem curinga | aceita |
+| [0025](0025-variables-pelo-terraform-segredos-na-aws.md) | O GitHub guarda só variables; os segredos ficam no SSM e a esteira os busca depois do OIDC | aceita |
 
 ### Serviços
 
@@ -168,6 +172,8 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0021](0021-workflows-reutilizaveis-v1.md) | Os workflows reutilizáveis na v1.0.0: por subdiretório, com a versão do código e publicação opcional | 28/11 |
 | [0022](0022-relatorios-antes-dos-gates-e-produto-por-servico.md) | Relatórios antes dos gates, e o produto no DefectDojo é o serviço | 28/11 |
 | [0023](0023-testes-fora-do-bandit.md) | Os testes ficam fora do Bandit | 30/11 |
+| [0024](0024-bootstrap-em-bash.md) | O bootstrap é um script bash local, só com o que vem antes do Terraform | 30/11 |
+| [0025](0025-variables-pelo-terraform-segredos-na-aws.md) | Variables do GitHub pelo Terraform, segredos na AWS | 30/11 |
 
 ---
 
