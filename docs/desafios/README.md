@@ -23,3 +23,4 @@ Seções: **Sintoma · Investigação · Causa · Solução · Como verificar.**
 | [0007](0007-lint-acha-doacao-zerada.md) | O lint achou um bug: o `GET /donations` podia devolver doação zerada | `donation-service` |
 | [0008](0008-testes-python-morrem-no-import.md) | Os testes dos serviços Python morriam antes de começar | `ngo-service`, `volunteer-service` |
 | [0009](0009-assert-dos-testes-viram-ruido-no-bandit.md) | Os `assert` dos testes viravam mais de 90% do relatório do Bandit | `reusable-workflows` |
+| [0010](0010-exemplos-validavam-o-togglemaster.md) | Os exemplos dos módulos validavam o código do ToggleMaster, não o nosso | `terraform-aws-modules` |

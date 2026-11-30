@@ -100,6 +100,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0019](0019-relatorios-no-s3-importados-pelo-keda.md) | O bucket de relatórios e a fila de notificação ficam no stage de infra; o bucket tem `force_destroy` | aceita, exceto no caminho dos relatórios |
 | [0020](0020-keda-na-plataforma.md) | O KEDA entra na plataforma; o operador tem papel IAM próprio, só para ler o tamanho da fila | aceita |
 | [0024](0024-bootstrap-em-bash.md) | O backend e as roles da esteira de IaC nascem de um script bash local e idempotente; o resto, no Terraform | aceita |
+| [0026](0026-provider-aws-6-e-modulos-v1.md) | Provider AWS `~> 6.0`, Terraform `~> 1.17`; módulos na `v1.0.0`, com os exemplos validando o código local | aceita |
 
 ### Observabilidade
 
@@ -174,6 +175,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0023](0023-testes-fora-do-bandit.md) | Os testes ficam fora do Bandit | 30/11 |
 | [0024](0024-bootstrap-em-bash.md) | O bootstrap é um script bash local, só com o que vem antes do Terraform | 30/11 |
 | [0025](0025-variables-pelo-terraform-segredos-na-aws.md) | Variables do GitHub pelo Terraform, segredos na AWS | 30/11 |
+| [0026](0026-provider-aws-6-e-modulos-v1.md) | Provider AWS 6, Terraform 1.17 e a biblioteca de módulos na v1.0.0 | 30/11 |
 
 ---
 

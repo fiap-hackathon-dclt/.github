@@ -32,6 +32,9 @@ Os consumidores (`solidarytech-iac` e `solidarytech-microservices`) referenciam 
 ## O que esta decisão não resolve
 
 - O esquema de versionamento das tags daqui: se continua a numeração da origem ou recomeça
+
+  > 30/11/2026 — recomeça. Uma tag por repositório, em versionamento semântico, a partir de `v1.0.0`: no `reusable-workflows` pela [0021](0021-workflows-reutilizaveis-v1.md) e no `terraform-aws-modules` pela [0026](0026-provider-aws-6-e-modulos-v1.md).
+
 - Quais módulos da origem não serão usados, por exemplo `elasticache` e `ec2`, e se saem da cópia
 
 ## Onde aprofundar
