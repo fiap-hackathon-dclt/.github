@@ -1,6 +1,6 @@
 # 0027 — A esteira de IaC sem resumo por IA, e a stage `foundation` que nunca é destruída
 
-**Status:** aceita · **Domínio:** IaC · CI/CD · Segurança · **Data:** 01/12/2026 · **Fase:** 5 · **Validação:** parcial: plan verde no PR (11 recursos a criar), falta o apply
+**Status:** aceita · **Domínio:** IaC · CI/CD · Segurança · **Data:** 01/12/2026 · **Fase:** 5 · **Validação:** validada em 01/12: plan e apply verdes, com 11 recursos criados, e as 4 imagens publicadas no ECR pela role de CI
 
 ## Contexto
 
