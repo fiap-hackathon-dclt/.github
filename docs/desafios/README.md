@@ -28,3 +28,4 @@ Seções: **Sintoma · Investigação · Causa · Solução · Como verificar.**
 | [0012](0012-sub-do-oidc-com-ids.md) | A role de plan não é assumida: a `sub` do token OIDC traz os IDs do repositório | `solidarytech-iac` |
 | [0013](0013-ecr-e-trivy-discordam-da-severidade.md) | O ECR acusa CRITICAL num CVE que o gate do Trivy deixou passar | `ngo-service`, `volunteer-service` |
 | [0014](0014-pip-install-fora-do-cache.md) | O `pip install` das imagens Python roda em todo build, apesar do cache | `ngo-service`, `volunteer-service` |
+| [0015](0015-codigo-dos-modulos-sem-scan.md) | O código dos módulos não é escaneado em lugar nenhum | `terraform-aws-modules` |
