@@ -26,3 +26,4 @@ Seções: **Sintoma · Investigação · Causa · Solução · Como verificar.**
 | [0010](0010-exemplos-validavam-o-togglemaster.md) | Os exemplos dos módulos validavam o código do ToggleMaster, não o nosso | `terraform-aws-modules` |
 | [0011](0011-trivy-do-plan-pula-regras-novas.md) | O Trivy do `terraform-plan` pula as regras mais novas sem reprovar | `reusable-workflows` |
 | [0012](0012-sub-do-oidc-com-ids.md) | A role de plan não é assumida: a `sub` do token OIDC traz os IDs do repositório | `solidarytech-iac` |
+| [0013](0013-ecr-e-trivy-discordam-da-severidade.md) | O ECR acusa CRITICAL num CVE que o gate do Trivy deixou passar | `ngo-service`, `volunteer-service` |
