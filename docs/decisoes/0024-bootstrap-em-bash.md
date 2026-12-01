@@ -8,7 +8,7 @@ O Terraform não consegue criar o bucket que guarda o próprio state, nem a role
 
 No ToggleMaster, o `bootstrap` era uma stage Terraform aplicada uma vez. O README de lá dizia que o state dela migrava para o bucket, mas a stage não tem bloco de backend, então o state ficava local. O provedor OIDC do GitHub e a role da esteira de IaC foram criados à mão. Uma esteira que rodaria uma única vez também foi tentada.
 
-O enunciado desta fase proíbe recurso criado no console. Na conta, o provedor OIDC já existe e é compartilhado com outros projetos. A organização nova do GitHub não usa `sub` customizada no token OIDC.
+O enunciado desta fase proíbe recurso criado no console. Na conta, o provedor OIDC já existe e é compartilhado com outros projetos. A organização nova do GitHub não usa template customizado de `sub`. Os repositórios dela, criados depois de 15/07/2026, recebem a `sub` com os IDs da org e do repositório ([desafio 0012](../desafios/0012-sub-do-oidc-com-ids.md)).
 
 ## Decisão
 
@@ -24,7 +24,7 @@ Um script bash, `solidarytech-iac/bootstrap/bootstrap.sh`, rodado localmente por
 | Token do GitHub no SSM | Só quando informado, criptografado com a chave do state |
 | Variables no `solidarytech-iac` | Região, bucket, chave e os ARNs das duas roles |
 
-A condição `sub` das roles é exata (`repo:fiap-hackathon-dclt/solidarytech-iac:pull_request`), sem curinga. Todos os recursos levam as tags obrigatórias. No fim, o script imprime o que existe e os próximos passos, com os valores preenchidos.
+A condição `sub` das roles é exata (`repo:fiap-hackathon-dclt@<id>/solidarytech-iac@<id>:pull_request`), sem curinga. O script lê o prefixo com os IDs pela API do GitHub. Todos os recursos levam as tags obrigatórias. No fim, o script imprime o que existe e os próximos passos, com os valores preenchidos.
 
 ECR, role de CI dos microsserviços e bucket de relatórios ficam no Terraform.
 
@@ -40,7 +40,7 @@ ECR, role de CI dos microsserviços e bucket de relatórios ficam no Terraform.
 
 **Criptografia SSE-S3.** É gratuita, mas sem uma chave própria, qualquer leitura no bucket bastaria para ler o state, que vai guardar senhas.
 
-**`sub` com curingas, como no ToggleMaster.** Lá eles existiam por causa da `sub` customizada com IDs. Aqui seriam só uma abertura desnecessária.
+**`sub` com curingas, como no ToggleMaster.** Lá eles provavelmente cobriam os IDs que o GitHub acrescenta à `sub`. Aqui o script lê os IDs exatos, e o curinga seria só uma abertura desnecessária.
 
 ## Consequências
 

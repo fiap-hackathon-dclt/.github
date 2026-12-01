@@ -24,3 +24,5 @@ Seções: **Sintoma · Investigação · Causa · Solução · Como verificar.**
 | [0008](0008-testes-python-morrem-no-import.md) | Os testes dos serviços Python morriam antes de começar | `ngo-service`, `volunteer-service` |
 | [0009](0009-assert-dos-testes-viram-ruido-no-bandit.md) | Os `assert` dos testes viravam mais de 90% do relatório do Bandit | `reusable-workflows` |
 | [0010](0010-exemplos-validavam-o-togglemaster.md) | Os exemplos dos módulos validavam o código do ToggleMaster, não o nosso | `terraform-aws-modules` |
+| [0011](0011-trivy-do-plan-pula-regras-novas.md) | O Trivy do `terraform-plan` pula as regras mais novas sem reprovar | `reusable-workflows` |
+| [0012](0012-sub-do-oidc-com-ids.md) | A role de plan não é assumida: a `sub` do token OIDC traz os IDs do repositório | `solidarytech-iac` |
