@@ -60,6 +60,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0023](0023-testes-fora-do-bandit.md) | No `python-ci` v1.1.0, o Bandit ignora `tests/` e `conftest.py` | aceita |
 | [0025](0025-variables-pelo-terraform-segredos-na-aws.md) | As variables das esteiras são gravadas pelo provider `github` do Terraform, sem cópia manual | aceita |
 | [0027](0027-esteira-de-iac-e-stage-foundation.md) | `reusable-workflows` v2.0.0: plan sem resumo por IA, Terraform 1.17.2 e state com KMS; plan no PR, apply no merge | aceita |
+| [0028](0028-alpine-atualizado-a-cada-build.md) | `python-ci` v2.1.0: o estágio final das imagens Python é refeito a cada build, sem cache | aceita |
 
 ### GitOps
 
@@ -127,6 +128,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0024](0024-bootstrap-em-bash.md) | Duas roles de IaC: só leitura no PR, admin só na `main`; `sub` exata, sem curinga | aceita |
 | [0025](0025-variables-pelo-terraform-segredos-na-aws.md) | O GitHub guarda só variables; os segredos ficam no SSM e a esteira os busca depois do OIDC | aceita |
 | [0027](0027-esteira-de-iac-e-stage-foundation.md) | A role de CI só é assumida no push na `main`; nada entra na `main` do IaC sem o plan verde | aceita |
+| [0028](0028-alpine-atualizado-a-cada-build.md) | As imagens Python levam as correções do Alpine publicadas até o build, sem esperar a imagem oficial | aceita |
 
 ### Serviços
 
@@ -180,6 +182,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0025](0025-variables-pelo-terraform-segredos-na-aws.md) | Variables do GitHub pelo Terraform, segredos na AWS | 30/11 |
 | [0026](0026-provider-aws-6-e-modulos-v1.md) | Provider AWS 6, Terraform 1.17 e a biblioteca de módulos na v1.0.0 | 30/11 |
 | [0027](0027-esteira-de-iac-e-stage-foundation.md) | A esteira de IaC sem resumo por IA, e a stage `foundation` que nunca é destruída | 01/12 |
+| [0028](0028-alpine-atualizado-a-cada-build.md) | As imagens Python atualizam os pacotes do Alpine a cada build | 01/12 |
 
 ---
 
