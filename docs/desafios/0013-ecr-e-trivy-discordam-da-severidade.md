@@ -36,7 +36,27 @@ Por baixo disso, a imagem base Python, fixada por digest ([ADR 0007](../decisoes
 
 ## Solução
 
-Em aberto.
+Trocar o digest não resolvia. O digest em uso já era o último build da `python:3.13.18-alpine3.24` (12/11), e o Alpine 3.24 tinha publicado depois o zlib `1.4-r0` (06/11) e o openssl `3.5.10-r0` (01/12). A imagem oficial é que não tinha sido reconstruída.
+
+O estágio final dos dois Dockerfiles passou a atualizar os pacotes do Alpine no build ([PR #11](https://github.com/fiap-hackathon-dclt/solidarytech-microservices/pull/11)):
+
+```dockerfile
+RUN apk upgrade --no-cache \
+    && pip uninstall -y --root-user-action=ignore pip \
+```
+
+Medido no scan do ECR, nas duas imagens:
+
+| | Achados | Tamanho comprimido |
+|---|---|---|
+| Antes | 1 CRITICAL, 6 HIGH, 1 MEDIUM | ngo 21,80 MB · volunteer 35,98 MB |
+| Depois | nenhum | ngo 25,06 MB · volunteer 39,23 MB |
+
+Os 3,25 MB a mais são as versões antigas, que continuam na camada da imagem base, com as novas numa camada por cima. Somem quando a imagem oficial for reconstruída e o digest for trocado.
+
+**Continua em aberto:**
+- o cache do build reaproveita a camada do `apk upgrade`, e correções publicadas depois não entram sozinhas;
+- o gate continua dependendo da severidade que o Trivy escolhe.
 
 ## Como verificar
 
