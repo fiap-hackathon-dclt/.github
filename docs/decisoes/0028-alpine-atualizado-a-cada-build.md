@@ -40,7 +40,19 @@ Os serviços Go não mudam: a imagem distroless não tem gerenciador de pacotes.
 ## O que esta decisão não resolve
 
 - **O serviço parado.** Sem commit, não há build, e a imagem em produção envelhece. O scan básico do ECR só olha a imagem no push; o contínuo é o do Amazon Inspector, que é pago
+
+  > **01/12/2026: decidido não tratar.** Foram avaliados três caminhos:
+  > - um scan semanal agendado das imagens no ECR, gratuito;
+  > - o scan contínuo do Inspector, a US$ 0,09 por imagem nova mais US$ 0,01 por novo scan;
+  > - o rebuild agendado, que conflita com a tag igual ao SHA.
+  >
+  > O foco não vale para o projeto. Um commit no serviço continua sendo a forma de atualizar a imagem.
 - **A divergência de severidade entre o Trivy e o ECR**, que deixou o CRITICAL passar pelo gate
+
+  > **01/12/2026: aceita como está.** O gate continua com a nota que o Trivy escolhe. O scan do ECR segue ligado, de graça, como segunda opinião visível só no console. Avaliados e não adotados:
+  > - **ordem de fontes no Trivy** (`TRIVY_VULN_SEVERITY_SOURCE=alpine,nvd,bitnami,auto`): medido na imagem antiga, faria o gate reprovar o zlib CRITICAL sem mudar os outros achados;
+  > - **levar os achados do ECR ao DefectDojo:** não há importador nativo, e seria preciso converter para o *Generic Findings Import*;
+  > - **desligar o scan do ECR:** esconderia o sinal, e o próprio Trivy acusa a configuração como `AWS-0030 (HIGH)`.
 
 ## Onde aprofundar
 

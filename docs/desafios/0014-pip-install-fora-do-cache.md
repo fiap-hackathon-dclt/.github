@@ -31,7 +31,11 @@ Não identificada. O impacto medido é de 1,2 a 1,4 s por build.
 
 ## Solução
 
-Em aberto, com prioridade baixa pelo impacto medido.
+**Aceito sem correção, em 01/12/2026.** Com impacto de 1,2 a 1,4 s por build, a investigação não vale o esforço para o projeto.
+
+Fica registrado o caminho, caso o assunto volte:
+1. dois builds seguidos na mesma branch, para separar a troca de cache entre branches de um problema na própria camada;
+2. um build sem o `--mount=type=cache` do pip, a suspeita principal. Na esteira, a montagem não ajuda, porque o runner começa vazio.
 
 ## Como verificar
 

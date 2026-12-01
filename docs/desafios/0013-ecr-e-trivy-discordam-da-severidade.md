@@ -58,6 +58,16 @@ Os 3,25 MB a mais são as versões antigas, que continuam na camada da imagem ba
 - o cache do build reaproveita a camada do `apk upgrade`, e correções publicadas depois não entram sozinhas;
 - o gate continua dependendo da severidade que o Trivy escolhe.
 
+> **01/12/2026:**
+> - **O cache** foi resolvido na [ADR 0028](../decisoes/0028-alpine-atualizado-a-cada-build.md): o estágio final é refeito a cada build.
+> - **A divergência** foi aceita como está (nota de 01/12 na mesma ADR). Se o assunto voltar, a configuração medida que faz o gate pegar este caso é uma linha no `env` do `go-ci` e do `python-ci`:
+>
+>   ```yaml
+>   TRIVY_VULN_SEVERITY_SOURCE: alpine,nvd,bitnami,auto
+>   ```
+>
+>   Na imagem antiga do `ngo-service`, com ela, o gate de CRITICAL reprova pelo `CVE-2026-4738`. Os demais achados não mudam.
+
 ## Como verificar
 
 Depois da correção, o scan do ECR na imagem nova não traz `CRITICAL`:
