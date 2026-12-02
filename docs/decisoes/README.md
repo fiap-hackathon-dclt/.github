@@ -69,6 +69,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 |---|---|---|
 | [0001](0001-servicos-juntos-plataforma-separada.md) | O estado desejado do cluster tem repositório próprio, e o CD escreve nele | aceita, exceto no `.github` |
 | [0018](0018-defectdojo-no-eks-pelo-argo-cd.md) | O DefectDojo entra pelo chart oficial, gerido pelo Argo CD | aceita, exceto no produto por repositório |
+| [0031](0031-stage-addons.md) | O Argo CD sobe com a root application em `applications/` do `solidarytech-gitops`: tudo o que estiver lá entra no cluster | aceita |
 
 ### Documentação
 
@@ -94,6 +95,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0020](0020-keda-na-plataforma.md) | O importador do DefectDojo é um ScaledJob: zero pods enquanto ninguém roda a esteira | aceita |
 | [0029](0029-stage-infra.md) | US$ 0,35/h ligada, medido: um NAT, EKS fora do suporte estendido, banco `db.t4g.micro` e os recursos de log e monitoramento com custo deixados de fora | aceita, exceto nos workflows de apply e destroy |
 | [0030](0030-esteira-de-iac-por-ciclo-de-vida.md) | Destroy agendado toda noite: um esquecimento custa no máximo até a 01:00, e não US$ 8,40 por dia | aceita |
+| [0031](0031-stage-addons.md) | O Karpenter só sobe spot, com teto de 16 vCPU: a base on-demand é o node group fixo | aceita |
 
 ### IaC
 
@@ -108,6 +110,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0026](0026-provider-aws-6-e-modulos-v1.md) | Provider AWS `~> 6.0`, Terraform `~> 1.17`; módulos na `v1.0.0`, com os exemplos validando o código local | aceita |
 | [0027](0027-esteira-de-iac-e-stage-foundation.md) | Stage `foundation` com ECR, role de CI e variable do GitHub, nunca destruída | aceita |
 | [0029](0029-stage-infra.md) | Stage `infra`: VPC, EKS 1.37, PostgreSQL 18, DynamoDB, filas, IRSA e segredos, num ambiente que sobe e desce | aceita, exceto nos workflows de apply e destroy |
+| [0031](0031-stage-addons.md) | Stage `addons`: a base da plataforma por `helm_release`, lendo o SSM da `infra`; a biblioteca na `v1.2.0` | aceita |
 
 ### Observabilidade
 
@@ -134,6 +137,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0027](0027-esteira-de-iac-e-stage-foundation.md) | A role de CI só é assumida no push na `main`; nada entra na `main` do IaC sem o plan verde | aceita |
 | [0028](0028-alpine-atualizado-a-cada-build.md) | As imagens Python levam as correções do Alpine publicadas até o build, sem esperar a imagem oficial | aceita |
 | [0029](0029-stage-infra.md) | Uma role IRSA por serviço; o código dos módulos passa a ser escaneado; cada exceção com o motivo ao lado | aceita, exceto nos workflows de apply e destroy |
+| [0031](0031-stage-addons.md) | A senha do Argo CD no SSM, nunca no repositório; acesso só por túnel; a role de plan lê o cluster, mas não escreve | aceita |
 
 ### Serviços
 
@@ -190,6 +194,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0028](0028-alpine-atualizado-a-cada-build.md) | As imagens Python atualizam os pacotes do Alpine a cada build | 01/12 |
 | [0029](0029-stage-infra.md) | A stage `infra`: um ambiente que sobe e desce, com cada serviço só com o que usa | 01/12 |
 | [0030](0030-esteira-de-iac-por-ciclo-de-vida.md) | A esteira de IaC no desenho do ToggleMaster: um workflow por ciclo de vida, e destroy toda noite | 02/12 |
+| [0031](0031-stage-addons.md) | A stage `addons`: a base da plataforma por Terraform, o resto pelo Argo CD | 02/12 |
 
 ---
 
