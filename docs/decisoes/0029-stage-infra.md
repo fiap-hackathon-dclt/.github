@@ -1,6 +1,6 @@
 # 0029 — A stage `infra`: um ambiente que sobe e desce, com cada serviço só com o que usa
 
-**Status:** aceita, exceto na organização dos workflows de apply e destroy, superada pela [0030](0030-esteira-de-iac-por-ciclo-de-vida.md) · **Domínio:** IaC · Segurança · FinOps · **Data:** 01/12/2026 · **Fase:** 5 · **Validação:** parcial: plan verde, com 125 recursos a criar; falta o apply
+**Status:** aceita, exceto na organização dos workflows de apply e destroy, superada pela [0030](0030-esteira-de-iac-por-ciclo-de-vida.md) · **Domínio:** IaC · Segurança · FinOps · **Data:** 01/12/2026 · **Fase:** 5 · **Validação:** validada em 02/12: apply com 125 recursos; cluster acessível pelo `kubectl` dos admins; o plan seguinte saiu sem mudanças, com a role de plan relendo os segredos
 
 > **02/12/2026, superada em parte pela [0030](0030-esteira-de-iac-por-ciclo-de-vida.md).**
 > - **O que caiu:** "um apply por stage" e o destroy só por botão. Os workflows passam a ser um por ciclo de vida, no desenho do ToggleMaster (`iac-apply.yml`, `iac-destroy.yml` e `iac-foundation.yml`), e o destroy também roda todo dia à 01:00, sem aprovação.

@@ -29,3 +29,4 @@ Seções: **Sintoma · Investigação · Causa · Solução · Como verificar.**
 | [0013](0013-ecr-e-trivy-discordam-da-severidade.md) | O ECR acusa CRITICAL num CVE que o gate do Trivy deixou passar | `ngo-service`, `volunteer-service` |
 | [0014](0014-pip-install-fora-do-cache.md) | O `pip install` das imagens Python roda em todo build, apesar do cache | `ngo-service`, `volunteer-service` |
 | [0015](0015-codigo-dos-modulos-sem-scan.md) | O código dos módulos não é escaneado em lugar nenhum | `terraform-aws-modules` |
+| [0016](0016-rds-subiu-na-minor-padrao.md) | O RDS subiu no PostgreSQL 18.3, e não no 18.7 decidido | `solidarytech-iac` |
