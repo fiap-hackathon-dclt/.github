@@ -18,7 +18,7 @@ Seções: **Contexto · Decisão · Alternativas descartadas · Consequências �
 
 ### Status e Validação são eixos diferentes
 
-`Status` responde **"isto me vincula?"**: `aceita`, `revertida`, `superada por NNNN`, ou `aceita, exceto em X, superado pela NNNN`.
+`Status` responde **"isto me vincula?"**: `aceita`, `revertida`, `superada por NNNN`, ou `aceita, exceto em X, superado pela NNNN`. Uma ideia registrada para discutir depois leva `proposta`: não vincula nada, e no lugar de *Decisão* e *Alternativas descartadas* traz *A ideia*, *Alternativas em avaliação* e *Perguntas em aberto*.
 
 `Validação` responde **"a execução já confirmou?"**: `em execução`, `não validada`, `parcial`. Ausente significa que não há o que validar, não que ninguém testou.
 
@@ -122,6 +122,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0015](0015-processamento-filho-do-trace-da-doacao.md) | O processamento de cada mensagem é filho do trace da doação, com link: uma linha do tempo só no APM | aceita |
 | [0017](0017-analytics-se-declara-doente-quando-o-laco-para.md) | O `/health` responde 503 se o laço parar; logs em JSON | aceita |
 | [0010](0010-consumidor-soma-arrecadacao-por-causa.md) | A métrica de arrecadação leva só o rótulo de causa, para não multiplicar séries cobradas no APM | aceita |
+| [0032](0032-copiloto-de-troubleshooting-com-ia.md) | Ideia em aberto: um copiloto de troubleshooting com a IA da AWS, além do Watchdog do Datadog | proposta |
 
 ### Segurança
 
@@ -195,6 +196,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0029](0029-stage-infra.md) | A stage `infra`: um ambiente que sobe e desce, com cada serviço só com o que usa | 01/12 |
 | [0030](0030-esteira-de-iac-por-ciclo-de-vida.md) | A esteira de IaC no desenho do ToggleMaster: um workflow por ciclo de vida, e destroy toda noite | 02/12 |
 | [0031](0031-stage-addons.md) | A stage `addons`: a base da plataforma por Terraform, o resto pelo Argo CD | 02/12 |
+| [0032](0032-copiloto-de-troubleshooting-com-ia.md) | Um copiloto de troubleshooting com a IA da AWS (ideia em aberto) | 02/12 |
 
 ---
 
