@@ -48,6 +48,8 @@ Foram descartados:
 
 O apply atualiza as duas instâncias de 18.3 para 18.7 no lugar, com alguns minutos fora do ar.
 
+> **02/12/2026, conferido depois do apply** ([PR #5](https://github.com/fiap-hackathon-dclt/solidarytech-iac/pull/5), `0 added, 2 changed, 0 destroyed`): as duas instâncias estão na 18.7, com `AutoMinorVersionUpgrade: False` e status `available`. A troca exigiu uma exceção no Checkov, a `CKV_AWS_226`, consequência direta desta decisão.
+
 ## Como verificar
 
 ```bash
