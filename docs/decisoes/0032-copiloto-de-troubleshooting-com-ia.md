@@ -47,6 +47,7 @@ Ainda não são decisões; são a direção preferida até aqui.
 - **Datadog pelo MCP.** O Datadog MCP Server está disponível desde março de 2026, num endpoint remoto do Datadog (`https://mcp.datadoghq.com/v1/mcp` no site US1). Autentica por OAuth ou por API key e application key de uma *service account* com só as permissões necessárias. Num fluxo fixo, o próprio código chama as ferramentas do MCP, sem o modelo escolher; numa evolução para agente, o modelo usaria as mesmas ferramentas.
 - **Fluxo fixo**, pela previsibilidade: chegou o alerta, o código junta sempre o mesmo pacote de contexto e faz uma pergunta ao modelo. O agente, em que o modelo escolhe as ferramentas em vários passos, fica como evolução.
 - **Menor privilégio** em todas as integrações: começar só com leitura.
+- **Python como linguagem.** O argumento que levou o `analytics-service` para Go ([0011](0011-consumidor-em-go-pelo-custo-de-execucao.md)) era o custo de um serviço sempre ligado. O copiloto roda só quando chega um alerta, com zero pods no resto do tempo, e o custo de execução empata. O trabalho difícil dele (prompt, contexto, avaliação do diagnóstico) anda mais rápido no ecossistema de IA do Python, e o código fica mais fácil de acompanhar. As bibliotecas necessárias existem nas duas linguagens: Claude no Bedrock, MCP, Slack com Socket Mode, GitHub e Kubernetes. Se um dia ele virar um pod sempre ligado para conversar no Slack, a vantagem de memória do Go volta, mas em valores pequenos.
 - **Talvez só diagnóstico, sem resolver.** A recomendação levantada foi diagnóstico com os próximos passos sugeridos (o que checar, qual comando rodar), executados sempre por uma pessoa. Assim o acesso ao cluster pode ficar só leitura de forma permanente.
 
 ## Alternativas em avaliação
@@ -68,7 +69,7 @@ Ainda não são decisões; são a direção preferida até aqui.
 - O que dispara a análise e o que entra no pacote fixo de contexto?
 - No Slack, só enviar ou também conversar com o bot?
 - Quais ferramentas de leitura do cluster entram, e quais ferramentas do Datadog MCP?
-- Qual modelo, qual linguagem e onde o serviço roda?
+- Qual modelo e onde o serviço roda?
 - Qual o escopo de uma primeira versão (um tipo de alerta? um serviço?)
 - Os créditos cobrem o uso? O teste proposto é uma chamada de centavos, conferindo no Billing no dia seguinte.
 
