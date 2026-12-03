@@ -1,6 +1,10 @@
 # 0030 — A esteira de IaC no desenho do ToggleMaster: um workflow por ciclo de vida, e destroy toda noite
 
-**Status:** aceita · **Domínio:** CI/CD · FinOps · **Data:** 02/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita, exceto no horário do destroy agendado, superada pela [0033](0033-destroy-agendado-em-duas-tentativas.md) · **Domínio:** CI/CD · FinOps · **Data:** 02/12/2026 · **Fase:** 5 · **Validação:** não validada
+
+> **03/12/2026, superada em parte pela [0033](0033-destroy-agendado-em-duas-tentativas.md).**
+> - **O que caiu:** o agendamento único às 04:00 UTC e a previsão "um esquecimento custa no máximo até a 01:00". Na primeira madrugada, o GitHub não disparou o agendado ([desafio 0018](../desafios/0018-destroy-agendado-nao-rodou.md)). O destroy passa a rodar às 01:23 e de novo às 02:47.
+> - **O que continua valendo:** um workflow por ciclo de vida; o destroy agendado sem confirmação nem aprovação; a expressão do environment.
 
 ## Contexto
 

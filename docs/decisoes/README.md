@@ -61,7 +61,8 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0025](0025-variables-pelo-terraform-segredos-na-aws.md) | As variables das esteiras são gravadas pelo provider `github` do Terraform, sem cópia manual | aceita |
 | [0027](0027-esteira-de-iac-e-stage-foundation.md) | `reusable-workflows` v2.0.0: plan sem resumo por IA, Terraform 1.17.2 e state com KMS; plan no PR, apply no merge | aceita |
 | [0028](0028-alpine-atualizado-a-cada-build.md) | `python-ci` v2.1.0: o estágio final das imagens Python é refeito a cada build, sem cache | aceita |
-| [0030](0030-esteira-de-iac-por-ciclo-de-vida.md) | Um workflow de IaC por ciclo de vida, no desenho do ToggleMaster: `iac-apply`, `iac-destroy` e `iac-foundation` | aceita |
+| [0030](0030-esteira-de-iac-por-ciclo-de-vida.md) | Um workflow de IaC por ciclo de vida, no desenho do ToggleMaster: `iac-apply`, `iac-destroy` e `iac-foundation` | aceita, exceto no horário do destroy agendado |
+| [0033](0033-destroy-agendado-em-duas-tentativas.md) | O `schedule` do GitHub não é garantido: o destroy roda fora do minuto cheio e com uma segunda tentativa | aceita |
 
 ### GitOps
 
@@ -94,8 +95,9 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0016](0016-ranking-le-so-o-dia-e-marcador-expira.md) | O ranking lê uma partição, não a tabela inteira; o TTL apaga os marcadores sem custo | aceita |
 | [0020](0020-keda-na-plataforma.md) | O importador do DefectDojo é um ScaledJob: zero pods enquanto ninguém roda a esteira | aceita |
 | [0029](0029-stage-infra.md) | US$ 0,35/h ligada, medido: um NAT, EKS fora do suporte estendido, banco `db.t4g.micro` e os recursos de log e monitoramento com custo deixados de fora | aceita, exceto nos workflows de apply e destroy |
-| [0030](0030-esteira-de-iac-por-ciclo-de-vida.md) | Destroy agendado toda noite: um esquecimento custa no máximo até a 01:00, e não US$ 8,40 por dia | aceita |
+| [0030](0030-esteira-de-iac-por-ciclo-de-vida.md) | Destroy agendado toda noite: um esquecimento custa no máximo até a 01:00, e não US$ 8,40 por dia | aceita, exceto no horário do destroy agendado |
 | [0031](0031-stage-addons.md) | O Karpenter só sobe spot, com teto de 16 vCPU: a base on-demand é o node group fixo | aceita |
+| [0033](0033-destroy-agendado-em-duas-tentativas.md) | A previsão da 0030 falhou na primeira noite: com duas tentativas, um esquecimento custa até a 01:23, ou até as 02:47 | aceita |
 
 ### IaC
 
@@ -197,6 +199,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0030](0030-esteira-de-iac-por-ciclo-de-vida.md) | A esteira de IaC no desenho do ToggleMaster: um workflow por ciclo de vida, e destroy toda noite | 02/12 |
 | [0031](0031-stage-addons.md) | A stage `addons`: a base da plataforma por Terraform, o resto pelo Argo CD | 02/12 |
 | [0032](0032-copiloto-de-troubleshooting-com-ia.md) | Um copiloto de troubleshooting com a IA da AWS (ideia em aberto) | 02/12 |
+| [0033](0033-destroy-agendado-em-duas-tentativas.md) | O destroy agendado fora do minuto cheio, em duas tentativas | 03/12 |
 
 ---
 

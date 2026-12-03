@@ -30,7 +30,7 @@ O destroy noturno é a proteção de custo do ambiente. Se ele falhar com o ambi
 
 ## Solução
 
-Em aberto.
+O agendamento sai do minuto cheio e ganha uma segunda tentativa: `23 4 * * *` (01:23) e `47 5 * * *` (02:47). Com o ambiente já derrubado, a segunda não faz nada. A escolha entre as alternativas está na [0033](../decisoes/0033-destroy-agendado-em-duas-tentativas.md).
 
 ## Como verificar
 
