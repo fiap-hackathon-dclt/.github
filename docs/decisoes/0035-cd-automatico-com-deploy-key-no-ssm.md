@@ -1,6 +1,6 @@
 # 0035 — CD automático: a esteira grava a tag no GitOps com uma deploy key guardada no SSM
 
-**Status:** aceita · **Domínio:** CI/CD · GitOps · Segurança · **Data:** 03/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita · **Domínio:** CI/CD · GitOps · Segurança · **Data:** 03/12/2026 · **Fase:** 5 · **Validação:** parcial: em 03/12, depois do apply da `foundation`, o simulador do IAM deu à role de CI `kms:Decrypt` *allowed* no contexto da deploy key e *implicitDeny* nos contextos do token do Terraform e da senha do Argo CD. Falta o CD de ponta a ponta
 
 ## Contexto
 
