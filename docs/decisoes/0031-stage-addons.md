@@ -1,6 +1,6 @@
 # 0031 — A stage `addons`: a base da plataforma por Terraform, o resto pelo Argo CD
 
-**Status:** aceita · **Domínio:** IaC · GitOps · Segurança · FinOps · **Data:** 02/12/2026 · **Fase:** 5 · **Validação:** parcial em 03/12: apply com 9 recursos; `ClusterSecretStore` válido; Karpenter sem `AccessDenied`; um pod de teste fez o Karpenter subir uma `t3a.micro` spot em 45 s, com as 3 tags, e a consolidação removeu o nó 130 s depois de o pod ser apagado; a *root application* com o erro esperado, sem `applications/`. Falta o login no Argo CD com a senha fixa e um plan da `addons` sem mudanças
+**Status:** aceita · **Domínio:** IaC · GitOps · Segurança · FinOps · **Data:** 02/12/2026 · **Fase:** 5 · **Validação:** parcial em 03/12: apply com 9 recursos; `ClusterSecretStore` válido; Karpenter sem `AccessDenied`; um pod de teste fez o Karpenter subir uma `t3a.micro` spot em 45 s, com as 3 tags, e a consolidação removeu o nó 130 s depois de o pod ser apagado; a *root application* com o erro esperado, sem `applications/`; o apply seguinte e o plan pela role de plan sem mudanças, com o hash da senha estável (este, depois do [desafio 0019](../desafios/0019-condicao-do-token-do-ecr-publico.md)). Falta o login no Argo CD com a senha fixa
 
 ## Contexto
 

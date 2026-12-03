@@ -49,6 +49,8 @@ A condição sai, e o statement `TokenDoEcrPublico` fica igual ao das policies g
   - **anexar a `AmazonElasticContainerRegistryPublicReadOnly`:** o mesmo efeito, com um recurso a mais;
   - **voltar ao pull anônimo:** foi o que quebrou o ToggleMaster.
 
+> **03/12/2026, conferido depois do apply** ([PR #8](https://github.com/fiap-hackathon-dclt/solidarytech-iac/pull/8), `0 added, 1 changed, 0 destroyed`): com o plan do PR rodado de novo, a `addons` saiu com `No changes` pela role de plan.
+
 ## Como verificar
 
 Com o ambiente de pé, o plan da `addons` num PR sai com o resultado do Terraform, e não com o erro do token.
