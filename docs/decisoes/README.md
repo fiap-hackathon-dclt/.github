@@ -63,7 +63,8 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0028](0028-alpine-atualizado-a-cada-build.md) | `python-ci` v2.1.0: o estágio final das imagens Python é refeito a cada build, sem cache | aceita |
 | [0030](0030-esteira-de-iac-por-ciclo-de-vida.md) | Um workflow de IaC por ciclo de vida, no desenho do ToggleMaster: `iac-apply`, `iac-destroy` e `iac-foundation` | aceita, exceto no horário do destroy agendado |
 | [0033](0033-destroy-agendado-em-duas-tentativas.md) | O `schedule` do GitHub não é garantido: o destroy roda fora do minuto cheio e com uma segunda tentativa | aceita |
-| [0035](0035-cd-automatico-com-deploy-key-no-ssm.md) | O CD é um job no workflow do CI, depois da imagem publicada; o `cd.yml` v3.0.0 lê a chave no SSM e tenta o push até 3 vezes | aceita |
+| [0035](0035-cd-automatico-com-deploy-key-no-ssm.md) | O CD é um job no workflow do CI, depois da imagem publicada; o `cd.yml` v3.0.0 lê a chave no SSM e tenta o push até 3 vezes | aceita, exceto no ruleset do gitops |
+| [0036](0036-dois-rulesets-na-main-do-gitops.md) | O check `Validate manifests` é obrigatório nos PRs do gitops, sem exigir a branch atualizada: cada deploy desatualizaria todos os PRs | aceita |
 
 ### GitOps
 
@@ -73,7 +74,8 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0018](0018-defectdojo-no-eks-pelo-argo-cd.md) | O DefectDojo entra pelo chart oficial, gerido pelo Argo CD | aceita, exceto no produto por repositório |
 | [0031](0031-stage-addons.md) | O Argo CD sobe com a root application em `applications/` do `solidarytech-gitops`: tudo o que estiver lá entra no cluster | aceita |
 | [0034](0034-gitops-servicos-no-cluster.md) | Layout do ToggleMaster: um chart base, um values por serviço, onde o CD grava a tag; segredo, migration e `Deployment` em ondas | aceita |
-| [0035](0035-cd-automatico-com-deploy-key-no-ssm.md) | A `main` do gitops só aceita PR validado, com uma exceção: a deploy key do CD, que grava a tag direto | aceita |
+| [0035](0035-cd-automatico-com-deploy-key-no-ssm.md) | A `main` do gitops só aceita PR validado, com uma exceção: a deploy key do CD, que grava a tag direto | aceita, exceto no ruleset do gitops |
+| [0036](0036-dois-rulesets-na-main-do-gitops.md) | Dois rulesets: a deploy key pula o PR, mas ninguém apaga a `main` nem reescreve o histórico de promoções | aceita |
 
 ### Documentação
 
@@ -146,7 +148,8 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0029](0029-stage-infra.md) | Uma role IRSA por serviço; o código dos módulos passa a ser escaneado; cada exceção com o motivo ao lado | aceita, exceto nos workflows de apply e destroy |
 | [0031](0031-stage-addons.md) | A senha do Argo CD no SSM, nunca no repositório; acesso só por túnel; a role de plan lê o cluster, mas não escreve | aceita |
 | [0034](0034-gitops-servicos-no-cluster.md) | Serviços só `ClusterIP`, sem exposição até haver autenticação e domínio; a `DATABASE_URL` só pelo External Secrets | aceita |
-| [0035](0035-cd-automatico-com-deploy-key-no-ssm.md) | A credencial do CD escreve só no gitops, mora no SSM e é decifrada, pela role de CI, só naquele parâmetro | aceita |
+| [0035](0035-cd-automatico-com-deploy-key-no-ssm.md) | A credencial do CD escreve só no gitops, mora no SSM e é decifrada, pela role de CI, só naquele parâmetro | aceita, exceto no ruleset do gitops |
+| [0036](0036-dois-rulesets-na-main-do-gitops.md) | A exceção de um ruleset vale para todas as regras dele: separar em dois impede a deploy key de dar force push | aceita |
 
 ### Serviços
 
@@ -209,6 +212,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0033](0033-destroy-agendado-em-duas-tentativas.md) | O destroy agendado fora do minuto cheio, em duas tentativas | 03/12 |
 | [0034](0034-gitops-servicos-no-cluster.md) | Os serviços no cluster pelo GitOps: um chart base, um values por serviço | 03/12 |
 | [0035](0035-cd-automatico-com-deploy-key-no-ssm.md) | CD automático: a esteira grava a tag no GitOps com uma deploy key guardada no SSM | 03/12 |
+| [0036](0036-dois-rulesets-na-main-do-gitops.md) | Dois rulesets na `main` do GitOps: a deploy key pula o PR, mas não reescreve o histórico | 03/12 |
 
 ---
 

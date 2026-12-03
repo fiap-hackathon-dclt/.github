@@ -1,6 +1,8 @@
 # 0035 — CD automático: a esteira grava a tag no GitOps com uma deploy key guardada no SSM
 
-**Status:** aceita · **Domínio:** CI/CD · GitOps · Segurança · **Data:** 03/12/2026 · **Fase:** 5 · **Validação:** parcial: em 03/12, depois do apply da `foundation`, o simulador do IAM deu à role de CI `kms:Decrypt` *allowed* no contexto da deploy key e *implicitDeny* nos contextos do token do Terraform e da senha do Argo CD. Falta o CD de ponta a ponta
+**Status:** aceita, exceto no ruleset da `main` do gitops, superada pela [0036](0036-dois-rulesets-na-main-do-gitops.md) · **Domínio:** CI/CD · GitOps · Segurança · **Data:** 03/12/2026 · **Fase:** 5 · **Validação:** parcial: em 03/12, depois do apply da `foundation`, o simulador do IAM deu à role de CI `kms:Decrypt` *allowed* no contexto da deploy key e *implicitDeny* nos contextos do token do Terraform e da senha do Argo CD. Falta o CD de ponta a ponta
+
+> **03/12/2026 — superada em parte pela [0036](0036-dois-rulesets-na-main-do-gitops.md).** Caiu: a C5 como um ruleset só, igual ao do iac, com a deploy key como única exceção a todas as regras e a branch obrigatoriamente atualizada. Continua valendo: a deploy key no SSM, a leitura dela pela role de CI, o job `cd` no workflow do CI, as tentativas de push, a validação no PR, a `ECR_REGISTRY`, e a deploy key como exceção ao PR obrigatório.
 
 ## Contexto
 
