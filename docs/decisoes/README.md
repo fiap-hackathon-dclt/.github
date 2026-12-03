@@ -65,6 +65,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0033](0033-destroy-agendado-em-duas-tentativas.md) | O `schedule` do GitHub não é garantido: o destroy roda fora do minuto cheio e com uma segunda tentativa | aceita |
 | [0035](0035-cd-automatico-com-deploy-key-no-ssm.md) | O CD é um job no workflow do CI, depois da imagem publicada; o `cd.yml` v3.0.0 lê a chave no SSM e tenta o push até 3 vezes | aceita, exceto no ruleset do gitops |
 | [0036](0036-dois-rulesets-na-main-do-gitops.md) | O check `Validate manifests` é obrigatório nos PRs do gitops, sem exigir a branch atualizada: cada deploy desatualizaria todos os PRs | aceita |
+| [0037](0037-ci-e-cd-no-mesmo-workflow-por-servico.md) | CI e CD no mesmo arquivo por serviço, com o nome do serviço: o deploy fica preso à execução que testou a imagem, sem o `workflow_run` do ToggleMaster | aceita |
 
 ### GitOps
 
@@ -213,6 +214,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0034](0034-gitops-servicos-no-cluster.md) | Os serviços no cluster pelo GitOps: um chart base, um values por serviço | 03/12 |
 | [0035](0035-cd-automatico-com-deploy-key-no-ssm.md) | CD automático: a esteira grava a tag no GitOps com uma deploy key guardada no SSM | 03/12 |
 | [0036](0036-dois-rulesets-na-main-do-gitops.md) | Dois rulesets na `main` do GitOps: a deploy key pula o PR, mas não reescreve o histórico | 03/12 |
+| [0037](0037-ci-e-cd-no-mesmo-workflow-por-servico.md) | CI e CD no mesmo workflow, um arquivo por serviço com o nome do serviço | 03/12 |
 
 ---
 
