@@ -38,6 +38,8 @@ No ToggleMaster, cada serviço tinha dois workflows: o `ci.yml` e o `cd.yml`. O 
 
 - Os callers de exemplo do `reusable-workflows` (`go-ci`, `python-ci` e `cd`) ainda usam o nome `<serviço>-ci.yml`
 
+  > **03/12/2026:** corrigido no [PR #6 do `reusable-workflows`](https://github.com/fiap-hackathon-dclt/reusable-workflows/pull/6). Os três exemplos usam `<serviço>.yml`, e o do `go-ci` passou a ler a role em `vars.AWS_ROLE_ARN`.
+
 ## Onde aprofundar
 
 A C3 da [0035](0035-cd-automatico-com-deploy-key-no-ssm.md); o `.github/workflows/cd.yml` do `flag-service` no ToggleMaster; o [`docs/cd/`](https://github.com/fiap-hackathon-dclt/reusable-workflows/tree/main/docs/cd) do `reusable-workflows`.
