@@ -1,6 +1,6 @@
 # 0034 — Os serviços no cluster pelo GitOps: um chart base, um values por serviço
 
-**Status:** aceita · **Domínio:** GitOps · Serviços · FinOps · Segurança · **Data:** 03/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita · **Domínio:** GitOps · Serviços · FinOps · Segurança · **Data:** 03/12/2026 · **Fase:** 5 · **Validação:** validada em 03/12: o primeiro sync começou cerca de 1 min depois do merge, com as 5 Applications `Synced` e `Healthy`; `ExternalSecret` `SecretSynced`; migrations `Complete` em 8 e 10 s, antes dos `Deployment`; uma doação de ponta a ponta, do `POST` ao total no DynamoDB, com as 3 roles IRSA em uso
 
 ## Contexto
 
