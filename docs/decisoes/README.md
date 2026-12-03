@@ -71,6 +71,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0001](0001-servicos-juntos-plataforma-separada.md) | O estado desejado do cluster tem repositório próprio, e o CD escreve nele | aceita, exceto no `.github` |
 | [0018](0018-defectdojo-no-eks-pelo-argo-cd.md) | O DefectDojo entra pelo chart oficial, gerido pelo Argo CD | aceita, exceto no produto por repositório |
 | [0031](0031-stage-addons.md) | O Argo CD sobe com a root application em `applications/` do `solidarytech-gitops`: tudo o que estiver lá entra no cluster | aceita |
+| [0034](0034-gitops-servicos-no-cluster.md) | Layout do ToggleMaster: um chart base, um values por serviço, onde o CD grava a tag; segredo, migration e `Deployment` em ondas | aceita |
 
 ### Documentação
 
@@ -98,6 +99,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0030](0030-esteira-de-iac-por-ciclo-de-vida.md) | Destroy agendado toda noite: um esquecimento custa no máximo até a 01:00, e não US$ 8,40 por dia | aceita, exceto no horário do destroy agendado |
 | [0031](0031-stage-addons.md) | O Karpenter só sobe spot, com teto de 16 vCPU: a base on-demand é o node group fixo | aceita |
 | [0033](0033-destroy-agendado-em-duas-tentativas.md) | A previsão da 0030 falhou na primeira noite: com duas tentativas, um esquecimento custa até a 01:23, ou até as 02:47 | aceita |
+| [0034](0034-gitops-servicos-no-cluster.md) | Requests e limits de cada serviço no values, ponto de partida para o rightsizing por commit; sem autoscaling até haver métrica | aceita |
 
 ### IaC
 
@@ -141,6 +143,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0028](0028-alpine-atualizado-a-cada-build.md) | As imagens Python levam as correções do Alpine publicadas até o build, sem esperar a imagem oficial | aceita |
 | [0029](0029-stage-infra.md) | Uma role IRSA por serviço; o código dos módulos passa a ser escaneado; cada exceção com o motivo ao lado | aceita, exceto nos workflows de apply e destroy |
 | [0031](0031-stage-addons.md) | A senha do Argo CD no SSM, nunca no repositório; acesso só por túnel; a role de plan lê o cluster, mas não escreve | aceita |
+| [0034](0034-gitops-servicos-no-cluster.md) | Serviços só `ClusterIP`, sem exposição até haver autenticação e domínio; a `DATABASE_URL` só pelo External Secrets | aceita |
 
 ### Serviços
 
@@ -158,6 +161,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0014](0014-ong-consultada-por-id-e-causa-desconhecida.md) | O `ngo-service` ganha `GET /ngos/<id>`; a doação para ONG inexistente soma como causa `desconhecida` | aceita |
 | [0016](0016-ranking-le-so-o-dia-e-marcador-expira.md) | Total da causa com chave `DIA#` · `CAUSA#`; marcador da doação expira em 15 dias | aceita |
 | [0017](0017-analytics-se-declara-doente-quando-o-laco-para.md) | Timeout de 3 s no `ngo-service` sem retentativa; lote processado uma mensagem por vez | aceita |
+| [0034](0034-gitops-servicos-no-cluster.md) | As tabelas por um Job de migration a cada sync, com o SQL idempotente; o `donation-service` com duas réplicas | aceita |
 
 ---
 
@@ -200,6 +204,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0031](0031-stage-addons.md) | A stage `addons`: a base da plataforma por Terraform, o resto pelo Argo CD | 02/12 |
 | [0032](0032-copiloto-de-troubleshooting-com-ia.md) | Um copiloto de troubleshooting com a IA da AWS (ideia em aberto) | 02/12 |
 | [0033](0033-destroy-agendado-em-duas-tentativas.md) | O destroy agendado fora do minuto cheio, em duas tentativas | 03/12 |
+| [0034](0034-gitops-servicos-no-cluster.md) | Os serviços no cluster pelo GitOps: um chart base, um values por serviço | 03/12 |
 
 ---
 
