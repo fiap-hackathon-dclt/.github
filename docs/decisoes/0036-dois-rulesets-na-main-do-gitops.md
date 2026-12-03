@@ -1,6 +1,6 @@
 # 0036 — Dois rulesets na `main` do GitOps: a deploy key pula o PR, mas não reescreve o histórico
 
-**Status:** aceita · **Domínio:** GitOps · Segurança · CI/CD · **Data:** 03/12/2026 · **Fase:** 5 · **Validação:** parcial: em 03/12, `GET /rules/branches/main` mostrou as quatro regras ativas, com `strict=false`, e um push direto de pessoa foi recusado com `GH013` pelo PR obrigatório e pelo check. Falta o push da deploy key passar
+**Status:** aceita · **Domínio:** GitOps · Segurança · CI/CD · **Data:** 03/12/2026 · **Fase:** 5 · **Validação:** validada em 03/12. `GET /rules/branches/main` mostrou as quatro regras ativas, com `strict=false`, e um push direto de pessoa foi recusado com `GH013` pelo PR obrigatório e pelo check. Os 4 pushes do CD foram avaliados como `bypass` no `main-por-pr`, cujas duas regras falharam, e passaram no `historico-protegido` (*rule suites* do GitHub). O GitHub atribui os pushes da deploy key a quem a registrou
 
 ## Contexto
 

@@ -1,6 +1,6 @@
 # 0037 — CI e CD no mesmo workflow, um arquivo por serviço com o nome do serviço
 
-**Status:** aceita · **Domínio:** CI/CD · **Data:** 03/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita · **Domínio:** CI/CD · **Data:** 03/12/2026 · **Fase:** 5 · **Validação:** validada em 03/12. No PR #14 dos microsserviços, o Git registrou as 4 renomeações no commit separado, e os 4 jobs `cd` apareceram como *skipped* dentro da execução de cada serviço. No merge (`dd819a1`), cada serviço teve uma execução só, com `ci` e `cd`, sem nenhuma execução extra
 
 ## Contexto
 
