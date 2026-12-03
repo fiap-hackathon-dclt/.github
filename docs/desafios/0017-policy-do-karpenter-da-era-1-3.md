@@ -30,7 +30,11 @@ O módulo veio do ToggleMaster, que usava o Karpenter 1.3.3. As permissões que 
 
 ## Solução
 
-Em aberto.
+A policy do módulo passou a ser igual à oficial da 1.15.3, na tag `v1.2.0` da biblioteca ([terraform-aws-modules#3](https://github.com/fiap-hackathon-dclt/terraform-aws-modules/pull/3)), como registrado na [0031](../decisoes/0031-stage-addons.md):
+- entraram as 5 ações que faltavam; o `iam:ListInstanceProfiles` fica num statement próprio, com `Resource: "*"`, como na oficial;
+- saiu o `ec2:DescribeAvailabilityZones`, que a oficial não tem.
+
+> **03/12/2026, conferido depois do apply** ([PR #6](https://github.com/fiap-hackathon-dclt/solidarytech-iac/pull/6)): nenhum `AccessDenied` nos logs do Karpenter; `EC2NodeClass` e `NodePool` `Ready`.
 
 ## Como verificar
 

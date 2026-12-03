@@ -1,6 +1,6 @@
 # 0031 — A stage `addons`: a base da plataforma por Terraform, o resto pelo Argo CD
 
-**Status:** aceita · **Domínio:** IaC · GitOps · Segurança · FinOps · **Data:** 02/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita · **Domínio:** IaC · GitOps · Segurança · FinOps · **Data:** 02/12/2026 · **Fase:** 5 · **Validação:** parcial em 03/12: apply com 9 recursos; `ClusterSecretStore` válido; Karpenter sem `AccessDenied`, mas ainda sem ter subido um nó spot; a *root application* com o erro esperado, sem `applications/`
 
 ## Contexto
 

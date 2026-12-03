@@ -31,3 +31,4 @@ Seções: **Sintoma · Investigação · Causa · Solução · Como verificar.**
 | [0015](0015-codigo-dos-modulos-sem-scan.md) | O código dos módulos não é escaneado em lugar nenhum | `terraform-aws-modules` |
 | [0016](0016-rds-subiu-na-minor-padrao.md) | O RDS subiu no PostgreSQL 18.3, e não no 18.7 decidido | `solidarytech-iac` |
 | [0017](0017-policy-do-karpenter-da-era-1-3.md) | A policy do Karpenter no módulo é da época da versão 1.3 | `terraform-aws-modules` |
+| [0018](0018-destroy-agendado-nao-rodou.md) | O destroy agendado não rodou na madrugada de 03/12 | `solidarytech-iac` |
