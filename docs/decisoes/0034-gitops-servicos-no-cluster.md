@@ -49,6 +49,8 @@ Ordem do sync: segredo e configuração (onda 0) → migration (onda 1) → `Dep
 
 - **Exposição e domínio.** Reaberto em 03/12 e adiado para uma etapa própria. Ficaram levantados o CloudFront com ALB interno (HTTPS sem domínio), o domínio no Route 53 (registro fora dos créditos) e a API sem autenticação, que lista nome e e-mail de voluntários
 - **O CD automático:** o token do GitHub, a proteção da `main` do `solidarytech-gitops` e a validação dos manifestos no PR
+
+  > **03/12/2026:** decidido na [0035](0035-cd-automatico-com-deploy-key-no-ssm.md): uma deploy key guardada no SSM, um ruleset com a deploy key como exceção e um workflow de validação no PR.
 - **O `securityContext` dos pods** (`runAsNonRoot`, sem escalada de privilégio). As imagens já rodam sem root ([0005](0005-imagens-minimas-com-cache.md)), mas o pod não exige isso
 - **O nome do finalizer das Applications**, que o Kubernetes 1.37 recomenda trocar por um com domínio e barra
 

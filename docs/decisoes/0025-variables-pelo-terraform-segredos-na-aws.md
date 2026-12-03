@@ -42,6 +42,8 @@ O provider `github` do Terraform gerencia variables (`github_actions_variable`) 
 
 - Os nomes e a hierarquia dos parâmetros no SSM
 - O passo dos workflows reutilizáveis que busca um segredo no SSM
+
+  > **03/12/2026:** decidido na [0035](0035-cd-automatico-com-deploy-key-no-ssm.md): o `cd.yml` v3.0.0 assume a role de CI e lê a deploy key do gitops no SSM.
 - O monitoramento da data de expiração do token
 
 ## Onde aprofundar

@@ -33,3 +33,4 @@ Seções: **Sintoma · Investigação · Causa · Solução · Como verificar.**
 | [0017](0017-policy-do-karpenter-da-era-1-3.md) | A policy do Karpenter no módulo é da época da versão 1.3 | `terraform-aws-modules` |
 | [0018](0018-destroy-agendado-nao-rodou.md) | O destroy agendado não rodou na madrugada de 03/12 | `solidarytech-iac` |
 | [0019](0019-condicao-do-token-do-ecr-publico.md) | A role de plan não consegue o token do ECR público, mesmo com a permissão | `solidarytech-iac` |
+| [0020](0020-deploy-keys-desligadas-na-org.md) | O GitHub recusa a deploy key do CD: organizações novas nascem com deploy keys desligadas | `solidarytech-iac` |
