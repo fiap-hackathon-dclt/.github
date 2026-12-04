@@ -70,6 +70,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0040](0040-segredo-digitado-entra-pelo-github.md) | O `IaC — Foundation` ganha o botão e um job que copia os segredos do environment `production` para a AWS antes do Terraform | aceita, exceto no workflow da conta do Datadog |
 | [0041](0041-workflow-proprio-para-a-observabilidade.md) | `IaC — Observability`, separado da `foundation`: trocar a key do Datadog não roda o Terraform da plataforma | aceita |
 | [0042](0042-environment-production-e-o-que-muda-producao.md) | Todo job que muda produção declara o environment: a aba *Deployments* vira o histórico de applies e destroys | aceita |
+| [0043](0043-destroy-agendado-so-de-madrugada.md) | O agendado confere a hora em Brasília e só derruba entre 00:00 e 06:59; o GitHub chegou a entregá-lo 9 horas atrasado | aceita |
 
 ### GitOps
 
@@ -111,6 +112,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0033](0033-destroy-agendado-em-duas-tentativas.md) | A previsão da 0030 falhou na primeira noite: com duas tentativas, um esquecimento custa até a 01:23, ou até as 02:47 | aceita |
 | [0034](0034-gitops-servicos-no-cluster.md) | Requests e limits de cada serviço no values, ponto de partida para o rightsizing por commit; sem autoscaling até haver métrica | aceita |
 | [0038](0038-observabilidade-collector-no-meio-pilha-no-gitops.md) | Prometheus e Loki sem disco: sem EBS CSI, sem volume para guardar dados que morrem no destroy da madrugada | aceita |
+| [0043](0043-destroy-agendado-so-de-madrugada.md) | Um agendado atrasado não derruba o ambiente em uso; a rede de segurança de custo continua furada e o destroy manual ao fim do dia segue necessário | aceita |
 
 ### IaC
 
@@ -232,6 +234,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0040](0040-segredo-digitado-entra-pelo-github.md) | Segredo que uma pessoa digita entra pelo GitHub, e a esteira grava na AWS | 04/12 |
 | [0041](0041-workflow-proprio-para-a-observabilidade.md) | Um workflow próprio para as ferramentas de observabilidade | 04/12 |
 | [0042](0042-environment-production-e-o-que-muda-producao.md) | O environment `production` é "o que muda produção" | 04/12 |
+| [0043](0043-destroy-agendado-so-de-madrugada.md) | O destroy agendado só derruba de madrugada | 04/12 |
 
 ---
 
