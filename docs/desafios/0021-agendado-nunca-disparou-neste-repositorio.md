@@ -23,6 +23,8 @@ O workflow tem uma única execução, a manual de 02/12. **Nenhum evento `schedu
 - **Isso desmente a causa provável do desafio 0018:** o minuto cheio não explica. O agendado do ToggleMaster, no minuto cheio, disparou, e os nossos, fora dele, não.
 - O status do GitHub não mostra incidente de Actions em dezembro até agora. As causas conhecidas de agendado que não dispara (inatividade por 60 dias, fork, arquivo fora da branch padrão, workflow desativado) não se aplicam.
 
+> **04/12/2026, à tarde: os agendados do dia chegaram, com 8 a 9 horas de atraso.** O de 04:23 UTC foi criado às 13:54:46 (~9h31 depois), e o de 05:47 UTC, às 14:06:11 (~8h19 depois), os dois no commit `9767cf6`. O primeiro derrubou a `addons` e a `infra` entre 13:55 e 14:10 UTC, **no meio do dia de trabalho**, com o ambiente em uso. O segundo esperou o primeiro, não achou cluster e terminou sem nada a fazer. Os agendados de 03/12 continuam sem execução nenhuma. O sintoma passa a ser: o agendado chega com horas de atraso ou não chega, como os do ToggleMaster, que chegaram até quase um dia depois.
+
 ## Causa
 
 Não confirmada. O problema está no nosso repositório ou no workflow, e não no agendador do GitHub como um todo.
