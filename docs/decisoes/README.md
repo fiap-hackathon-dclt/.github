@@ -61,11 +61,12 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0025](0025-variables-pelo-terraform-segredos-na-aws.md) | As variables das esteiras são gravadas pelo provider `github` do Terraform, sem cópia manual | aceita |
 | [0027](0027-esteira-de-iac-e-stage-foundation.md) | `reusable-workflows` v2.0.0: plan sem resumo por IA, Terraform 1.17.2 e state com KMS; plan no PR, apply no merge | aceita |
 | [0028](0028-alpine-atualizado-a-cada-build.md) | `python-ci` v2.1.0: o estágio final das imagens Python é refeito a cada build, sem cache | aceita |
-| [0030](0030-esteira-de-iac-por-ciclo-de-vida.md) | Um workflow de IaC por ciclo de vida, no desenho do ToggleMaster: `iac-apply`, `iac-destroy` e `iac-foundation` | aceita, exceto no horário do destroy agendado |
+| [0030](0030-esteira-de-iac-por-ciclo-de-vida.md) | Um workflow de IaC por ciclo de vida, no desenho do ToggleMaster: `iac-apply`, `iac-destroy` e `iac-foundation` | aceita, exceto no horário do destroy agendado e na aprovação do destroy manual |
 | [0033](0033-destroy-agendado-em-duas-tentativas.md) | O `schedule` do GitHub não é garantido: o destroy roda fora do minuto cheio e com uma segunda tentativa | aceita |
 | [0035](0035-cd-automatico-com-deploy-key-no-ssm.md) | O CD é um job no workflow do CI, depois da imagem publicada; o `cd.yml` v3.0.0 lê a chave no SSM e tenta o push até 3 vezes | aceita, exceto no ruleset do gitops |
 | [0036](0036-dois-rulesets-na-main-do-gitops.md) | O check `Validate manifests` é obrigatório nos PRs do gitops, sem exigir a branch atualizada: cada deploy desatualizaria todos os PRs | aceita |
 | [0037](0037-ci-e-cd-no-mesmo-workflow-por-servico.md) | CI e CD no mesmo arquivo por serviço, com o nome do serviço: o deploy fica preso à execução que testou a imagem, sem o `workflow_run` do ToggleMaster | aceita |
+| [0039](0039-environment-production-sem-aprovacao.md) | O destroy manual roda depois de digitar `DESTROY`, sem esperar aprovação: quem dispara era o mesmo login que aprovava | aceita |
 
 ### GitOps
 
@@ -77,6 +78,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0034](0034-gitops-servicos-no-cluster.md) | Layout do ToggleMaster: um chart base, um values por serviço, onde o CD grava a tag; segredo, migration e `Deployment` em ondas | aceita |
 | [0035](0035-cd-automatico-com-deploy-key-no-ssm.md) | A `main` do gitops só aceita PR validado, com uma exceção: a deploy key do CD, que grava a tag direto | aceita, exceto no ruleset do gitops |
 | [0036](0036-dois-rulesets-na-main-do-gitops.md) | Dois rulesets: a deploy key pula o PR, mas ninguém apaga a `main` nem reescreve o histórico de promoções | aceita |
+| [0038](0038-observabilidade-collector-no-meio-pilha-no-gitops.md) | Collector, Prometheus, Grafana e Loki entram por `platform/observability/`, cada chart de terceiro num chart "embrulho" | aceita |
 
 ### Documentação
 
@@ -101,10 +103,11 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0016](0016-ranking-le-so-o-dia-e-marcador-expira.md) | O ranking lê uma partição, não a tabela inteira; o TTL apaga os marcadores sem custo | aceita |
 | [0020](0020-keda-na-plataforma.md) | O importador do DefectDojo é um ScaledJob: zero pods enquanto ninguém roda a esteira | aceita |
 | [0029](0029-stage-infra.md) | US$ 0,35/h ligada, medido: um NAT, EKS fora do suporte estendido, banco `db.t4g.micro` e os recursos de log e monitoramento com custo deixados de fora | aceita, exceto nos workflows de apply e destroy |
-| [0030](0030-esteira-de-iac-por-ciclo-de-vida.md) | Destroy agendado toda noite: um esquecimento custa no máximo até a 01:00, e não US$ 8,40 por dia | aceita, exceto no horário do destroy agendado |
+| [0030](0030-esteira-de-iac-por-ciclo-de-vida.md) | Destroy agendado toda noite: um esquecimento custa no máximo até a 01:00, e não US$ 8,40 por dia | aceita, exceto no horário do destroy agendado e na aprovação do destroy manual |
 | [0031](0031-stage-addons.md) | O Karpenter só sobe spot, com teto de 16 vCPU: a base on-demand é o node group fixo | aceita |
 | [0033](0033-destroy-agendado-em-duas-tentativas.md) | A previsão da 0030 falhou na primeira noite: com duas tentativas, um esquecimento custa até a 01:23, ou até as 02:47 | aceita |
 | [0034](0034-gitops-servicos-no-cluster.md) | Requests e limits de cada serviço no values, ponto de partida para o rightsizing por commit; sem autoscaling até haver métrica | aceita |
+| [0038](0038-observabilidade-collector-no-meio-pilha-no-gitops.md) | Prometheus e Loki sem disco: sem EBS CSI, sem volume para guardar dados que morrem no destroy da madrugada | aceita |
 
 ### IaC
 
@@ -132,6 +135,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0017](0017-analytics-se-declara-doente-quando-o-laco-para.md) | O `/health` responde 503 se o laço parar; logs em JSON | aceita |
 | [0010](0010-consumidor-soma-arrecadacao-por-causa.md) | A métrica de arrecadação leva só o rótulo de causa, para não multiplicar séries cobradas no APM | aceita |
 | [0032](0032-copiloto-de-troubleshooting-com-ia.md) | Ideia em aberto: um copiloto de troubleshooting com a IA da AWS, além do Watchdog do Datadog | proposta |
+| [0038](0038-observabilidade-collector-no-meio-pilha-no-gitops.md) | A pilha do ToggleMaster com o Collector no meio: os serviços conhecem um endereço só, e a plataforma entra antes do código | aceita |
 
 ### Segurança
 
@@ -151,6 +155,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0034](0034-gitops-servicos-no-cluster.md) | Serviços só `ClusterIP`, sem exposição até haver autenticação e domínio; a `DATABASE_URL` só pelo External Secrets | aceita |
 | [0035](0035-cd-automatico-com-deploy-key-no-ssm.md) | A credencial do CD escreve só no gitops, mora no SSM e é decifrada, pela role de CI, só naquele parâmetro | aceita, exceto no ruleset do gitops |
 | [0036](0036-dois-rulesets-na-main-do-gitops.md) | A exceção de um ruleset vale para todas as regras dele: separar em dois impede a deploy key de dar force push | aceita |
+| [0039](0039-environment-production-sem-aprovacao.md) | O `production` sem revisor: a trava que continua é a regra de branch, só a `main` declara o environment e assume a role de apply | aceita |
 
 ### Serviços
 
@@ -215,6 +220,8 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0035](0035-cd-automatico-com-deploy-key-no-ssm.md) | CD automático: a esteira grava a tag no GitOps com uma deploy key guardada no SSM | 03/12 |
 | [0036](0036-dois-rulesets-na-main-do-gitops.md) | Dois rulesets na `main` do GitOps: a deploy key pula o PR, mas não reescreve o histórico | 03/12 |
 | [0037](0037-ci-e-cd-no-mesmo-workflow-por-servico.md) | CI e CD no mesmo workflow, um arquivo por serviço com o nome do serviço | 03/12 |
+| [0038](0038-observabilidade-collector-no-meio-pilha-no-gitops.md) | Observabilidade: Collector no meio, a pilha do ToggleMaster no GitOps e sem disco | 03/12 |
+| [0039](0039-environment-production-sem-aprovacao.md) | O environment `production` sem aprovação: a trava é a branch e o `DESTROY` digitado | 04/12 |
 
 ---
 

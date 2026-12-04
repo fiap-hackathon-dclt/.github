@@ -26,6 +26,8 @@ A única execução é a manual de 02/12. Não houve custo, porque essa execuç�
 
 Não confirmada. A mais provável, pela documentação, é o horário cheio: `0 4` cai no início da hora, que é o pico de carga, e nele o GitHub pode descartar a execução agendada.
 
+> **04/12/2026:** a causa provável acima foi desmentida. Fora do minuto cheio, os dois agendados também não dispararam, e o agendado do ToggleMaster, no minuto cheio, disparou na mesma noite ([desafio 0021](0021-agendado-nunca-disparou-neste-repositorio.md)).
+
 O destroy noturno é a proteção de custo do ambiente. Se ele falhar com o ambiente de pé, o ambiente fica ligado até alguém perceber, a cerca de US$ 0,35/h.
 
 ## Solução
