@@ -37,3 +37,5 @@ Seções: **Sintoma · Investigação · Causa · Solução · Como verificar.**
 | [0021](0021-agendado-nunca-disparou-neste-repositorio.md) | O destroy agendado nunca disparou neste repositório, nem fora do minuto cheio | `solidarytech-iac` |
 | [0022](0022-push-sem-evento-no-pr.md) | O push foi para um PR que já tinha sido mergeado | `solidarytech-iac` |
 | [0023](0023-dependency-build-com-chart-lock-exige-repositorio.md) | Com o `Chart.lock` versionado, o `helm dependency build` exige o repositório cadastrado | `solidarytech-gitops` |
+| [0024](0024-grafana-oomkilled-pelo-limite-de-memoria.md) | O Grafana morria na inicialização: o limite de memória estava abaixo do mínimo do próprio Grafana | `solidarytech-gitops` |
+| [0025](0025-port-forward-nao-alcanca-o-collector.md) | O port-forward não alcançava o Collector: os receivers escutavam só no IP do pod | `solidarytech-gitops` |
