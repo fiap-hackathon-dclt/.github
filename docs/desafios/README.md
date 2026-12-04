@@ -35,3 +35,4 @@ Seções: **Sintoma · Investigação · Causa · Solução · Como verificar.**
 | [0019](0019-condicao-do-token-do-ecr-publico.md) | A role de plan não consegue o token do ECR público, mesmo com a permissão | `solidarytech-iac` |
 | [0020](0020-deploy-keys-desligadas-na-org.md) | O GitHub recusa a deploy key do CD: organizações novas nascem com deploy keys desligadas | `solidarytech-iac` |
 | [0021](0021-agendado-nunca-disparou-neste-repositorio.md) | O destroy agendado nunca disparou neste repositório, nem fora do minuto cheio | `solidarytech-iac` |
+| [0022](0022-push-sem-evento-no-pr.md) | O GitHub gravou o push, mas o PR não andou e a esteira não rodou | `solidarytech-iac` |

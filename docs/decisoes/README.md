@@ -67,7 +67,8 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0036](0036-dois-rulesets-na-main-do-gitops.md) | O check `Validate manifests` é obrigatório nos PRs do gitops, sem exigir a branch atualizada: cada deploy desatualizaria todos os PRs | aceita |
 | [0037](0037-ci-e-cd-no-mesmo-workflow-por-servico.md) | CI e CD no mesmo arquivo por serviço, com o nome do serviço: o deploy fica preso à execução que testou a imagem, sem o `workflow_run` do ToggleMaster | aceita |
 | [0039](0039-environment-production-sem-aprovacao.md) | O destroy manual roda depois de digitar `DESTROY`, sem esperar aprovação: quem dispara era o mesmo login que aprovava | aceita |
-| [0040](0040-segredo-digitado-entra-pelo-github.md) | O `IaC — Foundation` ganha o botão e um job que copia os segredos do environment `production` para a AWS antes do Terraform | aceita |
+| [0040](0040-segredo-digitado-entra-pelo-github.md) | O `IaC — Foundation` ganha o botão e um job que copia os segredos do environment `production` para a AWS antes do Terraform | aceita, exceto no workflow da conta do Datadog |
+| [0041](0041-workflow-proprio-para-a-observabilidade.md) | `IaC — Observability`, separado da `foundation`: trocar a key do Datadog não roda o Terraform da plataforma | aceita |
 
 ### GitOps
 
@@ -124,7 +125,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0027](0027-esteira-de-iac-e-stage-foundation.md) | Stage `foundation` com ECR, role de CI e variable do GitHub, nunca destruída | aceita |
 | [0029](0029-stage-infra.md) | Stage `infra`: VPC, EKS 1.37, PostgreSQL 18, DynamoDB, filas, IRSA e segredos, num ambiente que sobe e desce | aceita, exceto nos workflows de apply e destroy |
 | [0031](0031-stage-addons.md) | Stage `addons`: a base da plataforma por `helm_release`, lendo o SSM da `infra`; a biblioteca na `v1.2.0` | aceita, exceto em quem grava a senha do Argo CD |
-| [0040](0040-segredo-digitado-entra-pelo-github.md) | O bootstrap encolhe para o que vem antes do Terraform e a deploy key; os parâmetros dos segredos digitados são gravados pela esteira | aceita |
+| [0040](0040-segredo-digitado-entra-pelo-github.md) | O bootstrap encolhe para o que vem antes do Terraform e a deploy key; os parâmetros dos segredos digitados são gravados pela esteira | aceita, exceto no workflow da conta do Datadog |
 
 ### Observabilidade
 
@@ -138,6 +139,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0010](0010-consumidor-soma-arrecadacao-por-causa.md) | A métrica de arrecadação leva só o rótulo de causa, para não multiplicar séries cobradas no APM | aceita |
 | [0032](0032-copiloto-de-troubleshooting-com-ia.md) | Ideia em aberto: um copiloto de troubleshooting com a IA da AWS, além do Watchdog do Datadog | proposta |
 | [0038](0038-observabilidade-collector-no-meio-pilha-no-gitops.md) | A pilha do ToggleMaster com o Collector no meio: os serviços conhecem um endereço só, e a plataforma entra antes do código | aceita |
+| [0041](0041-workflow-proprio-para-a-observabilidade.md) | As contas das ferramentas de observabilidade têm workflow próprio: na troca de trial, gravar a key e remontar a conta é um clique | aceita |
 
 ### Segurança
 
@@ -158,7 +160,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0035](0035-cd-automatico-com-deploy-key-no-ssm.md) | A credencial do CD escreve só no gitops, mora no SSM e é decifrada, pela role de CI, só naquele parâmetro | aceita, exceto no ruleset do gitops |
 | [0036](0036-dois-rulesets-na-main-do-gitops.md) | A exceção de um ruleset vale para todas as regras dele: separar em dois impede a deploy key de dar force push | aceita |
 | [0039](0039-environment-production-sem-aprovacao.md) | O `production` sem revisor: a trava que continua é a regra de branch, só a `main` declara o environment e assume a role de apply | aceita |
-| [0040](0040-segredo-digitado-entra-pelo-github.md) | Segredo digitado entra pelo environment `production`, e não por script local; o GitHub guarda só esses, e os gerados ficam na AWS | aceita |
+| [0040](0040-segredo-digitado-entra-pelo-github.md) | Segredo digitado entra pelo environment `production`, e não por script local; o GitHub guarda só esses, e os gerados ficam na AWS | aceita, exceto no workflow da conta do Datadog |
 
 ### Serviços
 
@@ -226,6 +228,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0038](0038-observabilidade-collector-no-meio-pilha-no-gitops.md) | Observabilidade: Collector no meio, a pilha do ToggleMaster no GitOps e sem disco | 03/12 |
 | [0039](0039-environment-production-sem-aprovacao.md) | O environment `production` sem aprovação: a trava é a branch e o `DESTROY` digitado | 04/12 |
 | [0040](0040-segredo-digitado-entra-pelo-github.md) | Segredo que uma pessoa digita entra pelo GitHub, e a esteira grava na AWS | 04/12 |
+| [0041](0041-workflow-proprio-para-a-observabilidade.md) | Um workflow próprio para as ferramentas de observabilidade | 04/12 |
 
 ---
 

@@ -1,6 +1,10 @@
 # 0040 — Segredo que uma pessoa digita entra pelo GitHub, e a esteira grava na AWS
 
-**Status:** aceita · **Domínio:** Segurança · CI/CD · IaC · **Data:** 04/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita, exceto em qual workflow grava a conta do Datadog, superada pela [0041](0041-workflow-proprio-para-a-observabilidade.md) · **Domínio:** Segurança · CI/CD · IaC · **Data:** 04/12/2026 · **Fase:** 5 · **Validação:** não validada
+
+> **04/12/2026, superada em parte pela [0041](0041-workflow-proprio-para-a-observabilidade.md).**
+> - **O que caiu:** o job `datadog` no `IaC — Foundation`. A conta do Datadog passa a ser gravada pelo job `secrets` do `IaC — Observability`, um workflow próprio para as ferramentas de observabilidade.
+> - **O que continua valendo:** a regra pela origem do valor; o environment `production` como lugar único de digitar; o job `secrets` do `IaC — Foundation` com o token e a senha do Argo CD; secret vazio não apaga nada; a validação da key no site.
 
 ## Contexto
 
