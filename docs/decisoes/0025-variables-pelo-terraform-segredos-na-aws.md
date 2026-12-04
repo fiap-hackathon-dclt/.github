@@ -1,6 +1,10 @@
 # 0025 — Variables do GitHub pelo Terraform, segredos na AWS
 
-**Status:** aceita · **Domínio:** CI/CD · Segurança · **Validação:** não validada · **Data:** 30/11/2026 · **Fase:** 5
+**Status:** aceita, exceto nos segredos que uma pessoa digita, superada pela [0040](0040-segredo-digitado-entra-pelo-github.md) · **Domínio:** CI/CD · Segurança · **Validação:** não validada · **Data:** 30/11/2026 · **Fase:** 5
+
+> **04/12/2026, superada em parte pela [0040](0040-segredo-digitado-entra-pelo-github.md).**
+> - **O que caiu:** "o GitHub guarda zero segredos" e o token do provider gravado pelo bootstrap. Os segredos que uma pessoa digita (o token do Terraform, a senha do Argo CD, as keys do Datadog) entram como secrets do environment `production`, e a esteira os grava na AWS.
+> - **O que continua valendo:** os identificadores como variables gravadas pelo Terraform; os segredos gerados na AWS ficam só na AWS; o token com só *Variables: Read and write*; quem consome lê da AWS, depois do OIDC.
 
 ## Contexto
 

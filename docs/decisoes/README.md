@@ -58,7 +58,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0021](0021-workflows-reutilizaveis-v1.md) | `reusable-workflows` v1.0.0: por subdiretório, Go do `go.mod`, `publish` opcional, cache por serviço | aceita |
 | [0022](0022-relatorios-antes-dos-gates-e-produto-por-servico.md) | Cada scanner gera o relatório antes do gate, para um CRITICAL não deixar de ser enviado | aceita |
 | [0023](0023-testes-fora-do-bandit.md) | No `python-ci` v1.1.0, o Bandit ignora `tests/` e `conftest.py` | aceita |
-| [0025](0025-variables-pelo-terraform-segredos-na-aws.md) | As variables das esteiras são gravadas pelo provider `github` do Terraform, sem cópia manual | aceita |
+| [0025](0025-variables-pelo-terraform-segredos-na-aws.md) | As variables das esteiras são gravadas pelo provider `github` do Terraform, sem cópia manual | aceita, exceto nos segredos que uma pessoa digita |
 | [0027](0027-esteira-de-iac-e-stage-foundation.md) | `reusable-workflows` v2.0.0: plan sem resumo por IA, Terraform 1.17.2 e state com KMS; plan no PR, apply no merge | aceita |
 | [0028](0028-alpine-atualizado-a-cada-build.md) | `python-ci` v2.1.0: o estágio final das imagens Python é refeito a cada build, sem cache | aceita |
 | [0030](0030-esteira-de-iac-por-ciclo-de-vida.md) | Um workflow de IaC por ciclo de vida, no desenho do ToggleMaster: `iac-apply`, `iac-destroy` e `iac-foundation` | aceita, exceto no horário do destroy agendado e na aprovação do destroy manual |
@@ -67,6 +67,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0036](0036-dois-rulesets-na-main-do-gitops.md) | O check `Validate manifests` é obrigatório nos PRs do gitops, sem exigir a branch atualizada: cada deploy desatualizaria todos os PRs | aceita |
 | [0037](0037-ci-e-cd-no-mesmo-workflow-por-servico.md) | CI e CD no mesmo arquivo por serviço, com o nome do serviço: o deploy fica preso à execução que testou a imagem, sem o `workflow_run` do ToggleMaster | aceita |
 | [0039](0039-environment-production-sem-aprovacao.md) | O destroy manual roda depois de digitar `DESTROY`, sem esperar aprovação: quem dispara era o mesmo login que aprovava | aceita |
+| [0040](0040-segredo-digitado-entra-pelo-github.md) | O `IaC — Foundation` ganha o botão e um job que copia os segredos do environment `production` para a AWS antes do Terraform | aceita |
 
 ### GitOps
 
@@ -74,7 +75,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 |---|---|---|
 | [0001](0001-servicos-juntos-plataforma-separada.md) | O estado desejado do cluster tem repositório próprio, e o CD escreve nele | aceita, exceto no `.github` |
 | [0018](0018-defectdojo-no-eks-pelo-argo-cd.md) | O DefectDojo entra pelo chart oficial, gerido pelo Argo CD | aceita, exceto no produto por repositório |
-| [0031](0031-stage-addons.md) | O Argo CD sobe com a root application em `applications/` do `solidarytech-gitops`: tudo o que estiver lá entra no cluster | aceita |
+| [0031](0031-stage-addons.md) | O Argo CD sobe com a root application em `applications/` do `solidarytech-gitops`: tudo o que estiver lá entra no cluster | aceita, exceto em quem grava a senha do Argo CD |
 | [0034](0034-gitops-servicos-no-cluster.md) | Layout do ToggleMaster: um chart base, um values por serviço, onde o CD grava a tag; segredo, migration e `Deployment` em ondas | aceita |
 | [0035](0035-cd-automatico-com-deploy-key-no-ssm.md) | A `main` do gitops só aceita PR validado, com uma exceção: a deploy key do CD, que grava a tag direto | aceita, exceto no ruleset do gitops |
 | [0036](0036-dois-rulesets-na-main-do-gitops.md) | Dois rulesets: a deploy key pula o PR, mas ninguém apaga a `main` nem reescreve o histórico de promoções | aceita |
@@ -104,7 +105,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0020](0020-keda-na-plataforma.md) | O importador do DefectDojo é um ScaledJob: zero pods enquanto ninguém roda a esteira | aceita |
 | [0029](0029-stage-infra.md) | US$ 0,35/h ligada, medido: um NAT, EKS fora do suporte estendido, banco `db.t4g.micro` e os recursos de log e monitoramento com custo deixados de fora | aceita, exceto nos workflows de apply e destroy |
 | [0030](0030-esteira-de-iac-por-ciclo-de-vida.md) | Destroy agendado toda noite: um esquecimento custa no máximo até a 01:00, e não US$ 8,40 por dia | aceita, exceto no horário do destroy agendado e na aprovação do destroy manual |
-| [0031](0031-stage-addons.md) | O Karpenter só sobe spot, com teto de 16 vCPU: a base on-demand é o node group fixo | aceita |
+| [0031](0031-stage-addons.md) | O Karpenter só sobe spot, com teto de 16 vCPU: a base on-demand é o node group fixo | aceita, exceto em quem grava a senha do Argo CD |
 | [0033](0033-destroy-agendado-em-duas-tentativas.md) | A previsão da 0030 falhou na primeira noite: com duas tentativas, um esquecimento custa até a 01:23, ou até as 02:47 | aceita |
 | [0034](0034-gitops-servicos-no-cluster.md) | Requests e limits de cada serviço no values, ponto de partida para o rightsizing por commit; sem autoscaling até haver métrica | aceita |
 | [0038](0038-observabilidade-collector-no-meio-pilha-no-gitops.md) | Prometheus e Loki sem disco: sem EBS CSI, sem volume para guardar dados que morrem no destroy da madrugada | aceita |
@@ -118,11 +119,12 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0012](0012-totais-do-consumidor-no-dynamodb.md) | Uma tabela pelo módulo `dynamodb`, sob demanda, acessada pelo papel IAM do pod, sem senha | aceita, exceto no modelo da causa e do marcador |
 | [0019](0019-relatorios-no-s3-importados-pelo-keda.md) | O bucket de relatórios e a fila de notificação ficam no stage de infra; o bucket tem `force_destroy` | aceita, exceto no caminho dos relatórios |
 | [0020](0020-keda-na-plataforma.md) | O KEDA entra na plataforma; o operador tem papel IAM próprio, só para ler o tamanho da fila | aceita |
-| [0024](0024-bootstrap-em-bash.md) | O backend e as roles da esteira de IaC nascem de um script bash local e idempotente; o resto, no Terraform | aceita |
+| [0024](0024-bootstrap-em-bash.md) | O backend e as roles da esteira de IaC nascem de um script bash local e idempotente; o resto, no Terraform | aceita, exceto no token do GitHub |
 | [0026](0026-provider-aws-6-e-modulos-v1.md) | Provider AWS `~> 6.0`, Terraform `~> 1.17`; módulos na `v1.0.0`, com os exemplos validando o código local | aceita |
 | [0027](0027-esteira-de-iac-e-stage-foundation.md) | Stage `foundation` com ECR, role de CI e variable do GitHub, nunca destruída | aceita |
 | [0029](0029-stage-infra.md) | Stage `infra`: VPC, EKS 1.37, PostgreSQL 18, DynamoDB, filas, IRSA e segredos, num ambiente que sobe e desce | aceita, exceto nos workflows de apply e destroy |
-| [0031](0031-stage-addons.md) | Stage `addons`: a base da plataforma por `helm_release`, lendo o SSM da `infra`; a biblioteca na `v1.2.0` | aceita |
+| [0031](0031-stage-addons.md) | Stage `addons`: a base da plataforma por `helm_release`, lendo o SSM da `infra`; a biblioteca na `v1.2.0` | aceita, exceto em quem grava a senha do Argo CD |
+| [0040](0040-segredo-digitado-entra-pelo-github.md) | O bootstrap encolhe para o que vem antes do Terraform e a deploy key; os parâmetros dos segredos digitados são gravados pela esteira | aceita |
 
 ### Observabilidade
 
@@ -146,16 +148,17 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0019](0019-relatorios-no-s3-importados-pelo-keda.md) | Nada fica exposto: a esteira grava no S3, o cluster importa, e a interface só abre por port-forward | aceita, exceto no caminho dos relatórios |
 | [0022](0022-relatorios-antes-dos-gates-e-produto-por-servico.md) | Cada serviço é um produto no DefectDojo; o achado mais grave é enviado antes de o gate reprovar | aceita |
 | [0023](0023-testes-fora-do-bandit.md) | Os `assert` dos testes deixam de afogar o achado real do Bandit: de 17 e 19 achados para 1 | aceita |
-| [0024](0024-bootstrap-em-bash.md) | Duas roles de IaC: só leitura no PR, admin só na `main`; `sub` exata, sem curinga | aceita |
-| [0025](0025-variables-pelo-terraform-segredos-na-aws.md) | O GitHub guarda só variables; os segredos ficam no SSM e a esteira os busca depois do OIDC | aceita |
+| [0024](0024-bootstrap-em-bash.md) | Duas roles de IaC: só leitura no PR, admin só na `main`; `sub` exata, sem curinga | aceita, exceto no token do GitHub |
+| [0025](0025-variables-pelo-terraform-segredos-na-aws.md) | O GitHub guarda só variables; os segredos ficam no SSM e a esteira os busca depois do OIDC | aceita, exceto nos segredos que uma pessoa digita |
 | [0027](0027-esteira-de-iac-e-stage-foundation.md) | A role de CI só é assumida no push na `main`; nada entra na `main` do IaC sem o plan verde | aceita |
 | [0028](0028-alpine-atualizado-a-cada-build.md) | As imagens Python levam as correções do Alpine publicadas até o build, sem esperar a imagem oficial | aceita |
 | [0029](0029-stage-infra.md) | Uma role IRSA por serviço; o código dos módulos passa a ser escaneado; cada exceção com o motivo ao lado | aceita, exceto nos workflows de apply e destroy |
-| [0031](0031-stage-addons.md) | A senha do Argo CD no SSM, nunca no repositório; acesso só por túnel; a role de plan lê o cluster, mas não escreve | aceita |
+| [0031](0031-stage-addons.md) | A senha do Argo CD no SSM, nunca no repositório; acesso só por túnel; a role de plan lê o cluster, mas não escreve | aceita, exceto em quem grava a senha do Argo CD |
 | [0034](0034-gitops-servicos-no-cluster.md) | Serviços só `ClusterIP`, sem exposição até haver autenticação e domínio; a `DATABASE_URL` só pelo External Secrets | aceita |
 | [0035](0035-cd-automatico-com-deploy-key-no-ssm.md) | A credencial do CD escreve só no gitops, mora no SSM e é decifrada, pela role de CI, só naquele parâmetro | aceita, exceto no ruleset do gitops |
 | [0036](0036-dois-rulesets-na-main-do-gitops.md) | A exceção de um ruleset vale para todas as regras dele: separar em dois impede a deploy key de dar force push | aceita |
 | [0039](0039-environment-production-sem-aprovacao.md) | O `production` sem revisor: a trava que continua é a regra de branch, só a `main` declara o environment e assume a role de apply | aceita |
+| [0040](0040-segredo-digitado-entra-pelo-github.md) | Segredo digitado entra pelo environment `production`, e não por script local; o GitHub guarda só esses, e os gerados ficam na AWS | aceita |
 
 ### Serviços
 
@@ -222,6 +225,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0037](0037-ci-e-cd-no-mesmo-workflow-por-servico.md) | CI e CD no mesmo workflow, um arquivo por serviço com o nome do serviço | 03/12 |
 | [0038](0038-observabilidade-collector-no-meio-pilha-no-gitops.md) | Observabilidade: Collector no meio, a pilha do ToggleMaster no GitOps e sem disco | 03/12 |
 | [0039](0039-environment-production-sem-aprovacao.md) | O environment `production` sem aprovação: a trava é a branch e o `DESTROY` digitado | 04/12 |
+| [0040](0040-segredo-digitado-entra-pelo-github.md) | Segredo que uma pessoa digita entra pelo GitHub, e a esteira grava na AWS | 04/12 |
 
 ---
 

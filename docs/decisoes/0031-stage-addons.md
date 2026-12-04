@@ -1,6 +1,10 @@
 # 0031 — A stage `addons`: a base da plataforma por Terraform, o resto pelo Argo CD
 
-**Status:** aceita · **Domínio:** IaC · GitOps · Segurança · FinOps · **Data:** 02/12/2026 · **Fase:** 5 · **Validação:** validada em 03/12: apply com 9 recursos; `ClusterSecretStore` válido; Karpenter sem `AccessDenied`; um pod de teste fez o Karpenter subir uma `t3a.micro` spot em 45 s, com as 3 tags, e a consolidação removeu o nó 130 s depois de o pod ser apagado; a *root application* com o erro esperado, sem `applications/`; o apply seguinte e o plan pela role de plan sem mudanças, com o hash da senha estável (este, depois do [desafio 0019](../desafios/0019-condicao-do-token-do-ecr-publico.md)); login no Argo CD com a senha fixa, pelo `kubectl port-forward`
+**Status:** aceita, exceto em quem grava a senha do Argo CD, superada pela [0040](0040-segredo-digitado-entra-pelo-github.md) · **Domínio:** IaC · GitOps · Segurança · FinOps · **Data:** 02/12/2026 · **Fase:** 5 · **Validação:** validada em 03/12: apply com 9 recursos; `ClusterSecretStore` válido; Karpenter sem `AccessDenied`; um pod de teste fez o Karpenter subir uma `t3a.micro` spot em 45 s, com as 3 tags, e a consolidação removeu o nó 130 s depois de o pod ser apagado; a *root application* com o erro esperado, sem `applications/`; o apply seguinte e o plan pela role de plan sem mudanças, com o hash da senha estável (este, depois do [desafio 0019](../desafios/0019-condicao-do-token-do-ecr-publico.md)); login no Argo CD com a senha fixa, pelo `kubectl port-forward`
+
+> **04/12/2026, superada em parte pela [0040](0040-segredo-digitado-entra-pelo-github.md).**
+> - **O que caiu:** a senha do Argo CD gravada pelo bootstrap, e o descarte do "secret do GitHub". A senha é cadastrada no environment `production`, e o `IaC — Foundation` a grava no mesmo parâmetro do SSM.
+> - **O que continua valendo:** a senha fixa no SSM, lida pela `addons`; o hash bcrypt guardado num `terraform_data`; o acesso só por túnel; todo o resto desta ADR.
 
 ## Contexto
 

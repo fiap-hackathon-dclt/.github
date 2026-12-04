@@ -1,6 +1,10 @@
 # 0024 — O bootstrap é um script bash local, só com o que vem antes do Terraform
 
-**Status:** aceita · **Domínio:** IaC · Segurança · **Data:** 30/11/2026 · **Fase:** 5
+**Status:** aceita, exceto no token do GitHub, superada pela [0040](0040-segredo-digitado-entra-pelo-github.md) · **Domínio:** IaC · Segurança · **Data:** 30/11/2026 · **Fase:** 5
+
+> **04/12/2026, superada em parte pela [0040](0040-segredo-digitado-entra-pelo-github.md).**
+> - **O que caiu:** o bootstrap gravar o token do GitHub no SSM (`GITHUB_TERRAFORM_TOKEN=... ./bootstrap.sh`). O token é cadastrado no environment `production`, e o `IaC — Foundation` o grava no mesmo parâmetro.
+> - **O que continua valendo:** o script bash local e idempotente com o backend, a chave KMS, o OIDC e as duas roles; a leitura do token pela role de plan.
 
 ## Contexto
 
