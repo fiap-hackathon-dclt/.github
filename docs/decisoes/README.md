@@ -83,6 +83,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0035](0035-cd-automatico-com-deploy-key-no-ssm.md) | A `main` do gitops só aceita PR validado, com uma exceção: a deploy key do CD, que grava a tag direto | aceita, exceto no ruleset do gitops |
 | [0036](0036-dois-rulesets-na-main-do-gitops.md) | Dois rulesets: a deploy key pula o PR, mas ninguém apaga a `main` nem reescreve o histórico de promoções | aceita |
 | [0038](0038-observabilidade-collector-no-meio-pilha-no-gitops.md) | Collector, Prometheus, Grafana e Loki entram por `platform/observability/`, cada chart de terceiro num chart "embrulho" | aceita |
+| [0044](0044-conta-do-datadog-trocavel.md) | `datadog.enabled` no values do Collector liga e desliga a conta, o exporter e as variáveis; o Reloader reinicia o pod na troca | aceita |
 
 ### Documentação
 
@@ -143,6 +144,8 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0032](0032-copiloto-de-troubleshooting-com-ia.md) | Ideia em aberto: um copiloto de troubleshooting com a IA da AWS, além do Watchdog do Datadog | proposta |
 | [0038](0038-observabilidade-collector-no-meio-pilha-no-gitops.md) | A pilha do ToggleMaster com o Collector no meio: os serviços conhecem um endereço só, e a plataforma entra antes do código | aceita |
 | [0041](0041-workflow-proprio-para-a-observabilidade.md) | As contas das ferramentas de observabilidade têm workflow próprio: na troca de trial, gravar a key e remontar a conta é um clique | aceita |
+| [0044](0044-conta-do-datadog-trocavel.md) | A plataforma sobe sem conta; uma conta nova se remonta sozinha, pelo Collector e pelo Terraform | aceita |
+| [0045](0045-collector-envia-pelo-exporter-do-datadog.md) | Exporter e connector do Datadog, como no ToggleMaster, e não o OTLP padrão que o Datadog recomenda hoje: provado e sem plano de trocar de fornecedor | aceita |
 
 ### Segurança
 
@@ -235,6 +238,8 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0041](0041-workflow-proprio-para-a-observabilidade.md) | Um workflow próprio para as ferramentas de observabilidade | 04/12 |
 | [0042](0042-environment-production-e-o-que-muda-producao.md) | O environment `production` é "o que muda produção" | 04/12 |
 | [0043](0043-destroy-agendado-so-de-madrugada.md) | O destroy agendado só derruba de madrugada | 04/12 |
+| [0044](0044-conta-do-datadog-trocavel.md) | A conta do Datadog trocável: um liga/desliga no Collector, o Reloader e nada feito à mão | 04/12 |
+| [0045](0045-collector-envia-pelo-exporter-do-datadog.md) | O Collector envia ao Datadog pelo exporter e pelo connector do Datadog | 04/12 |
 
 ---
 
