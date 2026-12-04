@@ -1,6 +1,6 @@
 # 0030 — A esteira de IaC no desenho do ToggleMaster: um workflow por ciclo de vida, e destroy toda noite
 
-**Status:** aceita, exceto no horário do destroy agendado, superada pela [0033](0033-destroy-agendado-em-duas-tentativas.md), e na aprovação do destroy manual, superada pela [0039](0039-environment-production-sem-aprovacao.md) · **Domínio:** CI/CD · FinOps · **Data:** 02/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita, exceto no horário do destroy agendado, superada pela [0033](0033-destroy-agendado-em-duas-tentativas.md), e na aprovação do destroy manual, superada pela [0039](0039-environment-production-sem-aprovacao.md), e na expressão do environment, superada pela [0042](0042-environment-production-e-o-que-muda-producao.md) · **Domínio:** CI/CD · FinOps · **Data:** 02/12/2026 · **Fase:** 5 · **Validação:** não validada
 
 > **03/12/2026, superada em parte pela [0033](0033-destroy-agendado-em-duas-tentativas.md).**
 > - **O que caiu:** o agendamento único às 04:00 UTC e a previsão "um esquecimento custa no máximo até a 01:00". Na primeira madrugada, o GitHub não disparou o agendado ([desafio 0018](../desafios/0018-destroy-agendado-nao-rodou.md)). O destroy passa a rodar às 01:23 e de novo às 02:47.
@@ -9,6 +9,10 @@
 > **04/12/2026, superada em parte pela [0039](0039-environment-production-sem-aprovacao.md).**
 > - **O que caiu:** a aprovação do environment `production` no destroy manual.
 > - **O que continua valendo:** o destroy manual exige digitar `DESTROY` e só roda na `main`; todo o resto desta ADR e da nota acima.
+
+> **04/12/2026, superada em parte pela [0042](0042-environment-production-e-o-que-muda-producao.md).**
+> - **O que caiu:** a expressão que tirava o environment do destroy agendado. Sem aprovação, o destroy declara o `production` sempre, como todo job que muda produção.
+> - **O que continua valendo:** o destroy agendado sem confirmação; todo o resto desta ADR e das notas acima.
 
 ## Contexto
 

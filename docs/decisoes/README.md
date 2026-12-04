@@ -61,7 +61,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0025](0025-variables-pelo-terraform-segredos-na-aws.md) | As variables das esteiras são gravadas pelo provider `github` do Terraform, sem cópia manual | aceita, exceto nos segredos que uma pessoa digita |
 | [0027](0027-esteira-de-iac-e-stage-foundation.md) | `reusable-workflows` v2.0.0: plan sem resumo por IA, Terraform 1.17.2 e state com KMS; plan no PR, apply no merge | aceita |
 | [0028](0028-alpine-atualizado-a-cada-build.md) | `python-ci` v2.1.0: o estágio final das imagens Python é refeito a cada build, sem cache | aceita |
-| [0030](0030-esteira-de-iac-por-ciclo-de-vida.md) | Um workflow de IaC por ciclo de vida, no desenho do ToggleMaster: `iac-apply`, `iac-destroy` e `iac-foundation` | aceita, exceto no horário do destroy agendado e na aprovação do destroy manual |
+| [0030](0030-esteira-de-iac-por-ciclo-de-vida.md) | Um workflow de IaC por ciclo de vida, no desenho do ToggleMaster: `iac-apply`, `iac-destroy` e `iac-foundation` | aceita, exceto no horário do destroy agendado, na aprovação do destroy manual e na expressão do environment |
 | [0033](0033-destroy-agendado-em-duas-tentativas.md) | O `schedule` do GitHub não é garantido: o destroy roda fora do minuto cheio e com uma segunda tentativa | aceita |
 | [0035](0035-cd-automatico-com-deploy-key-no-ssm.md) | O CD é um job no workflow do CI, depois da imagem publicada; o `cd.yml` v3.0.0 lê a chave no SSM e tenta o push até 3 vezes | aceita, exceto no ruleset do gitops |
 | [0036](0036-dois-rulesets-na-main-do-gitops.md) | O check `Validate manifests` é obrigatório nos PRs do gitops, sem exigir a branch atualizada: cada deploy desatualizaria todos os PRs | aceita |
@@ -69,6 +69,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0039](0039-environment-production-sem-aprovacao.md) | O destroy manual roda depois de digitar `DESTROY`, sem esperar aprovação: quem dispara era o mesmo login que aprovava | aceita |
 | [0040](0040-segredo-digitado-entra-pelo-github.md) | O `IaC — Foundation` ganha o botão e um job que copia os segredos do environment `production` para a AWS antes do Terraform | aceita, exceto no workflow da conta do Datadog |
 | [0041](0041-workflow-proprio-para-a-observabilidade.md) | `IaC — Observability`, separado da `foundation`: trocar a key do Datadog não roda o Terraform da plataforma | aceita |
+| [0042](0042-environment-production-e-o-que-muda-producao.md) | Todo job que muda produção declara o environment: a aba *Deployments* vira o histórico de applies e destroys | aceita |
 
 ### GitOps
 
@@ -105,7 +106,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0016](0016-ranking-le-so-o-dia-e-marcador-expira.md) | O ranking lê uma partição, não a tabela inteira; o TTL apaga os marcadores sem custo | aceita |
 | [0020](0020-keda-na-plataforma.md) | O importador do DefectDojo é um ScaledJob: zero pods enquanto ninguém roda a esteira | aceita |
 | [0029](0029-stage-infra.md) | US$ 0,35/h ligada, medido: um NAT, EKS fora do suporte estendido, banco `db.t4g.micro` e os recursos de log e monitoramento com custo deixados de fora | aceita, exceto nos workflows de apply e destroy |
-| [0030](0030-esteira-de-iac-por-ciclo-de-vida.md) | Destroy agendado toda noite: um esquecimento custa no máximo até a 01:00, e não US$ 8,40 por dia | aceita, exceto no horário do destroy agendado e na aprovação do destroy manual |
+| [0030](0030-esteira-de-iac-por-ciclo-de-vida.md) | Destroy agendado toda noite: um esquecimento custa no máximo até a 01:00, e não US$ 8,40 por dia | aceita, exceto no horário do destroy agendado, na aprovação do destroy manual e na expressão do environment |
 | [0031](0031-stage-addons.md) | O Karpenter só sobe spot, com teto de 16 vCPU: a base on-demand é o node group fixo | aceita, exceto em quem grava a senha do Argo CD |
 | [0033](0033-destroy-agendado-em-duas-tentativas.md) | A previsão da 0030 falhou na primeira noite: com duas tentativas, um esquecimento custa até a 01:23, ou até as 02:47 | aceita |
 | [0034](0034-gitops-servicos-no-cluster.md) | Requests e limits de cada serviço no values, ponto de partida para o rightsizing por commit; sem autoscaling até haver métrica | aceita |
@@ -161,6 +162,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0036](0036-dois-rulesets-na-main-do-gitops.md) | A exceção de um ruleset vale para todas as regras dele: separar em dois impede a deploy key de dar force push | aceita |
 | [0039](0039-environment-production-sem-aprovacao.md) | O `production` sem revisor: a trava que continua é a regra de branch, só a `main` declara o environment e assume a role de apply | aceita |
 | [0040](0040-segredo-digitado-entra-pelo-github.md) | Segredo digitado entra pelo environment `production`, e não por script local; o GitHub guarda só esses, e os gerados ficam na AWS | aceita, exceto no workflow da conta do Datadog |
+| [0042](0042-environment-production-e-o-que-muda-producao.md) | Os segredos digitados como secrets do environment, legíveis só por jobs da `main` | aceita |
 
 ### Serviços
 
@@ -229,6 +231,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0039](0039-environment-production-sem-aprovacao.md) | O environment `production` sem aprovação: a trava é a branch e o `DESTROY` digitado | 04/12 |
 | [0040](0040-segredo-digitado-entra-pelo-github.md) | Segredo que uma pessoa digita entra pelo GitHub, e a esteira grava na AWS | 04/12 |
 | [0041](0041-workflow-proprio-para-a-observabilidade.md) | Um workflow próprio para as ferramentas de observabilidade | 04/12 |
+| [0042](0042-environment-production-e-o-que-muda-producao.md) | O environment `production` é "o que muda produção" | 04/12 |
 
 ---
 
