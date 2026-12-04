@@ -1,6 +1,6 @@
 # 0040 — Segredo que uma pessoa digita entra pelo GitHub, e a esteira grava na AWS
 
-**Status:** aceita, exceto em qual workflow grava a conta do Datadog, superada pela [0041](0041-workflow-proprio-para-a-observabilidade.md) · **Domínio:** Segurança · CI/CD · IaC · **Data:** 04/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita, exceto em qual workflow grava a conta do Datadog, superada pela [0041](0041-workflow-proprio-para-a-observabilidade.md) · **Domínio:** Segurança · CI/CD · IaC · **Data:** 04/12/2026 · **Fase:** 5 · **Validação:** parcial em 04/12. O job `secrets` do `IaC — Foundation` leu os secrets do environment e gravou o token e a senha do Argo CD no SSM (versão 3 dos dois parâmetros); a `foundation` e a `addons` aplicaram em seguida, lendo deles. Com a key do Datadog ainda não cadastrada, o job avisou "sem key no GitHub, mantido como está" e terminou verde. Cadastrada, a key foi validada no site e gravada junto com ele. O repositório não tem nenhum secret: estão todos no environment. Falta: rodar a seção do bootstrap que garante o environment e entrar no Grafana com a senha gravada pela esteira
 
 > **04/12/2026, superada em parte pela [0041](0041-workflow-proprio-para-a-observabilidade.md).**
 > - **O que caiu:** o job `datadog` no `IaC — Foundation`. A conta do Datadog passa a ser gravada pelo job `secrets` do `IaC — Observability`, um workflow próprio para as ferramentas de observabilidade.

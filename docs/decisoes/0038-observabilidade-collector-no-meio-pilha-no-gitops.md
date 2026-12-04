@@ -1,6 +1,6 @@
 # 0038 — Observabilidade: Collector no meio, a pilha do ToggleMaster no GitOps e sem disco
 
-**Status:** aceita · **Domínio:** Observabilidade · GitOps · FinOps · **Data:** 03/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita · **Domínio:** Observabilidade · GitOps · FinOps · **Data:** 03/12/2026 · **Fase:** 5 · **Validação:** parcial em 04/12. As 4 Applications da plataforma ficaram `Synced` e `Healthy`. Métrica, log e trace de teste, enviados por OTLP ao endereço único do Collector, voltaram `HTTP 200`: a métrica apareceu no Prometheus e o log no Loki, e o Prometheus raspa o Collector e o Loki. Nenhum PVC; o Prometheus usa `emptyDir` de 4 Gi e o Loki, de 2 Gi. Medido com a pilha parada: cerca de 970 Mi de memória e 83m de CPU (Prometheus 398 Mi, Grafana 395 Mi, Loki 55 Mi, Collector 49 Mi, o resto 74 Mi). Falta: ver o trace e os dados de teste na interface do Datadog
 
 ## Contexto
 

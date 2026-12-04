@@ -1,6 +1,6 @@
 # 0044 — A conta do Datadog trocável: um liga/desliga no Collector, o Reloader e nada feito à mão
 
-**Status:** aceita · **Domínio:** Observabilidade · GitOps · **Data:** 04/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita · **Domínio:** Observabilidade · GitOps · **Data:** 04/12/2026 · **Fase:** 5 · **Validação:** parcial em 04/12. Com `datadog.enabled: true`, o `ExternalSecret` `datadog-account` ficou `SecretSynced`, o pod recebeu a conta pelo `envFrom`, e o exporter validou a key no Datadog. O Reloader detectou a mudança do ConfigMap no merge do PR #6 do gitops e reiniciou o Collector 2 min depois do merge, e a Application continuou `Synced`. Falta: a troca de conta, com o Secret mudando sem PR, e a plataforma subindo no cluster com `datadog.enabled: false`
 
 ## Contexto
 

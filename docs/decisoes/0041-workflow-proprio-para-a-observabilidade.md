@@ -1,6 +1,6 @@
 # 0041 — Um workflow próprio para as ferramentas de observabilidade
 
-**Status:** aceita · **Domínio:** CI/CD · Observabilidade · **Data:** 04/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita · **Domínio:** CI/CD · Observabilidade · **Data:** 04/12/2026 · **Fase:** 5 · **Validação:** validada em 04/12, pelo push. No merge do PR #14 do `solidarytech-iac` (`4404c7d`), o job `secrets` do `IaC — Observability` gravou a senha do Grafana e a conta do Datadog (`solidarytech/datadog/account`, site `datadoghq.com`), com a key validada antes, sem rodar o Terraform da `foundation`. Os dois segredos ficaram com a tag `ManagedBy=iac-observability`
 
 ## Contexto
 

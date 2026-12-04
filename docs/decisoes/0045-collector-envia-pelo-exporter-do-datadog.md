@@ -1,6 +1,6 @@
 # 0045 — O Collector envia ao Datadog pelo exporter e pelo connector do Datadog
 
-**Status:** aceita · **Domínio:** Observabilidade · **Data:** 04/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita · **Domínio:** Observabilidade · **Data:** 04/12/2026 · **Fase:** 5 · **Validação:** parcial em 04/12. O Collector contrib 0.166.0 subiu com o exporter e o connector do Datadog nos pipelines, o exporter registrou "API key validation successful", e a telemetria de teste foi enviada a `api.datadoghq.com` sem erro no log. Falta: ver os dados na interface do Datadog e as páginas de serviço do APM com tráfego dos serviços, na etapa 2
 
 ## Contexto
 
