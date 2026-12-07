@@ -115,6 +115,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0034](0034-gitops-servicos-no-cluster.md) | Requests e limits de cada serviço no values, ponto de partida para o rightsizing por commit; sem autoscaling até haver métrica | aceita |
 | [0038](0038-observabilidade-collector-no-meio-pilha-no-gitops.md) | Prometheus e Loki sem disco: sem EBS CSI, sem volume para guardar dados que morrem no destroy da madrugada | aceita |
 | [0043](0043-destroy-agendado-so-de-madrugada.md) | Um agendado atrasado não derruba o ambiente em uso; a rede de segurança de custo continua furada e o destroy manual ao fim do dia segue necessário | aceita |
+| [0047](0047-metricas-http-no-padrao-estavel.md) | Sem o rótulo `http_host` do padrão antigo, um cliente não cria séries cobradas só por mandar outro `Host`; sem `http/dup`, nada em dobro | aceita |
 
 ### IaC
 
@@ -148,6 +149,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0044](0044-conta-do-datadog-trocavel.md) | A plataforma sobe sem conta; uma conta nova se remonta sozinha, pelo Collector e pelo Terraform | aceita |
 | [0045](0045-collector-envia-pelo-exporter-do-datadog.md) | Exporter e connector do Datadog, como no ToggleMaster, e não o OTLP padrão que o Datadog recomenda hoje: provado e sem plano de trocar de fornecedor | aceita |
 | [0046](0046-instrumentacao-dos-servicos.md) | Uma doação vira um trace só; logs por OTLP com o `trace_id`; 100% dos traces, sem o `/health` | aceita |
+| [0047](0047-metricas-http-no-padrao-estavel.md) | A mesma métrica HTTP nos quatro serviços: um SLI é uma consulta só | aceita |
 
 ### Segurança
 
@@ -244,6 +246,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0044](0044-conta-do-datadog-trocavel.md) | A conta do Datadog trocável: um liga/desliga no Collector, o Reloader e nada feito à mão | 04/12 |
 | [0045](0045-collector-envia-pelo-exporter-do-datadog.md) | O Collector envia ao Datadog pelo exporter e pelo connector do Datadog | 04/12 |
 | [0046](0046-instrumentacao-dos-servicos.md) | Instrumentação: SDK no Go, zero-code no Python, logs por OTLP e a telemetria ligada pelo chart | 07/12 |
+| [0047](0047-metricas-http-no-padrao-estavel.md) | Métricas HTTP no padrão estável do OpenTelemetry, nos quatro serviços | 07/12 |
 
 ---
 
