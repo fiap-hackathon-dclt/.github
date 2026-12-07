@@ -84,6 +84,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0036](0036-dois-rulesets-na-main-do-gitops.md) | Dois rulesets: a deploy key pula o PR, mas ninguém apaga a `main` nem reescreve o histórico de promoções | aceita |
 | [0038](0038-observabilidade-collector-no-meio-pilha-no-gitops.md) | Collector, Prometheus, Grafana e Loki entram por `platform/observability/`, cada chart de terceiro num chart "embrulho" | aceita |
 | [0044](0044-conta-do-datadog-trocavel.md) | `datadog.enabled` no values do Collector liga e desliga a conta, o exporter e as variáveis; o Reloader reinicia o pod na troca | aceita |
+| [0046](0046-instrumentacao-dos-servicos.md) | Um bloco `otel` no chart base, ligado por serviço; a lista de causas da métrica fica no values, e mudá-la é um PR sem build | aceita |
 
 ### Documentação
 
@@ -146,6 +147,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0041](0041-workflow-proprio-para-a-observabilidade.md) | As contas das ferramentas de observabilidade têm workflow próprio: na troca de trial, gravar a key e remontar a conta é um clique | aceita |
 | [0044](0044-conta-do-datadog-trocavel.md) | A plataforma sobe sem conta; uma conta nova se remonta sozinha, pelo Collector e pelo Terraform | aceita |
 | [0045](0045-collector-envia-pelo-exporter-do-datadog.md) | Exporter e connector do Datadog, como no ToggleMaster, e não o OTLP padrão que o Datadog recomenda hoje: provado e sem plano de trocar de fornecedor | aceita |
+| [0046](0046-instrumentacao-dos-servicos.md) | Uma doação vira um trace só; logs por OTLP com o `trace_id`; 100% dos traces, sem o `/health` | aceita |
 
 ### Segurança
 
@@ -186,6 +188,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0016](0016-ranking-le-so-o-dia-e-marcador-expira.md) | Total da causa com chave `DIA#` · `CAUSA#`; marcador da doação expira em 15 dias | aceita |
 | [0017](0017-analytics-se-declara-doente-quando-o-laco-para.md) | Timeout de 3 s no `ngo-service` sem retentativa; lote processado uma mensagem por vez | aceita |
 | [0034](0034-gitops-servicos-no-cluster.md) | As tabelas por um Job de migration a cada sync, com o SQL idempotente; o `donation-service` com duas réplicas | aceita |
+| [0046](0046-instrumentacao-dos-servicos.md) | SDK no código Go, zero-code no Python; o envio à fila leva o contexto do trace, e o `ngo-service` deixa de esconder os spans do banco | aceita |
 
 ---
 
@@ -240,6 +243,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0043](0043-destroy-agendado-so-de-madrugada.md) | O destroy agendado só derruba de madrugada | 04/12 |
 | [0044](0044-conta-do-datadog-trocavel.md) | A conta do Datadog trocável: um liga/desliga no Collector, o Reloader e nada feito à mão | 04/12 |
 | [0045](0045-collector-envia-pelo-exporter-do-datadog.md) | O Collector envia ao Datadog pelo exporter e pelo connector do Datadog | 04/12 |
+| [0046](0046-instrumentacao-dos-servicos.md) | Instrumentação: SDK no Go, zero-code no Python, logs por OTLP e a telemetria ligada pelo chart | 07/12 |
 
 ---
 
