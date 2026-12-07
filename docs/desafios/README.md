@@ -42,3 +42,4 @@ Seções: **Sintoma · Investigação · Causa · Solução · Como verificar.**
 | [0026](0026-volunteer-responde-500-para-ngo-id-invalido.md) | O `volunteer-service` responde 500 para um `ngo_id` que não é número | `solidarytech-microservices` |
 | [0027](0027-service-instance-id-sobrescrito-no-fork.md) | Nos serviços Python, o `service.instance.id` vira um UUID, e não o nome do pod | `solidarytech-gitops` · `solidarytech-microservices` |
 | [0028](0028-increase-zerado-em-contador-novo.md) | Num contador recém-criado, o `increase()` do Prometheus dá zero | `solidarytech-gitops` |
+| [0029](0029-otel-go-do-togglemaster-reprova-no-lint.md) | O `otel.go` do ToggleMaster reprova no lint com o `otel` v1.48.0 | `solidarytech-microservices` |
