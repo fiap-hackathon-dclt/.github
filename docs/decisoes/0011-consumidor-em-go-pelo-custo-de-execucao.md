@@ -51,6 +51,9 @@ Os motivos secundários são dois. A imagem distroless deixa menos para o Trivy 
 - Os valores de requests e limits
 - O nome e a localização do consumidor no repositório
 - Se o `otelaws` injeta sozinho o `traceparent` nos atributos da mensagem, ou se a propagação continua manual
+
+  > 07/12/2026 — não injeta. O `otelaws` v0.73.0 põe o `traceparent` só no cabeçalho HTTP da chamada à AWS. Nos atributos da mensagem, a propagação é manual ([0048](0048-donation-service-banco-fila-e-desligamento.md)).
+
 - O tempo de inicialização e a transferência da imagem, que não foram medidos
 
 ## Onde aprofundar

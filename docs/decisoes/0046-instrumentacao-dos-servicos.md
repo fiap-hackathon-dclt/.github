@@ -14,7 +14,7 @@ Ler o código antes de decidir mostrou dois pontos que quebrariam a demonstraç�
 
 | # | Decisão |
 |---|---|
-| **I1** | **Go: SDK no código**, como o `otel.go` do ToggleMaster, com as bibliotecas oficiais de instrumentação do HTTP, do PostgreSQL, do SQS e do DynamoDB |
+| **I1** | **Go: SDK no código**, como o `otel.go` do ToggleMaster, com as bibliotecas oficiais de instrumentação do HTTP, do SQS e do DynamoDB, e uma da comunidade para o PostgreSQL, que não tem oficial ([0048](0048-donation-service-banco-fila-e-desligamento.md)) |
 | **I2** | **Python: zero-code**, com `opentelemetry-instrument` no `CMD` e os pacotes fixados no `requirements.txt` |
 | **I3** | **Logs por OTLP**, do SDK para o Collector. No stdout, para o `kubectl logs`: JSON nos serviços Go, e o `donation-service` passa do `log` para o `slog`; texto com o `trace_id` nos serviços Python |
 | **I4** | **Dois contadores no `analytics-service`:** valor arrecadado, com o rótulo `causa`, e doações para ONG inexistente. A lista de causas conhecidas fica no values do serviço, no gitops, e começa com "Proteção Animal", "Educação", "Fome" e `desconhecida`; qualquer outra vira `outras` |

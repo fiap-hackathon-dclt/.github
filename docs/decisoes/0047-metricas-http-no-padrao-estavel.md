@@ -42,6 +42,8 @@ O rótulo `http_host` do padrão antigo guarda o cabeçalho `Host` de quem chamo
 
 - Se o Go usa mesmo o padrão estável por padrão: conferido na 2c
 
+  > 07/12/2026 — pelo código-fonte, sim: o `otelhttp` v0.73.0 só registra a `http.server.request.duration`, das convenções v1.45.0. A confirmação no Prometheus fica para a validação da 2c.
+
 ## Onde aprofundar
 
 As [convenções semânticas de HTTP do OpenTelemetry](https://opentelemetry.io/docs/specs/semconv/http/http-metrics/) e o guia de migração para o padrão estável.

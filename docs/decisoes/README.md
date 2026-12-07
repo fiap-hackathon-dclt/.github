@@ -150,6 +150,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0045](0045-collector-envia-pelo-exporter-do-datadog.md) | Exporter e connector do Datadog, como no ToggleMaster, e não o OTLP padrão que o Datadog recomenda hoje: provado e sem plano de trocar de fornecedor | aceita |
 | [0046](0046-instrumentacao-dos-servicos.md) | Uma doação vira um trace só; logs por OTLP com o `trace_id`; 100% dos traces, sem o `/health` | aceita |
 | [0047](0047-metricas-http-no-padrao-estavel.md) | A mesma métrica HTTP nos quatro serviços: um SLI é uma consulta só | aceita |
+| [0048](0048-donation-service-banco-fila-e-desligamento.md) | A passagem pela fila aparece no trace, e um deploy não perde o último lote de telemetria | aceita |
 
 ### Segurança
 
@@ -191,6 +192,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0017](0017-analytics-se-declara-doente-quando-o-laco-para.md) | Timeout de 3 s no `ngo-service` sem retentativa; lote processado uma mensagem por vez | aceita |
 | [0034](0034-gitops-servicos-no-cluster.md) | As tabelas por um Job de migration a cada sync, com o SQL idempotente; o `donation-service` com duas réplicas | aceita |
 | [0046](0046-instrumentacao-dos-servicos.md) | SDK no código Go, zero-code no Python; o envio à fila leva o contexto do trace, e o `ngo-service` deixa de esconder os spans do banco | aceita |
+| [0048](0048-donation-service-banco-fila-e-desligamento.md) | O `donation-service` ganha desligamento gracioso, e o envio à fila continua assíncrono sem sair do trace | aceita |
 
 ---
 
@@ -247,6 +249,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0045](0045-collector-envia-pelo-exporter-do-datadog.md) | O Collector envia ao Datadog pelo exporter e pelo connector do Datadog | 04/12 |
 | [0046](0046-instrumentacao-dos-servicos.md) | Instrumentação: SDK no Go, zero-code no Python, logs por OTLP e a telemetria ligada pelo chart | 07/12 |
 | [0047](0047-metricas-http-no-padrao-estavel.md) | Métricas HTTP no padrão estável do OpenTelemetry, nos quatro serviços | 07/12 |
+| [0048](0048-donation-service-banco-fila-e-desligamento.md) | `donation-service`: `otelpgx` no banco, span de envio à fila e desligamento gracioso | 07/12 |
 
 ---
 
