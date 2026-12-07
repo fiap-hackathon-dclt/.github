@@ -35,3 +35,5 @@ Descartado: um hook `post_fork` no gunicorn para regravar o atributo, que seria 
 ## Como verificar
 
 O `k8s.pod.name` chega nos quatro serviços. Nos Python, conferido no Loki em 07/12.
+
+No `donation-service`, em Go, o `service.instance.id` é o nome do pod, como o chart define: `donation-service-5956659868-fbtsp` no Loki e no `exported_instance` do Prometheus, conferido em 07/12.

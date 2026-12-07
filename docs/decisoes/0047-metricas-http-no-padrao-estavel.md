@@ -1,6 +1,6 @@
 # 0047 — Métricas HTTP no padrão estável do OpenTelemetry, nos quatro serviços
 
-**Status:** aceita · **Domínio:** Observabilidade · FinOps · **Data:** 07/12/2026 · **Fase:** 5 · **Validação:** parcial em 07/12. No cluster, o `ngo` e o `volunteer` passaram a emitir só a `http_server_request_duration_seconds`, com `http_route`, `http_request_method` e `http_response_status_code`, sem `http_host`, e com os limites do histograma em segundos (0,005 a 10). As contagens bateram com o tráfego do teste (5, 2, 3, 5 e 1), e a métrica antiga não tem mais séries ativas. Falta: conferir o padrão das métricas HTTP do Go, na 2c
+**Status:** aceita · **Domínio:** Observabilidade · FinOps · **Data:** 07/12/2026 · **Fase:** 5 · **Validação:** validada em 07/12. No cluster, o `ngo` e o `volunteer` passaram a emitir só a `http_server_request_duration_seconds`, com `http_route`, `http_request_method` e `http_response_status_code`, sem `http_host`, e com os limites do histograma em segundos (0,005 a 10). As contagens bateram com o tráfego do teste (5, 2, 3, 5 e 1), e a métrica antiga não tem mais séries ativas. No `donation-service`, em Go, o `otelhttp` v0.73.0 emite a mesma métrica com os mesmos rótulos, e as contagens também bateram com o tráfego (3, 3 e 1)
 
 ## Contexto
 
