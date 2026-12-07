@@ -30,6 +30,8 @@ O rótulo `http_host` do padrão antigo guarda o cabeçalho `Host` de quem chamo
 
 **`http/dup`, os dois padrões ao mesmo tempo.** Dobra as séries, e no Datadog cada série customizada é cobrada.
 
+> 07/12/2026 — o Datadog fica sempre no plano gratuito, e o custo dele deixa de ser argumento. O descarte continua valendo: as séries HTTP do `ngo` e do `volunteer` dobrariam no Prometheus, e cada consulta teria de escolher entre os dois nomes.
+
 ## Consequências
 
 - Um SLI de latência ou de taxa de erro é uma consulta só para os quatro serviços

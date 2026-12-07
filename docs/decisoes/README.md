@@ -115,7 +115,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0034](0034-gitops-servicos-no-cluster.md) | Requests e limits de cada serviço no values, ponto de partida para o rightsizing por commit; sem autoscaling até haver métrica | aceita |
 | [0038](0038-observabilidade-collector-no-meio-pilha-no-gitops.md) | Prometheus e Loki sem disco: sem EBS CSI, sem volume para guardar dados que morrem no destroy da madrugada | aceita |
 | [0043](0043-destroy-agendado-so-de-madrugada.md) | Um agendado atrasado não derruba o ambiente em uso; a rede de segurança de custo continua furada e o destroy manual ao fim do dia segue necessário | aceita |
-| [0047](0047-metricas-http-no-padrao-estavel.md) | Sem o rótulo `http_host` do padrão antigo, um cliente não cria séries cobradas só por mandar outro `Host`; sem `http/dup`, nada em dobro | aceita |
+| [0047](0047-metricas-http-no-padrao-estavel.md) | Sem o rótulo `http_host` do padrão antigo, um cliente não cria séries novas no Prometheus só por mandar outro `Host`; sem `http/dup`, nada em dobro | aceita |
 
 ### IaC
 
@@ -151,6 +151,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0046](0046-instrumentacao-dos-servicos.md) | Uma doação vira um trace só; logs por OTLP com o `trace_id`; 100% dos traces, sem o `/health` | aceita |
 | [0047](0047-metricas-http-no-padrao-estavel.md) | A mesma métrica HTTP nos quatro serviços: um SLI é uma consulta só | aceita |
 | [0048](0048-donation-service-banco-fila-e-desligamento.md) | A passagem pela fila aparece no trace, e um deploy não perde o último lote de telemetria | aceita |
+| [0049](0049-analytics-service-sqs-metricas-e-causas.md) | A lista de traces mostra só doações, sem uma leitura da fila a cada 20 s; as métricas de negócio não contam duplicata | aceita |
 
 ### Segurança
 
@@ -193,6 +194,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0034](0034-gitops-servicos-no-cluster.md) | As tabelas por um Job de migration a cada sync, com o SQL idempotente; o `donation-service` com duas réplicas | aceita |
 | [0046](0046-instrumentacao-dos-servicos.md) | SDK no código Go, zero-code no Python; o envio à fila leva o contexto do trace, e o `ngo-service` deixa de esconder os spans do banco | aceita |
 | [0048](0048-donation-service-banco-fila-e-desligamento.md) | O `donation-service` ganha desligamento gracioso, e o envio à fila continua assíncrono sem sair do trace | aceita |
+| [0049](0049-analytics-service-sqs-metricas-e-causas.md) | Sem a lista de causas, o `analytics-service` não sobe: o erro aparece no deploy, e não numa métrica errada | aceita |
 
 ---
 
@@ -250,6 +252,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0046](0046-instrumentacao-dos-servicos.md) | Instrumentação: SDK no Go, zero-code no Python, logs por OTLP e a telemetria ligada pelo chart | 07/12 |
 | [0047](0047-metricas-http-no-padrao-estavel.md) | Métricas HTTP no padrão estável do OpenTelemetry, nos quatro serviços | 07/12 |
 | [0048](0048-donation-service-banco-fila-e-desligamento.md) | `donation-service`: `otelpgx` no banco, span de envio à fila e desligamento gracioso | 07/12 |
+| [0049](0049-analytics-service-sqs-metricas-e-causas.md) | `analytics-service`: o SQS instrumentado só no `DeleteMessage`, as métricas em português e a lista de causas obrigatória | 07/12 |
 
 ---
 
