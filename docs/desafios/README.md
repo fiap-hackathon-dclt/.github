@@ -40,3 +40,4 @@ Seções: **Sintoma · Investigação · Causa · Solução · Como verificar.**
 | [0024](0024-grafana-oomkilled-pelo-limite-de-memoria.md) | O Grafana morria na inicialização: o limite de memória estava abaixo do mínimo do próprio Grafana | `solidarytech-gitops` |
 | [0025](0025-port-forward-nao-alcanca-o-collector.md) | O port-forward não alcançava o Collector: os receivers escutavam só no IP do pod | `solidarytech-gitops` |
 | [0026](0026-volunteer-responde-500-para-ngo-id-invalido.md) | O `volunteer-service` responde 500 para um `ngo_id` que não é número | `solidarytech-microservices` |
+| [0027](0027-service-instance-id-sobrescrito-no-fork.md) | Nos serviços Python, o `service.instance.id` vira um UUID, e não o nome do pod | `solidarytech-gitops` · `solidarytech-microservices` |

@@ -50,6 +50,8 @@ A implementação vai em sub-etapas, com parada entre elas: o chart; os dois ser
 - O gunicorn fica com 1 worker: com mais, o SDK precisa ser iniciado no hook `post_fork`
 - Com 100%, o volume de traces cresce junto com o teste de carga da frente de SRE
 
+> 07/12/2026 — descoberto na validação da 2b ([desafio 0027](../desafios/0027-service-instance-id-sobrescrito-no-fork.md)): nos serviços Python, o SDK troca o `service.instance.id` do chart por um UUID depois do `fork` do gunicorn. Lá, o pod se identifica pelo `k8s.pod.name`, que o Collector acrescenta.
+
 ## O que esta decisão não resolve
 
 - Os SLIs, os SLOs e os dashboards: a frente de SRE

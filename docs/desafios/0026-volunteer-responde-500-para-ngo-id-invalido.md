@@ -17,6 +17,7 @@ O span `POST /volunteers` ficou com `Status: Error`.
 
 - O `register_volunteer` confere se os campos existem, mas converte o `ngo_id` com `int(data['ngo_id'])` fora do `try`. Um valor que não é número levanta `ValueError`, e o Flask responde 500.
 - O erro é do cliente, que mandou um dado inválido, e deveria ser 400, como os campos ausentes já são.
+- O defeito já era conhecido: o teste `test_register_volunteer_rejects_text_ngo_id` o documentava como `xfail` estrito desde a adaptação do serviço, mas ele não tinha virado desafio nem correção.
 
 ## Causa
 
@@ -28,7 +29,9 @@ Com a instrumentação, o 500 entra na taxa de erro do serviço. Um cliente mand
 
 ## Solução
 
-Em decisão.
+A conversão do `ngo_id` foi para um `try`: um valor em texto ou nulo responde 400, como os campos ausentes (PR #16 dos microsserviços). O teste `xfail` virou um teste normal, para os dois casos, que também confere que nada é gravado.
+
+**Lição:** um `xfail` documenta um defeito, mas não substitui o registro nem a correção.
 
 ## Como verificar
 
