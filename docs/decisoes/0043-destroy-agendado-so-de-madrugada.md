@@ -1,6 +1,6 @@
 # 0043 — O destroy agendado só derruba de madrugada
 
-**Status:** aceita · **Domínio:** CI/CD · FinOps · **Data:** 04/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita · **Domínio:** CI/CD · FinOps · **Data:** 04/12/2026 · **Fase:** 5 · **Validação:** parcial em 07/12. Os 4 agendados de 05 e 06/12 chegaram às 10h e às 11h em Brasília, com cerca de 9 horas de atraso. Todos terminaram verdes, com o aviso "fora da madrugada: o ambiente fica de pé", e o job `cluster`, a `addons` e a `infra` foram pulados. Falta: um agendado chegando dentro da janela e seguindo para o destroy
 
 ## Contexto
 

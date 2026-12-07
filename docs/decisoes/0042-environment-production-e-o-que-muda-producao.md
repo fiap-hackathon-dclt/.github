@@ -1,6 +1,6 @@
 # 0042 — O environment `production` é "o que muda produção"
 
-**Status:** aceita · **Domínio:** CI/CD · Segurança · **Data:** 04/12/2026 · **Fase:** 5 · **Validação:** parcial em 04/12. A aba *Deployments* do `solidarytech-iac` registrou 10 execuções no `production`, todas da `main`. Entre elas estão os applies da `foundation`, da `infra` e da `addons` depois do merge do PR #12 (`3fbeae8`), e os jobs `secrets` dos dois workflows. O environment tem só a regra de branch `main`, e os 5 secrets digitados estão nele, nenhum no repositório. Falta: um destroy, manual ou agendado, declarando o environment
+**Status:** aceita · **Domínio:** CI/CD · Segurança · **Data:** 04/12/2026 · **Fase:** 5 · **Validação:** validada em 07/12. Em 04/12, a aba *Deployments* do `solidarytech-iac` registrou 10 execuções no `production`, todas da `main`. Entre elas estão os applies da `foundation`, da `infra` e da `addons` depois do merge do PR #12 (`3fbeae8`), e os jobs `secrets` dos dois workflows. O environment tem só a regra de branch `main`, e os 5 secrets digitados estão nele, nenhum no repositório. O destroy manual de 04/12 às 17:02 em Brasília registrou os dois jobs, `addons` e `infra`, cada um com o link da execução
 
 ## Contexto
 
