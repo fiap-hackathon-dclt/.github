@@ -32,7 +32,7 @@ A [0046](0046-instrumentacao-dos-servicos.md) decidiu o SDK no código dos servi
 
 ## Consequências
 
-- No `donation-service`, uma doação vira os spans `POST /donations`, `INSERT`, `send <fila>` e `SQS.SendMessage`
+- No `donation-service`, uma doação vira os spans `POST /donations`, `query INSERT`, `send <fila>` e `SQS.SendMessage`. No primeiro uso do comando em cada conexão, um `prepare INSERT` aparece dentro da consulta
 - O span de envio pode terminar depois do span HTTP, porque o envio continua depois da resposta
 - O `donor_name` não chega ao Datadog pelos spans do banco
 - O processamento no `analytics-service` (2d) será filho do span de envio, como pede a [0015](0015-processamento-filho-do-trace-da-doacao.md)
