@@ -43,3 +43,4 @@ Seções: **Sintoma · Investigação · Causa · Solução · Como verificar.**
 | [0027](0027-service-instance-id-sobrescrito-no-fork.md) | Nos serviços Python, o `service.instance.id` vira um UUID, e não o nome do pod | `solidarytech-gitops` · `solidarytech-microservices` |
 | [0028](0028-increase-zerado-em-contador-novo.md) | Num contador recém-criado, o `increase()` do Prometheus dá zero | `solidarytech-gitops` |
 | [0029](0029-otel-go-do-togglemaster-reprova-no-lint.md) | O `otel.go` do ToggleMaster reprova no lint com o `otel` v1.48.0 | `solidarytech-microservices` |
+| [0030](0030-merge-sem-execucao-durante-incidente-do-actions.md) | Merge sem execução da esteira durante um incidente do GitHub Actions | `solidarytech-microservices` |

@@ -1,6 +1,6 @@
 # 0046 — Instrumentação: SDK no Go, zero-code no Python, logs por OTLP e a telemetria ligada pelo chart
 
-**Status:** aceita · **Domínio:** Observabilidade · Serviços · GitOps · **Data:** 07/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita · **Domínio:** Observabilidade · Serviços · GitOps · **Data:** 07/12/2026 · **Fase:** 5 · **Validação:** validada em 08/12. Os quatro serviços estão instrumentados no cluster, ligados pelo bloco `otel` do chart. No compose, uma doação virou um trace só, com 11 spans no `donation`, no `analytics` e no `ngo-service`. No cluster, os logs chegam ao Loki com o `trace_id` nos serviços Python e Go, os quatro emitem a mesma métrica HTTP ([0047](0047-metricas-http-no-padrao-estavel.md)), e as métricas de negócio batem com os totais. No Datadog, o catálogo do APM mostra o `ngo-service`, o `donation-service` e o `analytics-service` com `env:prod`. O Flow Map, montado a partir dos traces, liga o `donation-service` à fila, a fila ao `analytics-service`, e este ao `ngo-service` e ao `ngo_db`. Na lista de spans, cada doação aparece em sequência, do `POST /donations` ao `SQS.DeleteMessage`
 
 ## Contexto
 

@@ -1,6 +1,6 @@
 # 0049 — `analytics-service`: o SQS instrumentado só no `DeleteMessage`, as métricas de negócio em português e a lista de causas obrigatória
 
-**Status:** aceita · **Domínio:** Observabilidade · Serviços · **Data:** 07/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita · **Domínio:** Observabilidade · Serviços · **Data:** 07/12/2026 · **Fase:** 5 · **Validação:** validada em 08/12. No compose, três doações processadas não geraram nenhum span `SQS.ReceiveMessage`, e o `SQS.DeleteMessage` saiu dentro do `process` (D7). No cluster, as métricas saíram como `solidarytech_doacoes_valor_total{causa="…"}`, com 20, 30,5 e 5, os mesmos valores do `/totais/causas`, e `solidarytech_doacoes_ong_inexistente_total` igual a 1 (D8). O pod sobe com a lista do gitops, e o teste `TestLoadConfigRequiresKnownCauses` cobre a falta dela (D9)
 
 ## Contexto
 
