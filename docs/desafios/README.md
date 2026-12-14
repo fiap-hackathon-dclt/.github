@@ -45,3 +45,4 @@ Seções: **Sintoma · Investigação · Causa · Solução · Como verificar.**
 | [0029](0029-otel-go-do-togglemaster-reprova-no-lint.md) | O `otel.go` do ToggleMaster reprova no lint com o `otel` v1.48.0 | `solidarytech-microservices` |
 | [0030](0030-merge-sem-execucao-durante-incidente-do-actions.md) | Merge sem execução da esteira durante um incidente do GitHub Actions | `solidarytech-microservices` |
 | [0031](0031-ong-inexistente-aparece-como-erro-no-apm.md) | A doação para ONG inexistente aparece como erro no APM | `solidarytech-microservices` |
+| [0032](0032-get-donations-sem-paginacao.md) | O `GET /donations` devolve a tabela inteira, sem paginação | `solidarytech-microservices` |

@@ -82,7 +82,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0034](0034-gitops-servicos-no-cluster.md) | Layout do ToggleMaster: um chart base, um values por serviço, onde o CD grava a tag; segredo, migration e `Deployment` em ondas | aceita |
 | [0035](0035-cd-automatico-com-deploy-key-no-ssm.md) | A `main` do gitops só aceita PR validado, com uma exceção: a deploy key do CD, que grava a tag direto | aceita, exceto no ruleset do gitops |
 | [0036](0036-dois-rulesets-na-main-do-gitops.md) | Dois rulesets: a deploy key pula o PR, mas ninguém apaga a `main` nem reescreve o histórico de promoções | aceita |
-| [0038](0038-observabilidade-collector-no-meio-pilha-no-gitops.md) | Collector, Prometheus, Grafana e Loki entram por `platform/observability/`, cada chart de terceiro num chart "embrulho" | aceita |
+| [0038](0038-observabilidade-collector-no-meio-pilha-no-gitops.md) | Collector, Prometheus, Grafana e Loki entram por `platform/observability/`, cada chart de terceiro num chart "embrulho" | aceita, exceto no disco do Prometheus |
 | [0044](0044-conta-do-datadog-trocavel.md) | `datadog.enabled` no values do Collector liga e desliga a conta, o exporter e as variáveis; o Reloader reinicia o pod na troca | aceita |
 | [0046](0046-instrumentacao-dos-servicos.md) | Um bloco `otel` no chart base, ligado por serviço; a lista de causas da métrica fica no values, e mudá-la é um PR sem build | aceita |
 
@@ -97,6 +97,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | # | Decisão | Status |
 |---|---|---|
 | [0003](0003-dr-em-warm-standby-em-outra-regiao.md) | Warm standby em outra região, e o dado das doações replicado fora do cluster | aceita |
+| [0050](0050-prometheus-em-duas-zonas-com-thanos.md) | O histórico da observabilidade sai do cluster para um S3 que sobrevive ao destroy e pode ser replicado para a região secundária | aceita |
 
 ### FinOps
 
@@ -113,7 +114,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0031](0031-stage-addons.md) | O Karpenter só sobe spot, com teto de 16 vCPU: a base on-demand é o node group fixo | aceita, exceto em quem grava a senha do Argo CD |
 | [0033](0033-destroy-agendado-em-duas-tentativas.md) | A previsão da 0030 falhou na primeira noite: com duas tentativas, um esquecimento custa até a 01:23, ou até as 02:47 | aceita |
 | [0034](0034-gitops-servicos-no-cluster.md) | Requests e limits de cada serviço no values, ponto de partida para o rightsizing por commit; sem autoscaling até haver métrica | aceita |
-| [0038](0038-observabilidade-collector-no-meio-pilha-no-gitops.md) | Prometheus e Loki sem disco: sem EBS CSI, sem volume para guardar dados que morrem no destroy da madrugada | aceita |
+| [0038](0038-observabilidade-collector-no-meio-pilha-no-gitops.md) | Prometheus e Loki sem disco: sem EBS CSI, sem volume para guardar dados que morrem no destroy da madrugada | aceita, exceto no disco do Prometheus |
 | [0043](0043-destroy-agendado-so-de-madrugada.md) | Um agendado atrasado não derruba o ambiente em uso; a rede de segurança de custo continua furada e o destroy manual ao fim do dia segue necessário | aceita |
 | [0047](0047-metricas-http-no-padrao-estavel.md) | Sem o rótulo `http_host` do padrão antigo, um cliente não cria séries novas no Prometheus só por mandar outro `Host`; sem `http/dup`, nada em dobro | aceita |
 
@@ -144,7 +145,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0017](0017-analytics-se-declara-doente-quando-o-laco-para.md) | O `/health` responde 503 se o laço parar; logs em JSON | aceita |
 | [0010](0010-consumidor-soma-arrecadacao-por-causa.md) | A métrica de arrecadação leva só o rótulo de causa, para não multiplicar séries cobradas no APM | aceita |
 | [0032](0032-copiloto-de-troubleshooting-com-ia.md) | Ideia em aberto: um copiloto de troubleshooting com a IA da AWS, além do Watchdog do Datadog | proposta |
-| [0038](0038-observabilidade-collector-no-meio-pilha-no-gitops.md) | A pilha do ToggleMaster com o Collector no meio: os serviços conhecem um endereço só, e a plataforma entra antes do código | aceita |
+| [0038](0038-observabilidade-collector-no-meio-pilha-no-gitops.md) | A pilha do ToggleMaster com o Collector no meio: os serviços conhecem um endereço só, e a plataforma entra antes do código | aceita, exceto no disco do Prometheus |
 | [0041](0041-workflow-proprio-para-a-observabilidade.md) | As contas das ferramentas de observabilidade têm workflow próprio: na troca de trial, gravar a key e remontar a conta é um clique | aceita |
 | [0044](0044-conta-do-datadog-trocavel.md) | A plataforma sobe sem conta; uma conta nova se remonta sozinha, pelo Collector e pelo Terraform | aceita |
 | [0045](0045-collector-envia-pelo-exporter-do-datadog.md) | Exporter e connector do Datadog, como no ToggleMaster, e não o OTLP padrão que o Datadog recomenda hoje: provado e sem plano de trocar de fornecedor | aceita |
@@ -152,6 +153,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0047](0047-metricas-http-no-padrao-estavel.md) | A mesma métrica HTTP nos quatro serviços: um SLI é uma consulta só | aceita |
 | [0048](0048-donation-service-banco-fila-e-desligamento.md) | A passagem pela fila aparece no trace, e um deploy não perde o último lote de telemetria | aceita |
 | [0049](0049-analytics-service-sqs-metricas-e-causas.md) | A lista de traces mostra só doações, sem uma leitura da fila a cada 20 s; as métricas de negócio não contam duplicata | aceita |
+| [0050](0050-prometheus-em-duas-zonas-com-thanos.md) | O SLO de 30 dias é medido de verdade, e a perda de um disco ou de uma zona não apaga o histórico | aceita |
 
 ### Segurança
 
@@ -253,6 +255,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0047](0047-metricas-http-no-padrao-estavel.md) | Métricas HTTP no padrão estável do OpenTelemetry, nos quatro serviços | 07/12 |
 | [0048](0048-donation-service-banco-fila-e-desligamento.md) | `donation-service`: `otelpgx` no banco, span de envio à fila e desligamento gracioso | 07/12 |
 | [0049](0049-analytics-service-sqs-metricas-e-causas.md) | `analytics-service`: o SQS instrumentado só no `DeleteMessage`, as métricas em português e a lista de causas obrigatória | 07/12 |
+| [0050](0050-prometheus-em-duas-zonas-com-thanos.md) | Observabilidade resiliente: Prometheus em duas zonas, com o histórico no S3 pelo Thanos | 14/12 |
 
 ---
 
