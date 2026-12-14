@@ -1,6 +1,8 @@
 # 0034 — Os serviços no cluster pelo GitOps: um chart base, um values por serviço
 
-**Status:** aceita · **Domínio:** GitOps · Serviços · FinOps · Segurança · **Data:** 03/12/2026 · **Fase:** 5 · **Validação:** validada em 03/12: o primeiro sync começou cerca de 1 min depois do merge, com as 5 Applications `Synced` e `Healthy`; `ExternalSecret` `SecretSynced`; migrations `Complete` em 8 e 10 s, antes dos `Deployment`; uma doação de ponta a ponta, do `POST` ao total no DynamoDB, com as 3 roles IRSA em uso
+**Status:** aceita, exceto no acesso só por `ClusterIP`, superado pela [0051](0051-exposicao-com-dominio-e-allowlist.md) · **Domínio:** GitOps · Serviços · FinOps · Segurança · **Data:** 03/12/2026 · **Fase:** 5 · **Validação:** validada em 03/12: o primeiro sync começou cerca de 1 min depois do merge, com as 5 Applications `Synced` e `Healthy`; `ExternalSecret` `SecretSynced`; migrations `Complete` em 8 e 10 s, antes dos `Deployment`; uma doação de ponta a ponta, do `POST` ao total no DynamoDB, com as 3 roles IRSA em uso
+
+> **14/12/2026, superada em parte pela [0051](0051-exposicao-com-dominio-e-allowlist.md).** Caiu: a G3, só `ClusterIP` com acesso por port-forward; o `donation`, o `ngo` e o `analytics` passam a ser expostos por um ALB, só para IPs liberados, e o Ingress volta ao chart base. Continua valendo: o resto, e o `volunteer` só como `ClusterIP`.
 
 ## Contexto
 

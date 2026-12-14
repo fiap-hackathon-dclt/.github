@@ -1,0 +1,62 @@
+# 0051 — Exposição: `solidarytech.vitaolabs.com.br`, um ALB compartilhado e acesso só por IP liberado
+
+**Status:** aceita · **Domínio:** Segurança · GitOps · IaC · **Data:** 14/12/2026 · **Fase:** 5 · **Validação:** não validada
+
+## Contexto
+
+A [0034](0034-gitops-servicos-no-cluster.md) deixou os serviços só como `ClusterIP`, e a [0031](0031-stage-addons.md), o Argo CD acessível só por túnel: sem domínio e sem autenticação nas APIs, nada era exposto. A exposição ficou adiada para uma etapa própria.
+
+Três motivos a trazem agora. O DR ([0003](0003-dr-em-warm-standby-em-outra-regiao.md)) precisa de um ponto de entrada para trocar o tráfego de região por DNS. O tráfego sintético da frente de SRE deveria passar pelo mesmo caminho de um usuário. E o port-forward é o atrito diário de quem usa o Grafana e o Argo CD.
+
+O usuário tem o domínio `vitaolabs.com.br`, registrado e com o DNS na Hostinger. A conta da AWS não tem zona no Route 53. O ToggleMaster expôs os serviços por um ALB compartilhado, com o AWS Load Balancer Controller, mas lá havia autenticação por API key. Aqui não há.
+
+## Decisão
+
+| # | Decisão |
+|---|---|
+| **E1** | **Uma zona no Route 53 só para `solidarytech.vitaolabs.com.br`, no stage `foundation`**, delegada por 4 registros NS criados à mão, uma vez, no DNS da Hostinger. O resto do domínio não é tocado |
+| **E2** | **Certificado ACM curinga `*.solidarytech.vitaolabs.com.br`, validado por DNS, no `foundation`** |
+| **E3** | **AWS Load Balancer Controller e um ALB compartilhado** (IngressGroup). O Ingress volta ao chart base |
+| **E4** | **external-dns** cria os registros a partir dos Ingress, porque o endereço do ALB muda a cada apply |
+| **E5** | **Acesso só por IP liberado**, no security group do ALB (`inbound-cidrs`), com a lista versionada no gitops |
+| **E6** | **Expostos:** `donation` (`/donations`), `ngo` (`/ngos`) e `analytics` (`/totais`) em `api.solidarytech.vitaolabs.com.br`. O `volunteer` fica interno, por guardar nome e e-mail |
+| **E7** | **O Grafana e o Argo CD também expostos, num segundo passo**, em `grafana.` e `argocd.solidarytech.vitaolabs.com.br`, no mesmo ALB e com a mesma lista. O Argo CD passa a rodar em modo `insecure` atrás do ALB, que termina o TLS |
+| **E8** | **Liberar um IP é um workflow do GitHub**, disparado por um script local que descobre o IP público de quem o roda. O workflow valida o IP e grava a lista no gitops com a deploy key do CD ([0035](0035-cd-automatico-com-deploy-key-no-ssm.md)); o Argo CD aplica |
+
+A ordem: a zona e o certificado; o controller, o external-dns e a API; a allowlist e o workflow; o Grafana e o Argo CD por último.
+
+## Alternativas descartadas
+
+**Não expor.** O failover de região do DR não teria tráfego para trocar, e o tráfego sintético não passaria pelo caminho de um usuário.
+
+**CloudFront com ALB interno, sem domínio.** Dá HTTPS em `*.cloudfront.net`, mas o failover entre regiões ficaria sem a troca por DNS.
+
+**Registrar um domínio novo.** O `vitaolabs.com.br` já existe; o subdomínio dá ao endereço o nome do projeto.
+
+**Registro do ALB por Terraform.** O ALB nasce do controller a cada apply, fora do state; o registro ficaria desatualizado a cada ciclo.
+
+**WAF para a allowlist.** Cobra por mês e por regra. Fica como extra, pelo limite de taxa e pelos logs.
+
+**Liberar IP por script que muda uma *prefix list* da AWS.** O efeito é imediato, mas cada pessoa precisaria de credencial da AWS, e a lista ficaria fora do Git.
+
+**Liberar IP por PR manual.** Versionado, mas exige um merge a cada troca de IP residencial.
+
+## Consequências
+
+- A API, o Grafana e o Argo CD ganham HTTPS com certificado próprio e endereços fixos
+- Quem não está na lista não alcança nada; ninguém da equipe precisa de credencial da AWS para se liberar
+- O destroy precisa remover os Ingress antes, ou o ALB, criado fora do Terraform, fica órfão e impede a VPC de ser destruída
+- A zona custa US$ 0,50/mês, e o ALB entra no custo por hora do ambiente ligado (frente de FinOps)
+- O `volunteer-service` continua acessível só por port-forward
+
+## O que esta decisão não resolve
+
+- Os health checks do Route 53 para o failover do DR vêm de faixas de IP da AWS, que terão de entrar na lista
+- O IP de saída do NAT, para um gerador de carga no cluster, muda a cada apply do `infra`
+- Expirar IPs antigos da lista
+- Autenticação nas APIs e SSO no Grafana e no Argo CD
+- Uma rede móvel com IP compartilhado (CGNAT) libera também outros clientes da operadora
+
+## Onde aprofundar
+
+A documentação do [AWS Load Balancer Controller](https://kubernetes-sigs.github.io/aws-load-balancer-controller/latest/guide/ingress/annotations/) e do [external-dns na AWS](https://github.com/kubernetes-sigs/external-dns/blob/master/docs/tutorials/aws.md).

@@ -78,13 +78,14 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 |---|---|---|
 | [0001](0001-servicos-juntos-plataforma-separada.md) | O estado desejado do cluster tem repositório próprio, e o CD escreve nele | aceita, exceto no `.github` |
 | [0018](0018-defectdojo-no-eks-pelo-argo-cd.md) | O DefectDojo entra pelo chart oficial, gerido pelo Argo CD | aceita, exceto no produto por repositório |
-| [0031](0031-stage-addons.md) | O Argo CD sobe com a root application em `applications/` do `solidarytech-gitops`: tudo o que estiver lá entra no cluster | aceita, exceto em quem grava a senha do Argo CD |
-| [0034](0034-gitops-servicos-no-cluster.md) | Layout do ToggleMaster: um chart base, um values por serviço, onde o CD grava a tag; segredo, migration e `Deployment` em ondas | aceita |
+| [0031](0031-stage-addons.md) | O Argo CD sobe com a root application em `applications/` do `solidarytech-gitops`: tudo o que estiver lá entra no cluster | aceita, exceto em quem grava a senha do Argo CD e no acesso só por túnel |
+| [0034](0034-gitops-servicos-no-cluster.md) | Layout do ToggleMaster: um chart base, um values por serviço, onde o CD grava a tag; segredo, migration e `Deployment` em ondas | aceita, exceto no acesso só por `ClusterIP` |
 | [0035](0035-cd-automatico-com-deploy-key-no-ssm.md) | A `main` do gitops só aceita PR validado, com uma exceção: a deploy key do CD, que grava a tag direto | aceita, exceto no ruleset do gitops |
 | [0036](0036-dois-rulesets-na-main-do-gitops.md) | Dois rulesets: a deploy key pula o PR, mas ninguém apaga a `main` nem reescreve o histórico de promoções | aceita |
 | [0038](0038-observabilidade-collector-no-meio-pilha-no-gitops.md) | Collector, Prometheus, Grafana e Loki entram por `platform/observability/`, cada chart de terceiro num chart "embrulho" | aceita, exceto no disco do Prometheus |
 | [0044](0044-conta-do-datadog-trocavel.md) | `datadog.enabled` no values do Collector liga e desliga a conta, o exporter e as variáveis; o Reloader reinicia o pod na troca | aceita |
 | [0046](0046-instrumentacao-dos-servicos.md) | Um bloco `otel` no chart base, ligado por serviço; a lista de causas da métrica fica no values, e mudá-la é um PR sem build | aceita |
+| [0051](0051-exposicao-com-dominio-e-allowlist.md) | O Ingress volta ao chart base; o external-dns cria os registros a partir dele, e a lista de IPs vive no gitops | aceita |
 
 ### Documentação
 
@@ -111,9 +112,9 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0020](0020-keda-na-plataforma.md) | O importador do DefectDojo é um ScaledJob: zero pods enquanto ninguém roda a esteira | aceita |
 | [0029](0029-stage-infra.md) | US$ 0,35/h ligada, medido: um NAT, EKS fora do suporte estendido, banco `db.t4g.micro` e os recursos de log e monitoramento com custo deixados de fora | aceita, exceto nos workflows de apply e destroy |
 | [0030](0030-esteira-de-iac-por-ciclo-de-vida.md) | Destroy agendado toda noite: um esquecimento custa no máximo até a 01:00, e não US$ 8,40 por dia | aceita, exceto no horário do destroy agendado, na aprovação do destroy manual e na expressão do environment |
-| [0031](0031-stage-addons.md) | O Karpenter só sobe spot, com teto de 16 vCPU: a base on-demand é o node group fixo | aceita, exceto em quem grava a senha do Argo CD |
+| [0031](0031-stage-addons.md) | O Karpenter só sobe spot, com teto de 16 vCPU: a base on-demand é o node group fixo | aceita, exceto em quem grava a senha do Argo CD e no acesso só por túnel |
 | [0033](0033-destroy-agendado-em-duas-tentativas.md) | A previsão da 0030 falhou na primeira noite: com duas tentativas, um esquecimento custa até a 01:23, ou até as 02:47 | aceita |
-| [0034](0034-gitops-servicos-no-cluster.md) | Requests e limits de cada serviço no values, ponto de partida para o rightsizing por commit; sem autoscaling até haver métrica | aceita |
+| [0034](0034-gitops-servicos-no-cluster.md) | Requests e limits de cada serviço no values, ponto de partida para o rightsizing por commit; sem autoscaling até haver métrica | aceita, exceto no acesso só por `ClusterIP` |
 | [0038](0038-observabilidade-collector-no-meio-pilha-no-gitops.md) | Prometheus e Loki sem disco: sem EBS CSI, sem volume para guardar dados que morrem no destroy da madrugada | aceita, exceto no disco do Prometheus |
 | [0043](0043-destroy-agendado-so-de-madrugada.md) | Um agendado atrasado não derruba o ambiente em uso; a rede de segurança de custo continua furada e o destroy manual ao fim do dia segue necessário | aceita |
 | [0047](0047-metricas-http-no-padrao-estavel.md) | Sem o rótulo `http_host` do padrão antigo, um cliente não cria séries novas no Prometheus só por mandar outro `Host`; sem `http/dup`, nada em dobro | aceita |
@@ -131,8 +132,9 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0026](0026-provider-aws-6-e-modulos-v1.md) | Provider AWS `~> 6.0`, Terraform `~> 1.17`; módulos na `v1.0.0`, com os exemplos validando o código local | aceita |
 | [0027](0027-esteira-de-iac-e-stage-foundation.md) | Stage `foundation` com ECR, role de CI e variable do GitHub, nunca destruída | aceita |
 | [0029](0029-stage-infra.md) | Stage `infra`: VPC, EKS 1.37, PostgreSQL 18, DynamoDB, filas, IRSA e segredos, num ambiente que sobe e desce | aceita, exceto nos workflows de apply e destroy |
-| [0031](0031-stage-addons.md) | Stage `addons`: a base da plataforma por `helm_release`, lendo o SSM da `infra`; a biblioteca na `v1.2.0` | aceita, exceto em quem grava a senha do Argo CD |
+| [0031](0031-stage-addons.md) | Stage `addons`: a base da plataforma por `helm_release`, lendo o SSM da `infra`; a biblioteca na `v1.2.0` | aceita, exceto em quem grava a senha do Argo CD e no acesso só por túnel |
 | [0040](0040-segredo-digitado-entra-pelo-github.md) | O bootstrap encolhe para o que vem antes do Terraform e a deploy key; os parâmetros dos segredos digitados são gravados pela esteira | aceita, exceto no workflow da conta do Datadog |
+| [0051](0051-exposicao-com-dominio-e-allowlist.md) | A zona do subdomínio e o certificado no `foundation`, que nunca é destruído; a delegação na Hostinger é o único passo manual | aceita |
 
 ### Observabilidade
 
@@ -169,13 +171,14 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0027](0027-esteira-de-iac-e-stage-foundation.md) | A role de CI só é assumida no push na `main`; nada entra na `main` do IaC sem o plan verde | aceita |
 | [0028](0028-alpine-atualizado-a-cada-build.md) | As imagens Python levam as correções do Alpine publicadas até o build, sem esperar a imagem oficial | aceita |
 | [0029](0029-stage-infra.md) | Uma role IRSA por serviço; o código dos módulos passa a ser escaneado; cada exceção com o motivo ao lado | aceita, exceto nos workflows de apply e destroy |
-| [0031](0031-stage-addons.md) | A senha do Argo CD no SSM, nunca no repositório; acesso só por túnel; a role de plan lê o cluster, mas não escreve | aceita, exceto em quem grava a senha do Argo CD |
-| [0034](0034-gitops-servicos-no-cluster.md) | Serviços só `ClusterIP`, sem exposição até haver autenticação e domínio; a `DATABASE_URL` só pelo External Secrets | aceita |
+| [0031](0031-stage-addons.md) | A senha do Argo CD no SSM, nunca no repositório; acesso só por túnel; a role de plan lê o cluster, mas não escreve | aceita, exceto em quem grava a senha do Argo CD e no acesso só por túnel |
+| [0034](0034-gitops-servicos-no-cluster.md) | Serviços só `ClusterIP`, sem exposição até haver autenticação e domínio; a `DATABASE_URL` só pelo External Secrets | aceita, exceto no acesso só por `ClusterIP` |
 | [0035](0035-cd-automatico-com-deploy-key-no-ssm.md) | A credencial do CD escreve só no gitops, mora no SSM e é decifrada, pela role de CI, só naquele parâmetro | aceita, exceto no ruleset do gitops |
 | [0036](0036-dois-rulesets-na-main-do-gitops.md) | A exceção de um ruleset vale para todas as regras dele: separar em dois impede a deploy key de dar force push | aceita |
 | [0039](0039-environment-production-sem-aprovacao.md) | O `production` sem revisor: a trava que continua é a regra de branch, só a `main` declara o environment e assume a role de apply | aceita |
 | [0040](0040-segredo-digitado-entra-pelo-github.md) | Segredo digitado entra pelo environment `production`, e não por script local; o GitHub guarda só esses, e os gerados ficam na AWS | aceita, exceto no workflow da conta do Datadog |
 | [0042](0042-environment-production-e-o-que-muda-producao.md) | Os segredos digitados como secrets do environment, legíveis só por jobs da `main` | aceita |
+| [0051](0051-exposicao-com-dominio-e-allowlist.md) | Nada exposto a quem não está na lista de IPs; liberar um IP é um workflow versionado, sem credencial da AWS | aceita |
 
 ### Serviços
 
@@ -193,7 +196,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0014](0014-ong-consultada-por-id-e-causa-desconhecida.md) | O `ngo-service` ganha `GET /ngos/<id>`; a doação para ONG inexistente soma como causa `desconhecida` | aceita |
 | [0016](0016-ranking-le-so-o-dia-e-marcador-expira.md) | Total da causa com chave `DIA#` · `CAUSA#`; marcador da doação expira em 15 dias | aceita |
 | [0017](0017-analytics-se-declara-doente-quando-o-laco-para.md) | Timeout de 3 s no `ngo-service` sem retentativa; lote processado uma mensagem por vez | aceita |
-| [0034](0034-gitops-servicos-no-cluster.md) | As tabelas por um Job de migration a cada sync, com o SQL idempotente; o `donation-service` com duas réplicas | aceita |
+| [0034](0034-gitops-servicos-no-cluster.md) | As tabelas por um Job de migration a cada sync, com o SQL idempotente; o `donation-service` com duas réplicas | aceita, exceto no acesso só por `ClusterIP` |
 | [0046](0046-instrumentacao-dos-servicos.md) | SDK no código Go, zero-code no Python; o envio à fila leva o contexto do trace, e o `ngo-service` deixa de esconder os spans do banco | aceita |
 | [0048](0048-donation-service-banco-fila-e-desligamento.md) | O `donation-service` ganha desligamento gracioso, e o envio à fila continua assíncrono sem sair do trace | aceita |
 | [0049](0049-analytics-service-sqs-metricas-e-causas.md) | Sem a lista de causas, o `analytics-service` não sobe: o erro aparece no deploy, e não numa métrica errada | aceita |
@@ -256,6 +259,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0048](0048-donation-service-banco-fila-e-desligamento.md) | `donation-service`: `otelpgx` no banco, span de envio à fila e desligamento gracioso | 07/12 |
 | [0049](0049-analytics-service-sqs-metricas-e-causas.md) | `analytics-service`: o SQS instrumentado só no `DeleteMessage`, as métricas em português e a lista de causas obrigatória | 07/12 |
 | [0050](0050-prometheus-em-duas-zonas-com-thanos.md) | Observabilidade resiliente: Prometheus em duas zonas, com o histórico no S3 pelo Thanos | 14/12 |
+| [0051](0051-exposicao-com-dominio-e-allowlist.md) | Exposição: `solidarytech.vitaolabs.com.br`, um ALB compartilhado e acesso só por IP liberado | 14/12 |
 
 ---
 
