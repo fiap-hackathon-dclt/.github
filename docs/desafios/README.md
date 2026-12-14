@@ -46,3 +46,4 @@ Seções: **Sintoma · Investigação · Causa · Solução · Como verificar.**
 | [0030](0030-merge-sem-execucao-durante-incidente-do-actions.md) | Merge sem execução da esteira durante um incidente do GitHub Actions | `solidarytech-microservices` |
 | [0031](0031-ong-inexistente-aparece-como-erro-no-apm.md) | A doação para ONG inexistente aparece como erro no APM | `solidarytech-microservices` |
 | [0032](0032-get-donations-sem-paginacao.md) | O `GET /donations` devolve a tabela inteira, sem paginação | `solidarytech-microservices` |
+| [0033](0033-checkov-reprova-zona-e-certificado.md) | O Checkov reprova a zona do Route 53 e o certificado curinga | `solidarytech-iac` |

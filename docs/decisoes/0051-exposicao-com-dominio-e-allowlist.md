@@ -23,6 +23,8 @@ O usuário tem o domínio `vitaolabs.com.br`, registrado e com o DNS na Hostinge
 | **E7** | **O Grafana e o Argo CD também expostos, num segundo passo**, em `grafana.` e `argocd.solidarytech.vitaolabs.com.br`, no mesmo ALB e com a mesma lista. O Argo CD passa a rodar em modo `insecure` atrás do ALB, que termina o TLS |
 | **E8** | **Liberar um IP é um workflow do GitHub**, disparado por um script local que descobre o IP público de quem o roda. O workflow valida o IP e grava a lista no gitops com a deploy key do CD ([0035](0035-cd-automatico-com-deploy-key-no-ssm.md)); o Argo CD aplica |
 
+> 14/12/2026 — a E2 mudou antes de ser aplicada: em vez do curinga, **um certificado por host** (`api.`, `grafana.` e `argocd.`). O Checkov (CKV2_AWS_71) apontou que a chave de um curinga vale para todos os subdomínios, e um certificado por host deixa acrescentar um host sem recriar os que o ALB usa ([desafio 0033](../desafios/0033-checkov-reprova-zona-e-certificado.md)).
+
 A ordem: a zona e o certificado; o controller, o external-dns e a API; a allowlist e o workflow; o Grafana e o Argo CD por último.
 
 ## Alternativas descartadas
