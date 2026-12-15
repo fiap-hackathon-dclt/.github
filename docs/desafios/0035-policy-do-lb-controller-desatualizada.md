@@ -32,7 +32,9 @@ O módulo foi copiado com a policy da versão do ToggleMaster, e a policy do con
 
 ## Solução
 
-Em aberto: depende da escolha da forma de entrada da frente de exposição.
+A policy do módulo passou a ser igual à oficial da v3.8.0, na tag `v1.3.0` da biblioteca ([terraform-aws-modules#4](https://github.com/fiap-hackathon-dclt/terraform-aws-modules/pull/4)). O `infra` a consome desde o [solidarytech-iac#16](https://github.com/fiap-hackathon-dclt/solidarytech-iac/pull/16). O arquivo voltou a ser cópia literal do oficial, inclusive na indentação, que tinha sido alterada.
+
+> **15/12/2026, conferido depois do apply do `addons`** ([solidarytech-iac#17](https://github.com/fiap-hackathon-dclt/solidarytech-iac/pull/17)): o controller ficou com 2/2 réplicas prontas e nenhum `AccessDenied` nos logs.
 
 **Lição:** a policy de um controller é presa à versão dele. Atualizar o chart sem atualizar a policy quebra sem aviso no plan.
 
