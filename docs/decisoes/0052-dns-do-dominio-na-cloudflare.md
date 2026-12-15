@@ -1,6 +1,6 @@
 # 0052 — DNS do `vitaolabs.com.br` na Cloudflare, com `solidarytech` delegado ao Route 53
 
-**Status:** aceita · **Domínio:** IaC · **Data:** 15/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 15/12, os 11 registros conferidos nos dois nameservers da Cloudflare antes da troca saíram idênticos aos da Hostinger. O `.br` passou a indicar a Cloudflare às 14:06 UTC. Às 14:17, o `8.8.8.8` e o `1.1.1.1` já respondiam com a Cloudflare, a delegação devolvia os 4 servidores da AWS e os 3 certificados estavam `ISSUED`. Falta o e-mail de teste, com SPF, DKIM e DMARC
+**Status:** aceita · **Domínio:** IaC · **Data:** 15/12/2026 · **Fase:** 5 · **Validação:** validada em 15/12, com uma ressalva. O e-mail de teste enviado do domínio chegou ao Gmail, mas na pasta de spam ("semelhante a outras mensagens identificadas como spam"). O cabeçalho com o resultado de SPF, DKIM e DMARC não foi conferido, e o usuário considerou o teste suficiente. Às 16:32 UTC, pelos resolvers públicos, o SPF, o DMARC e a chave do DKIM `hostingermail-a` resolviam como antes da troca. Os 11 registros conferidos nos dois nameservers da Cloudflare antes da troca saíram idênticos aos da Hostinger. O `.br` passou a indicar a Cloudflare às 14:06 UTC. Às 14:17, o `8.8.8.8` e o `1.1.1.1` já respondiam com a Cloudflare, a delegação devolvia os 4 servidores da AWS e os 3 certificados estavam `ISSUED`
 
 ## Contexto
 
