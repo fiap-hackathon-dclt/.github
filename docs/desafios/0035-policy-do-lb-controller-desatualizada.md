@@ -7,7 +7,7 @@
 Na preparação do AWS Load Balancer Controller ([ADR 0051](../decisoes/0051-exposicao-com-dominio-e-allowlist.md), E3), a policy IAM do módulo `eks-aws-lb-controller`, copiado do ToggleMaster ([ADR 0002](../decisoes/0002-base-do-togglemaster-copiada-para-a-org.md)), foi comparada com a oficial da versão atual do controller, a v3.8.0, publicada em 14/12/2026:
 
 ```
-ações no módulo: 74  |  na v3.8.0: 85
+ações no módulo: 71  |  na v3.8.0: 82
 só na v3.8.0 (faltam no módulo):
   ec2:DescribeIpamPools                         elasticloadbalancing:DescribeListenerAttributes
   ec2:DescribeRouteTables                       elasticloadbalancing:ModifyCapacityReservation
