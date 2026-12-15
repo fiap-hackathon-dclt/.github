@@ -1,6 +1,8 @@
 # 0051 — Exposição: `solidarytech.vitaolabs.com.br`, um ALB compartilhado e acesso só por IP liberado
 
-**Status:** aceita, exceto em E1, superado pela 0052 · **Domínio:** Segurança · GitOps · IaC · **Data:** 14/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 15/12, a zona responde pela delegação da Cloudflare e os 3 certificados estão `ISSUED` ([0052](0052-dns-do-dominio-na-cloudflare.md)). A E3 a E8 ainda não estão implantadas
+**Status:** aceita, exceto em E1, superado pela 0052, e em E5 e E8, superados pela 0053 · **Domínio:** Segurança · GitOps · IaC · **Data:** 14/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 15/12, a zona responde pela delegação da Cloudflare e os 3 certificados estão `ISSUED` ([0052](0052-dns-do-dominio-na-cloudflare.md)). Da E3 e da E4, os dois controllers estão instalados no cluster desde 15/12, sem nenhum Ingress ainda. A E5 a E8 não estão implantadas
+
+> **15/12/2026 — superada em parte pela [0053](0053-allowlist-em-prefix-list-liberada-por-script.md).** Caiu: a E5, com a lista de IPs no gitops, e a E8, com o workflow que gravaria a lista no gitops. O gitops e os logs do Actions são públicos, e os IPs da equipe ficariam expostos. A lista vai para uma prefix list da AWS, liberada por script e esvaziada a cada destroy. Continua valendo: o acesso só por IP liberado, aplicado no security group do ALB. Deixa de estar em aberto "Expirar IPs antigos da lista".
 
 > **15/12/2026 — superada em parte pela [0052](0052-dns-do-dominio-na-cloudflare.md).** Caiu: na E1, a delegação por registros NS na Hostinger, que não aceita NS em subdomínio ([desafio 0034](../desafios/0034-hostinger-nao-delega-subdominio.md)), e a frase "o resto do domínio não é tocado": o DNS do domínio inteiro vai para a Cloudflare, que guarda os 4 NS. Continua valendo: a zona no Route 53, no `foundation`, e a E2 a E8.
 
