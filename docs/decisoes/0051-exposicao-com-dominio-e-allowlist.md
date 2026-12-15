@@ -1,6 +1,8 @@
 # 0051 — Exposição: `solidarytech.vitaolabs.com.br`, um ALB compartilhado e acesso só por IP liberado
 
-**Status:** aceita · **Domínio:** Segurança · GitOps · IaC · **Data:** 14/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita, exceto em E1, superado pela 0052 · **Domínio:** Segurança · GitOps · IaC · **Data:** 14/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 15/12, a zona responde pela delegação da Cloudflare e os 3 certificados estão `ISSUED` ([0052](0052-dns-do-dominio-na-cloudflare.md)). A E3 a E8 ainda não estão implantadas
+
+> **15/12/2026 — superada em parte pela [0052](0052-dns-do-dominio-na-cloudflare.md).** Caiu: na E1, a delegação por registros NS na Hostinger, que não aceita NS em subdomínio ([desafio 0034](../desafios/0034-hostinger-nao-delega-subdominio.md)), e a frase "o resto do domínio não é tocado": o DNS do domínio inteiro vai para a Cloudflare, que guarda os 4 NS. Continua valendo: a zona no Route 53, no `foundation`, e a E2 a E8.
 
 ## Contexto
 

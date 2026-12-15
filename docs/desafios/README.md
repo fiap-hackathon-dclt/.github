@@ -47,3 +47,5 @@ Seções: **Sintoma · Investigação · Causa · Solução · Como verificar.**
 | [0031](0031-ong-inexistente-aparece-como-erro-no-apm.md) | A doação para ONG inexistente aparece como erro no APM | `solidarytech-microservices` |
 | [0032](0032-get-donations-sem-paginacao.md) | O `GET /donations` devolve a tabela inteira, sem paginação | `solidarytech-microservices` |
 | [0033](0033-checkov-reprova-zona-e-certificado.md) | O Checkov reprova a zona do Route 53 e o certificado curinga | `solidarytech-iac` |
+| [0034](0034-hostinger-nao-delega-subdominio.md) | A Hostinger não permite delegar um subdomínio com registros NS | DNS do domínio |
+| [0035](0035-policy-do-lb-controller-desatualizada.md) | A policy do LB Controller herdada do ToggleMaster está desatualizada | `terraform-aws-modules` |

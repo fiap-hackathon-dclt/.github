@@ -85,7 +85,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0038](0038-observabilidade-collector-no-meio-pilha-no-gitops.md) | Collector, Prometheus, Grafana e Loki entram por `platform/observability/`, cada chart de terceiro num chart "embrulho" | aceita, exceto no disco do Prometheus |
 | [0044](0044-conta-do-datadog-trocavel.md) | `datadog.enabled` no values do Collector liga e desliga a conta, o exporter e as variáveis; o Reloader reinicia o pod na troca | aceita |
 | [0046](0046-instrumentacao-dos-servicos.md) | Um bloco `otel` no chart base, ligado por serviço; a lista de causas da métrica fica no values, e mudá-la é um PR sem build | aceita |
-| [0051](0051-exposicao-com-dominio-e-allowlist.md) | O Ingress volta ao chart base; o external-dns cria os registros a partir dele, e a lista de IPs vive no gitops | aceita |
+| [0051](0051-exposicao-com-dominio-e-allowlist.md) | O Ingress volta ao chart base; o external-dns cria os registros a partir dele, e a lista de IPs vive no gitops | aceita, exceto na delegação do subdomínio |
 
 ### Documentação
 
@@ -134,7 +134,8 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0029](0029-stage-infra.md) | Stage `infra`: VPC, EKS 1.37, PostgreSQL 18, DynamoDB, filas, IRSA e segredos, num ambiente que sobe e desce | aceita, exceto nos workflows de apply e destroy |
 | [0031](0031-stage-addons.md) | Stage `addons`: a base da plataforma por `helm_release`, lendo o SSM da `infra`; a biblioteca na `v1.2.0` | aceita, exceto em quem grava a senha do Argo CD e no acesso só por túnel |
 | [0040](0040-segredo-digitado-entra-pelo-github.md) | O bootstrap encolhe para o que vem antes do Terraform e a deploy key; os parâmetros dos segredos digitados são gravados pela esteira | aceita, exceto no workflow da conta do Datadog |
-| [0051](0051-exposicao-com-dominio-e-allowlist.md) | A zona do subdomínio e o certificado no `foundation`, que nunca é destruído; a delegação na Hostinger é o único passo manual | aceita |
+| [0051](0051-exposicao-com-dominio-e-allowlist.md) | A zona do subdomínio e o certificado no `foundation`, que nunca é destruído; a delegação é o passo manual | aceita, exceto na delegação do subdomínio |
+| [0052](0052-dns-do-dominio-na-cloudflare.md) | O DNS do `vitaolabs.com.br` passa para a Cloudflare, que delega `solidarytech` ao Route 53 por 4 registros NS: a Hostinger não aceita NS em subdomínio | aceita |
 
 ### Observabilidade
 
@@ -178,7 +179,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0039](0039-environment-production-sem-aprovacao.md) | O `production` sem revisor: a trava que continua é a regra de branch, só a `main` declara o environment e assume a role de apply | aceita |
 | [0040](0040-segredo-digitado-entra-pelo-github.md) | Segredo digitado entra pelo environment `production`, e não por script local; o GitHub guarda só esses, e os gerados ficam na AWS | aceita, exceto no workflow da conta do Datadog |
 | [0042](0042-environment-production-e-o-que-muda-producao.md) | Os segredos digitados como secrets do environment, legíveis só por jobs da `main` | aceita |
-| [0051](0051-exposicao-com-dominio-e-allowlist.md) | Nada exposto a quem não está na lista de IPs; liberar um IP é um workflow versionado, sem credencial da AWS | aceita |
+| [0051](0051-exposicao-com-dominio-e-allowlist.md) | Nada exposto a quem não está na lista de IPs; liberar um IP é um workflow versionado, sem credencial da AWS | aceita, exceto na delegação do subdomínio |
 
 ### Serviços
 
@@ -260,6 +261,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0049](0049-analytics-service-sqs-metricas-e-causas.md) | `analytics-service`: o SQS instrumentado só no `DeleteMessage`, as métricas em português e a lista de causas obrigatória | 07/12 |
 | [0050](0050-prometheus-em-duas-zonas-com-thanos.md) | Observabilidade resiliente: Prometheus em duas zonas, com o histórico no S3 pelo Thanos | 14/12 |
 | [0051](0051-exposicao-com-dominio-e-allowlist.md) | Exposição: `solidarytech.vitaolabs.com.br`, um ALB compartilhado e acesso só por IP liberado | 14/12 |
+| [0052](0052-dns-do-dominio-na-cloudflare.md) | DNS do `vitaolabs.com.br` na Cloudflare, com `solidarytech` delegado ao Route 53 | 15/12 |
 
 ---
 
