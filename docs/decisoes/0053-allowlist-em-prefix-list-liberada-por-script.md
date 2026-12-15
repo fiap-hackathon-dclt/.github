@@ -1,6 +1,6 @@
 # 0053 — Allowlist numa prefix list da AWS, liberada por script e limpa no destroy
 
-**Status:** aceita · **Domínio:** Segurança · IaC · GitOps · **Data:** 15/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita · **Domínio:** Segurança · IaC · GitOps · **Data:** 15/12/2026 · **Fase:** 5 · **Validação:** parcial. A A1, a A2 e a A3 foram validadas em 15/12. A lista `pl-0291706d105e28caa` nasceu vazia, com até 20 entradas. O script gravou a primeira entrada e, rodado de novo, não repetiu, depois da correção do `\r` no Git Bash ([desafio 0036](../desafios/0036-aws-cli-com-cr-no-git-bash.md)). O security group de entrada do ALB tem só duas regras, nas portas 80 e 443, ambas com origem na prefix list e nenhuma em `0.0.0.0/0`. Do IP liberado, a API responde 200. De seis servidores externos do check-host, em seis países, a porta 443 dá "Connection timed out". Falta a A4, a limpeza no próximo destroy
 
 ## Contexto
 
