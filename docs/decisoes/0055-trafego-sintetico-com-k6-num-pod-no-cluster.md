@@ -1,6 +1,6 @@
 # 0055 — Tráfego sintético: k6 num pod no cluster, pela URL pública
 
-**Status:** aceita · **Domínio:** Observabilidade · GitOps · FinOps · **Data:** 16/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita · **Domínio:** Observabilidade · GitOps · FinOps · **Data:** 16/12/2026 · **Fase:** 5 · **Validação:** parcial. A P1 e a P3 foram validadas em 16/12, às 19:05 UTC. Cerca de 5 minutos depois do merge no gitops, a Application `trafego-sintetico` estava `Synced` e `Healthy`. O pod subiu no nó `role=baseline`, com 0 reinícios, a imagem pelo digest, 8m de CPU e 10 MiB. A P2 foi validada em parte: o script chega pelo ConfigMap, idêntico ao arquivo, e o log ficou vazio, sem nenhuma falha. Pela API pública, as doações do k6 subiram 11 em 60 s, para cerca de 9 esperadas. Falta validar o Reloader reiniciando o pod quando o script muda (P2) e o liga e desliga pelas réplicas (P4)
 
 ## Contexto
 
