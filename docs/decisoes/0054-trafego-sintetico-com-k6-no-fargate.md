@@ -1,6 +1,8 @@
 # 0054 — Tráfego sintético contínuo: k6 no Fargate, pela URL pública
 
-**Status:** aceita · **Domínio:** Observabilidade · IaC · Segurança · **Data:** 16/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita, exceto em T1, em T6 e no script da T5, superados pela 0055 · **Domínio:** Observabilidade · IaC · Segurança · **Data:** 16/12/2026 · **Fase:** 5 · **Validação:** não validada
+
+> **16/12/2026 — superada em parte pela [0055](0055-trafego-sintetico-com-k6-num-pod-no-cluster.md).** Caiu a T1, com o k6 numa task do ECS Fargate no `infra`. Na T5, caiu o script no `solidarytech-iac`, entregue por variável de ambiente. Na T6, caiu o número de tasks como liga e desliga. O k6 passa a ser um pod no cluster, entregue pelo Argo CD. A alternativa do k6 no cluster foi descartada aqui por uma premissa errada: chamando a URL pública, o pod também sai pelo NAT e volta pelo DNS, pelo TLS e pelo ALB. Continuam valendo a T2, a T3, a T4 e, na T5, a imagem oficial fixada por digest, sem imagem própria. O custo do Fargate, nas Consequências, deixa de existir.
 
 ## Contexto
 
@@ -40,7 +42,7 @@ O usuário pediu requisições constantes e lentas, simulando uso real. Pediu ta
 ## Consequências
 
 - O custo fica em cerca de US$ 0,0099/h (ARM, 0,25 vCPU + 0,5 GB, pela API de preços da AWS), uns US$ 3/mês com o ambiente ligado ~10 h por dia. O NAT (US$ 0,045 por GB) e o ALB somam centavos por dia, numa estimativa ainda a medir
-- São cerca de 13 mil doações por dia. Como o `GET /donations` não tem paginação, ele fica mais lento ao longo do dia, e essa é a degradação que o SLI de latência deve mostrar ([desafio 0032](../desafios/0032-get-donations-sem-paginacao.md)). O RDS recomeça vazio a cada apply
+- São cerca de 13 mil doações a cada 24 h de ambiente ligado, ou uns 5.400 num dia de ~10 h. Como o `GET /donations` não tem paginação, ele fica mais lento ao longo do dia, e essa é a degradação que o SLI de latência deve mostrar ([desafio 0032](../desafios/0032-get-donations-sem-paginacao.md)). O RDS recomeça vazio a cada apply
 - O SLO passa a medir esse uso simulado, que é o único tráfego do ambiente
 - Resolve a ressalva da [0051](0051-exposicao-com-dominio-e-allowlist.md) sobre o IP do NAT mudar a cada apply
 - A allowlist passa a ter uma entrada gravada pelo Terraform do `infra`, além das do script. A documentação do provider proíbe misturar uma prefix list com entradas declaradas nela mesma e recursos de entrada separados, porque um sobrescreve o outro. A lista do `foundation` não declara entradas e ignora as mudanças, e o plan do `foundation` já deu `No changes` com uma entrada do script presente. A condição fica conferida no plan do PR

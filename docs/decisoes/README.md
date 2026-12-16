@@ -87,6 +87,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0046](0046-instrumentacao-dos-servicos.md) | Um bloco `otel` no chart base, ligado por serviço; a lista de causas da métrica fica no values, e mudá-la é um PR sem build | aceita |
 | [0051](0051-exposicao-com-dominio-e-allowlist.md) | O Ingress volta ao chart base; o external-dns cria os registros a partir dele, e a lista de IPs vive no gitops | aceita, exceto na delegação do subdomínio e na lista de IPs |
 | [0053](0053-allowlist-em-prefix-list-liberada-por-script.md) | O Ingress referencia a prefix list pelo ID, numa anotação fixa no template do chart base; nenhum IP no Git | aceita |
+| [0055](0055-trafego-sintetico-com-k6-num-pod-no-cluster.md) | Um chart próprio em `platform/trafego-sintetico/`, com o script num ConfigMap: mudar o script ou desligar o tráfego é um PR | aceita |
 
 ### Documentação
 
@@ -119,6 +120,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0038](0038-observabilidade-collector-no-meio-pilha-no-gitops.md) | Prometheus e Loki sem disco: sem EBS CSI, sem volume para guardar dados que morrem no destroy da madrugada | aceita, exceto no disco do Prometheus |
 | [0043](0043-destroy-agendado-so-de-madrugada.md) | Um agendado atrasado não derruba o ambiente em uso; a rede de segurança de custo continua furada e o destroy manual ao fim do dia segue necessário | aceita |
 | [0047](0047-metricas-http-no-padrao-estavel.md) | Sem o rótulo `http_host` do padrão antigo, um cliente não cria séries novas no Prometheus só por mandar outro `Host`; sem `http/dup`, nada em dobro | aceita |
+| [0055](0055-trafego-sintetico-com-k6-num-pod-no-cluster.md) | Custo a mais perto de zero: o pod cabe na sobra do node group, contra uns US$ 3/mês do Fargate | aceita |
 
 ### IaC
 
@@ -138,7 +140,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0051](0051-exposicao-com-dominio-e-allowlist.md) | A zona do subdomínio e o certificado no `foundation`, que nunca é destruído; a delegação é o passo manual | aceita, exceto na delegação do subdomínio e na lista de IPs |
 | [0052](0052-dns-do-dominio-na-cloudflare.md) | O DNS do `vitaolabs.com.br` passa para a Cloudflare, que delega `solidarytech` ao Route 53 por 4 registros NS: a Hostinger não aceita NS em subdomínio | aceita |
 | [0053](0053-allowlist-em-prefix-list-liberada-por-script.md) | A prefix list da allowlist no `foundation`, com as entradas fora do Terraform; o destroy a esvazia | aceita |
-| [0054](0054-trafego-sintetico-com-k6-no-fargate.md) | O gerador de tráfego no Fargate (ARM64), no stage `infra`: nasce no apply, morre no destroy, e grava o IP do NAT na allowlist | aceita |
+| [0054](0054-trafego-sintetico-com-k6-no-fargate.md) | O gerador de tráfego no Fargate (ARM64), no stage `infra`: nasce no apply, morre no destroy, e grava o IP do NAT na allowlist | aceita, exceto no Fargate, no script e no liga e desliga |
 
 ### Observabilidade
 
@@ -160,7 +162,8 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0048](0048-donation-service-banco-fila-e-desligamento.md) | A passagem pela fila aparece no trace, e um deploy não perde o último lote de telemetria | aceita |
 | [0049](0049-analytics-service-sqs-metricas-e-causas.md) | A lista de traces mostra só doações, sem uma leitura da fila a cada 20 s; as métricas de negócio não contam duplicata | aceita |
 | [0050](0050-prometheus-em-duas-zonas-com-thanos.md) | O SLO de 30 dias é medido de verdade, e a perda de um disco ou de uma zona não apaga o histórico | aceita |
-| [0054](0054-trafego-sintetico-com-k6-no-fargate.md) | Tráfego sintético a 1 req/s, com taxa fixa, pelo mesmo caminho de um usuário: sem ele, o SLO não teria o que medir | aceita |
+| [0054](0054-trafego-sintetico-com-k6-no-fargate.md) | Tráfego sintético a 1 req/s, com taxa fixa, pelo mesmo caminho de um usuário: sem ele, o SLO não teria o que medir | aceita, exceto no Fargate, no script e no liga e desliga |
+| [0055](0055-trafego-sintetico-com-k6-num-pod-no-cluster.md) | O gerador é um pod no cluster chamando a URL pública: passa pelas mesmas peças que a task do Fargate, sem um segundo orquestrador | aceita |
 
 ### Segurança
 
@@ -185,7 +188,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0042](0042-environment-production-e-o-que-muda-producao.md) | Os segredos digitados como secrets do environment, legíveis só por jobs da `main` | aceita |
 | [0051](0051-exposicao-com-dominio-e-allowlist.md) | Nada exposto a quem não está na lista de IPs; liberar um IP é um workflow versionado, sem credencial da AWS | aceita, exceto na delegação do subdomínio e na lista de IPs |
 | [0053](0053-allowlist-em-prefix-list-liberada-por-script.md) | Os IPs liberados ficam só na AWS, nunca no Git nem em log público; liberar é um script com credencial da AWS, e o destroy limpa a lista | aceita |
-| [0054](0054-trafego-sintetico-com-k6-no-fargate.md) | O gerador sai pelo NAT, e só o IP do NAT do dia entra na allowlist, gravado e removido pelo Terraform | aceita |
+| [0054](0054-trafego-sintetico-com-k6-no-fargate.md) | O gerador sai pelo NAT, e só o IP do NAT do dia entra na allowlist, gravado e removido pelo Terraform | aceita, exceto no Fargate, no script e no liga e desliga |
 
 ### Serviços
 
@@ -270,6 +273,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0052](0052-dns-do-dominio-na-cloudflare.md) | DNS do `vitaolabs.com.br` na Cloudflare, com `solidarytech` delegado ao Route 53 | 15/12 |
 | [0053](0053-allowlist-em-prefix-list-liberada-por-script.md) | Allowlist numa prefix list da AWS, liberada por script e limpa no destroy | 15/12 |
 | [0054](0054-trafego-sintetico-com-k6-no-fargate.md) | Tráfego sintético contínuo: k6 no Fargate, pela URL pública | 16/12 |
+| [0055](0055-trafego-sintetico-com-k6-num-pod-no-cluster.md) | Tráfego sintético: k6 num pod no cluster, pela URL pública | 16/12 |
 
 ---
 
