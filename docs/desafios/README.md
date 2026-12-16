@@ -50,3 +50,4 @@ Seções: **Sintoma · Investigação · Causa · Solução · Como verificar.**
 | [0034](0034-hostinger-nao-delega-subdominio.md) | A Hostinger não permite delegar um subdomínio com registros NS | DNS do domínio |
 | [0035](0035-policy-do-lb-controller-desatualizada.md) | A policy do LB Controller herdada do ToggleMaster está desatualizada | `terraform-aws-modules` |
 | [0036](0036-aws-cli-com-cr-no-git-bash.md) | No Git Bash do Windows, o AWS CLI devolve `\r` e quebra a conta do script | `solidarytech-iac` |
+| [0037](0037-id-da-entrada-vaza-o-ip-do-nat.md) | O `sensitive()` esconde o `cidr` no plan, mas o ID da entrada leva o IP do NAT ao log público | `solidarytech-iac` |

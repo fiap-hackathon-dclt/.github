@@ -2,7 +2,7 @@
 
 **Status:** aceita · **Domínio:** Segurança · IaC · GitOps · **Data:** 15/12/2026 · **Fase:** 5 · **Validação:** validada em 16/12. A A4 foi validada no destroy manual de 15/12, às 19:11 UTC. O job "Esvaziar a allowlist" removeu a única entrada, e o log mostrou só "1 entradas removidas.", sem nenhum IPv4. Os dois agendados que chegaram fora da madrugada, às 00:28 e às 01:36 UTC, foram barrados pelo guard, e a limpeza também não rodou. A A1, a A2 e a A3 foram validadas em 15/12. A lista `pl-0291706d105e28caa` nasceu vazia, com até 20 entradas. O script gravou a primeira entrada e, rodado de novo, não repetiu, depois da correção do `\r` no Git Bash ([desafio 0036](../desafios/0036-aws-cli-com-cr-no-git-bash.md)). O security group de entrada do ALB tem só duas regras, nas portas 80 e 443, ambas com origem na prefix list e nenhuma em `0.0.0.0/0`. Do IP liberado, a API responde 200. De seis servidores externos do check-host, em seis países, a porta 443 dá "Connection timed out"
 
-> **16/12/2026 — complementada pela [0054](0054-trafego-sintetico-com-k6-no-fargate.md).** Nada desta decisão cai. A lista ganha mais uma origem de entrada: o `infra` grava o IP do NAT do dia, para o gerador de tráfego, e o remove no destroy. As pessoas continuam se liberando pelo script, e a limpeza continua esvaziando o resto.
+> **16/12/2026 — complementada pela [0054](0054-trafego-sintetico-com-k6-no-fargate.md).** Nada desta decisão cai. A lista ganha mais uma origem de entrada: o `infra` grava o IP do NAT do dia, para o gerador de tráfego, e o remove no destroy. As pessoas continuam se liberando pelo script, e a limpeza continua esvaziando o resto. O IP do NAT aparece no log público da esteira, e essa exceção foi aceita (veja em "O que esta decisão não resolve"). O IP das pessoas continua fora do Git e dos logs.
 
 ## Contexto
 
@@ -49,6 +49,8 @@ O AWS Load Balancer Controller aceita uma **prefix list gerenciada da AWS** no s
 - As noites sem destroy agendado ([desafio 0021](../desafios/0021-agendado-nunca-disparou-neste-repositorio.md)): a lista fica com os IPs até o próximo destroy
 - As entradas fixas para os health checks do Route 53 no failover do DR, que a limpeza apagaria. Uma saída é marcar essas entradas e poupá-las, na frente de DR
 - O IP do NAT, para um gerador de carga dentro do cluster, na frente de SRE
+
+  > **16/12/2026:** resolvido pela [0054](0054-trafego-sintetico-com-k6-no-fargate.md) e pela [0055](0055-trafego-sintetico-com-k6-num-pod-no-cluster.md). O `infra` grava o IP do NAT do dia na lista e o remove no destroy. O ID dessa entrada leva o IP ao log público da esteira: no apply, em todo plan com o ambiente ligado e no destroy ([desafio 0037](../desafios/0037-id-da-entrada-vaza-o-ip-do-nat.md)). A exceção foi aceita. O IP é da infraestrutura, muda a cada apply, só serve para tráfego que sai da VPC e já aparece para todo serviço externo que o cluster chama. A alternativa, tirar a entrada do Terraform e gravá-la por um job mascarado na esteira, foi descartada: seriam um job a mais e uma entrada fora do state para proteger um IP sem risco.
 - Uma rede móvel com IP compartilhado (CGNAT) libera também outros clientes da operadora, como já registrado na 0051
 
 ## Onde aprofundar
