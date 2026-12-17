@@ -53,6 +53,10 @@ Continuam valendo da 0050: a R1 (duas réplicas, uma por zona), a R3 (sidecar, Q
 ## O que esta decisão não resolve
 
 - Guardar no Git o pacote revisado do chart, em vez de baixá-lo a cada build, contra a regravação de uma versão já publicada
+
+  > **17/12/2026:** respondido. Só o chart do Thanos fica guardado, descompactado em `platform/observability/thanos/charts/thanos/` e sem `dependencies` no `Chart.yaml`. O CI e o Argo CD renderizam o que foi revisado no PR, sem baixar nada, e uma atualização aparece como diff dos templates. O `.gitignore` passa a ignorar só os `.tgz` baixados. O `LICENSE` (MIT) do repositório do autor vai junto, porque o gitops é público.
+  >
+  > O critério é o risco. O OpenSSF Scorecard deu nota 0 em revisão de código ao repositório do Thanos, e nota 10 a quase todos os outros 11 charts do projeto (o argo-helm tem 4). A assinatura não diferencia, porque quase nenhum deles publica versões assinadas. Os outros seguem baixados, com a versão fixa. Um repositório ou registry espelho, com varredura e assinatura próprias, fica como evolução para quando houver vários clusters.
 - Uma forma de enviar ao S3 o bloco em aberto antes do destroy: nenhuma está documentada para o sidecar
 - A varredura de segurança dos manifestos renderizados e das imagens no CI do gitops, que hoje só valida o schema
 - A replicação do bucket para a região secundária (R6), na frente de DR
