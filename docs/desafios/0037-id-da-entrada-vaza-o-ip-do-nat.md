@@ -20,6 +20,7 @@ A comparação, feita sem imprimir o valor, mostrou que era o IP do NAT.
 - O ID do recurso `aws_ec2_managed_prefix_list_entry` é `prefix_list_id,cidr`. O ID não é marcado, e o Terraform o imprime nas linhas de progresso: `Creation complete`, `Refreshing state...` e `Destroying...`.
 - O plan do PR saiu limpo porque a entrada ainda não existia e não houve refresh dela. Agora que o recurso existe, todo plan do `infra` com o ambiente ligado imprime o ID no refresh, e o destroy também.
 - É o IP do NAT, e não o IP que uma pessoa liberou pelo script. A comparação com este último deu diferente.
+- O IP do NAT já saía no log de todo destroy antes de a entrada existir. No destroy manual de 16/12, às 21:16 UTC, ele aparece também no `public_ip` da EIP e do NAT gateway, no plan de destruição. A entrada da allowlist não abriu uma exposição nova.
 
 ## Causa
 
