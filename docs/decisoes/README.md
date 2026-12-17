@@ -88,8 +88,9 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0051](0051-exposicao-com-dominio-e-allowlist.md) | O Ingress volta ao chart base; o external-dns cria os registros a partir dele, e a lista de IPs vive no gitops | aceita, exceto na delegação do subdomínio e na lista de IPs |
 | [0053](0053-allowlist-em-prefix-list-liberada-por-script.md) | O Ingress referencia a prefix list pelo ID, numa anotação fixa no template do chart base; nenhum IP no Git | aceita |
 | [0055](0055-trafego-sintetico-com-k6-num-pod-no-cluster.md) | Um chart próprio em `platform/trafego-sintetico/`, com o script num ConfigMap: mudar o script ou desligar o tráfego é um PR | aceita |
-| [0056](0056-thanos-sem-disco-antes-do-slo.md) | O Query, o Store Gateway e o Compactor entram por um chart embrulho do `stevehipwell/thanos`; o sidecar, pelo `kube-prometheus-stack` | aceita, exceto no sidecar, na perda no destroy e no disco do Receive |
+| [0056](0056-thanos-sem-disco-antes-do-slo.md) | O Query, o Store Gateway e o Compactor entram por um chart embrulho do `stevehipwell/thanos`; o sidecar, pelo `kube-prometheus-stack` | aceita, exceto no sidecar, na perda no destroy, no disco do Receive e no chart guardado |
 | [0057](0057-thanos-receive-com-disco-e-desligamento-antes-do-destroy.md) | O Prometheus troca o sidecar pelo `remote_write` a um Receive, que entra pelo mesmo chart do Thanos, com um PVC num StorageClass gp3 | aceita |
+| [0058](0058-chart-do-thanos-baixado-como-os-outros.md) | O chart do Thanos é baixado do repositório do autor, como os outros embrulhos: sem pasta guardada nem exceção no `.gitignore` | aceita |
 
 ### Documentação
 
@@ -124,7 +125,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0043](0043-destroy-agendado-so-de-madrugada.md) | Um agendado atrasado não derruba o ambiente em uso; a rede de segurança de custo continua furada e o destroy manual ao fim do dia segue necessário | aceita |
 | [0047](0047-metricas-http-no-padrao-estavel.md) | Sem o rótulo `http_host` do padrão antigo, um cliente não cria séries novas no Prometheus só por mandar outro `Host`; sem `http/dup`, nada em dobro | aceita |
 | [0055](0055-trafego-sintetico-com-k6-num-pod-no-cluster.md) | Custo a mais perto de zero: o pod cabe na sobra do node group, contra uns US$ 3/mês do Fargate | aceita |
-| [0056](0056-thanos-sem-disco-antes-do-slo.md) | Sem EBS: um disco não guardaria nada entre os destroys e deixaria volumes pagos; o histórico no S3 sai por ~US$ 0,15/mês, contra ~US$ 248 no Managed Prometheus | aceita, exceto no sidecar, na perda no destroy e no disco do Receive |
+| [0056](0056-thanos-sem-disco-antes-do-slo.md) | Sem EBS: um disco não guardaria nada entre os destroys e deixaria volumes pagos; o histórico no S3 sai por ~US$ 0,15/mês, contra ~US$ 248 no Managed Prometheus | aceita, exceto no sidecar, na perda no destroy, no disco do Receive e no chart guardado |
 | [0057](0057-thanos-receive-com-disco-e-desligamento-antes-do-destroy.md) | Um disco gp3 de ~10 GiB no Receive, ~US$ 0,30/mês, apagado no destroy para não ficar órfão e pago | aceita |
 
 ### IaC
@@ -168,7 +169,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0048](0048-donation-service-banco-fila-e-desligamento.md) | A passagem pela fila aparece no trace, e um deploy não perde o último lote de telemetria | aceita |
 | [0049](0049-analytics-service-sqs-metricas-e-causas.md) | A lista de traces mostra só doações, sem uma leitura da fila a cada 20 s; as métricas de negócio não contam duplicata | aceita |
 | [0050](0050-prometheus-em-duas-zonas-com-thanos.md) | O SLO de 30 dias é medido de verdade, e a perda de um disco ou de uma zona não apaga o histórico | aceita, exceto no disco, na ordem e no sidecar |
-| [0056](0056-thanos-sem-disco-antes-do-slo.md) | O Thanos vem antes do SLO e sem disco: o histórico de dias fica no S3, e cada destroy perde até ~3 h, o bloco ainda aberto | aceita, exceto no sidecar, na perda no destroy e no disco do Receive |
+| [0056](0056-thanos-sem-disco-antes-do-slo.md) | O Thanos vem antes do SLO e sem disco: o histórico de dias fica no S3, e cada destroy perde até ~3 h, o bloco ainda aberto | aceita, exceto no sidecar, na perda no destroy, no disco do Receive e no chart guardado |
 | [0057](0057-thanos-receive-com-disco-e-desligamento-antes-do-destroy.md) | O Receive no lugar do sidecar: os dados saem do Prometheus em segundos, e o destroy deixa de perder o bloco aberto | aceita |
 | [0054](0054-trafego-sintetico-com-k6-no-fargate.md) | Tráfego sintético a 1 req/s, com taxa fixa, pelo mesmo caminho de um usuário: sem ele, o SLO não teria o que medir | aceita, exceto no Fargate, no script e no liga e desliga |
 | [0055](0055-trafego-sintetico-com-k6-num-pod-no-cluster.md) | O gerador é um pod no cluster chamando a URL pública: passa pelas mesmas peças que a task do Fargate, sem um segundo orquestrador | aceita |
@@ -197,7 +198,8 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0051](0051-exposicao-com-dominio-e-allowlist.md) | Nada exposto a quem não está na lista de IPs; liberar um IP é um workflow versionado, sem credencial da AWS | aceita, exceto na delegação do subdomínio e na lista de IPs |
 | [0053](0053-allowlist-em-prefix-list-liberada-por-script.md) | Os IPs liberados ficam só na AWS, nunca no Git nem em log público; liberar é um script com credencial da AWS, e o destroy limpa a lista | aceita |
 | [0054](0054-trafego-sintetico-com-k6-no-fargate.md) | O gerador sai pelo NAT, e só o IP do NAT do dia entra na allowlist, gravado e removido pelo Terraform | aceita, exceto no Fargate, no script e no liga e desliga |
-| [0056](0056-thanos-sem-disco-antes-do-slo.md) | Um chart de terceiro sem assinatura e com um mantenedor só entra com versão fixa, imagem por digest, sha256 registrado e revisão do que ele cria | aceita, exceto no sidecar, na perda no destroy e no disco do Receive |
+| [0056](0056-thanos-sem-disco-antes-do-slo.md) | Um chart de terceiro sem assinatura e com um mantenedor só entra com versão fixa, imagem por digest, sha256 registrado e revisão do que ele cria | aceita, exceto no sidecar, na perda no destroy, no disco do Receive e no chart guardado |
+| [0058](0058-chart-do-thanos-baixado-como-os-outros.md) | Riscos aceitos: uma versão regravada do chart do Thanos chegaria ao cluster; sobram a imagem por digest e a revisão do render | aceita |
 
 ### Serviços
 
@@ -285,6 +287,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0055](0055-trafego-sintetico-com-k6-num-pod-no-cluster.md) | Tráfego sintético: k6 num pod no cluster, pela URL pública | 16/12 |
 | [0056](0056-thanos-sem-disco-antes-do-slo.md) | Thanos sem disco, antes do SLO, com os componentes do chart `stevehipwell/thanos` | 17/12 |
 | [0057](0057-thanos-receive-com-disco-e-desligamento-antes-do-destroy.md) | Thanos Receive no lugar do sidecar, com disco EBS e desligamento antes do destroy | 17/12 |
+| [0058](0058-chart-do-thanos-baixado-como-os-outros.md) | O chart do Thanos volta a ser baixado, como os outros charts | 17/12 |
 
 ---
 

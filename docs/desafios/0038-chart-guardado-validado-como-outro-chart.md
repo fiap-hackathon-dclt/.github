@@ -25,3 +25,5 @@ O `find` passou a excluir `*/charts/*`. A renderização real do embrulho tem 9 
 ## Como verificar
 
 No artefato `trivy-config` de um PR, o relatório do `thanos` cita `thanos-receive-ingestor` e `thanos-receive-router`, e o log não tem o grupo `platform/observability/thanos/charts/thanos`.
+
+> **17/12/2026:** pela [ADR 0058](../decisoes/0058-chart-do-thanos-baixado-como-os-outros.md), o chart do Thanos deixou de ficar guardado no Git. A correção do `find` ficou, como proteção contra o mesmo erro.

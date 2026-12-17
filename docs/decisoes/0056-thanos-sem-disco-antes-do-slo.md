@@ -1,6 +1,8 @@
 # 0056 — Thanos sem disco, antes do SLO, com os componentes do chart `stevehipwell/thanos`
 
-**Status:** aceita, exceto na H1 no Receive, na H3 e no sidecar da H4, superados pela 0057 · **Domínio:** Observabilidade · GitOps · FinOps · Segurança · **Data:** 17/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita, exceto na H1 no Receive, na H3 e no sidecar da H4, superados pela 0057, e no chart guardado no Git e no sha256 da H5, superados pela 0058 · **Domínio:** Observabilidade · GitOps · FinOps · Segurança · **Data:** 17/12/2026 · **Fase:** 5 · **Validação:** não validada
+
+> **17/12/2026 — superada em parte pela [0058](0058-chart-do-thanos-baixado-como-os-outros.md).** Caiu a resposta sobre guardar o pacote do chart no Git: o `stevehipwell/thanos` volta a ser baixado do repositório do autor, como os outros charts. Na implementação, a pasta somou 69 arquivos e exceções que nenhum outro chart tem, e o usuário assumiu os riscos. Cai também o sha256 registrado na H5, que só servia para conferir a pasta. Continuam valendo a versão fixa, a imagem por digest, a revisão do que o chart renderiza e o chart próprio como plano B.
 
 > **17/12/2026 — superada em parte pela [0057](0057-thanos-receive-com-disco-e-desligamento-antes-do-destroy.md).** Caiu a H3: a perda no destroy deixa de ser aceita. O Prometheus passa a enviar por `remote_write` a um Thanos Receive, que fecha e envia o bloco aberto ao ser desligado, e a esteira o desliga com calma antes do destroy. Caiu o sidecar da H4. Na H1, cai o "driver EBS CSI desligado": o Receive ganha um disco EBS pequeno. Continuam valendo o Prometheus em `emptyDir`, a H2, o chart `stevehipwell/thanos` da H4 e a H5. O número da H3 foi corrigido no lugar: a perda ia até ~3 h, e não ~2 h.
 
