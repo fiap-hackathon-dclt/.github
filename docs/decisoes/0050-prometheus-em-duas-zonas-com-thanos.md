@@ -1,6 +1,8 @@
 # 0050 — Observabilidade resiliente: Prometheus em duas zonas, com o histórico no S3 pelo Thanos
 
-**Status:** aceita · **Domínio:** Observabilidade · Disaster Recovery · **Data:** 14/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita, exceto na R2 e na ordem, superadas pela 0056 · **Domínio:** Observabilidade · Disaster Recovery · **Data:** 14/12/2026 · **Fase:** 5 · **Validação:** não validada
+
+> **17/12/2026 — superada em parte pela [0056](0056-thanos-sem-disco-antes-do-slo.md).** Caiu a R2: o ambiente é destruído toda noite, e um disco EBS não guardaria nada de um dia para o outro, além de deixar volumes pagos a cada destroy. O Prometheus segue em `emptyDir`, e o driver EBS CSI continua desligado. Caiu também a ordem: o Thanos vem antes do SLO. Continuam valendo a R1, a R3, a R4, a R5 e a R6. A 0056 registra ainda a perda de até ~2 h por destroy, porque o sidecar só envia os blocos fechados, e a escolha do chart `stevehipwell/thanos` para o Query, o Store Gateway e o Compactor.
 
 ## Contexto
 
