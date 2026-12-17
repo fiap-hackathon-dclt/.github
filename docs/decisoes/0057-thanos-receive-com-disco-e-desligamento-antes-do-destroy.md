@@ -17,7 +17,7 @@ O usuário achou a perda grande e pediu alternativas. A pesquisa mostrou três c
 | # | Decisão |
 |---|---|
 | **V1** | **O Prometheus envia por `remote_write` a um Thanos Receive**, no lugar do sidecar (supera a parte do sidecar na R3 da [0050](0050-prometheus-em-duas-zonas-com-thanos.md) e na H4 da 0056). O Query lê os dados recentes do Receive e o histórico do Store Gateway. O usuário escolheu assim para zerar a perda no destroy e para aprender o modelo em que os clusters empurram os dados para um ponto central |
-| **V2** | **Um Receive só**, roteador e ingestor juntos, sem hashring, nos nós on-demand (`role: baseline`) |
+| **V2** | **Um ingestor só** (fator de replicação 1), com o roteador que o chart põe na frente, sem estado, os dois nos nós on-demand (`role: baseline`) |
 | **V3** | **Um disco EBS gp3 de ~10 GiB por PVC no Receive** (supera a H1 da 0056 no Receive). O driver EBS CSI é ligado no `infra`, com a role IRSA que o módulo EKS já cria. O StorageClass é gp3, criptografado, com `WaitForFirstConsumer` e as tags obrigatórias por `tagSpecification`. O disco protege o bloco aberto quando o pod muda de nó na mesma zona. O usuário considerou um disco pequeno um preço justo para não perder dados |
 | **V4** | **Antes do destroy, a esteira desliga o Receive com calma**, para ele fechar e enviar o bloco aberto, **e apaga o PVC** enquanto o driver está vivo, para o disco não ficar órfão (supera a H3 da 0056: a perda no destroy deixa de ser aceita) |
 | **V5** | **O Prometheus continua em `emptyDir`**, com as 2 réplicas por zona (R1) e o rótulo `cluster`. Sem o sidecar, ele só coleta e repassa em segundos |
