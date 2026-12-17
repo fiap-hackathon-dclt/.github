@@ -1,8 +1,10 @@
 # 0050 — Observabilidade resiliente: Prometheus em duas zonas, com o histórico no S3 pelo Thanos
 
-**Status:** aceita, exceto na R2 e na ordem, superadas pela 0056 · **Domínio:** Observabilidade · Disaster Recovery · **Data:** 14/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita, exceto na R2 e na ordem, superadas pela 0056, e no sidecar da R3, superado pela 0057 · **Domínio:** Observabilidade · Disaster Recovery · **Data:** 14/12/2026 · **Fase:** 5 · **Validação:** não validada
 
-> **17/12/2026 — superada em parte pela [0056](0056-thanos-sem-disco-antes-do-slo.md).** Caiu a R2: o ambiente é destruído toda noite, e um disco EBS não guardaria nada de um dia para o outro, além de deixar volumes pagos a cada destroy. O Prometheus segue em `emptyDir`, e o driver EBS CSI continua desligado. Caiu também a ordem: o Thanos vem antes do SLO. Continuam valendo a R1, a R3, a R4, a R5 e a R6. A 0056 registra ainda a perda de até ~2 h por destroy, porque o sidecar só envia os blocos fechados, e a escolha do chart `stevehipwell/thanos` para o Query, o Store Gateway e o Compactor.
+> **17/12/2026 — superada em parte pela [0057](0057-thanos-receive-com-disco-e-desligamento-antes-do-destroy.md).** Caiu o sidecar da R3: o Prometheus envia por `remote_write` a um Thanos Receive, que fecha e envia o bloco aberto ao ser desligado, antes do destroy. O disco volta, mas no Receive, e não no Prometheus, então a R2 continua superada. Continuam valendo a R1, o resto da R3 (o Query, o Store Gateway e o Compactor com 30 dias), a R4, a R5 e a R6.
+
+> **17/12/2026 — superada em parte pela [0056](0056-thanos-sem-disco-antes-do-slo.md).** Caiu a R2: o ambiente é destruído toda noite, e um disco EBS não guardaria nada de um dia para o outro, além de deixar volumes pagos a cada destroy. O Prometheus segue em `emptyDir`, e o driver EBS CSI continua desligado. Caiu também a ordem: o Thanos vem antes do SLO. Continuam valendo a R1, a R3, a R4, a R5 e a R6. A 0056 registra ainda a perda de até ~3 h por destroy, porque o sidecar só envia os blocos fechados, e a escolha do chart `stevehipwell/thanos` para o Query, o Store Gateway e o Compactor.
 
 ## Contexto
 

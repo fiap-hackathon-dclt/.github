@@ -1,6 +1,8 @@
 # 0056 — Thanos sem disco, antes do SLO, com os componentes do chart `stevehipwell/thanos`
 
-**Status:** aceita · **Domínio:** Observabilidade · GitOps · FinOps · Segurança · **Data:** 17/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita, exceto na H1 no Receive, na H3 e no sidecar da H4, superados pela 0057 · **Domínio:** Observabilidade · GitOps · FinOps · Segurança · **Data:** 17/12/2026 · **Fase:** 5 · **Validação:** não validada
+
+> **17/12/2026 — superada em parte pela [0057](0057-thanos-receive-com-disco-e-desligamento-antes-do-destroy.md).** Caiu a H3: a perda no destroy deixa de ser aceita. O Prometheus passa a enviar por `remote_write` a um Thanos Receive, que fecha e envia o bloco aberto ao ser desligado, e a esteira o desliga com calma antes do destroy. Caiu o sidecar da H4. Na H1, cai o "driver EBS CSI desligado": o Receive ganha um disco EBS pequeno. Continuam valendo o Prometheus em `emptyDir`, a H2, o chart `stevehipwell/thanos` da H4 e a H5. O número da H3 foi corrigido no lugar: a perda ia até ~3 h, e não ~2 h.
 
 ## Contexto
 
@@ -20,7 +22,7 @@ O usuário quer o Thanos pelo conhecimento e por ser um padrão de mercado: uma 
 |---|---|
 | **H1** | **Sem disco EBS** (supera a R2 da 0050). O Prometheus continua em `emptyDir`, e o driver EBS CSI continua desligado. O histórico de mais de um dia vive só no S3 (R3) |
 | **H2** | **O Thanos vem antes do SLO** (supera a ordem da 0050). O usuário escolheu assim por dois motivos: as regras e o dashboard do SLO nascem lendo do Thanos Query, sem retrabalho, e a medição para definir as metas deixa de se perder no destroy |
-| **H3** | **Aceita a perda de até ~2 h por destroy.** O que está na memória e no WAL do `emptyDir` quando o cluster cai não chega ao S3. O SLO conta só o que chegou |
+| **H3** | **Aceita a perda de até ~3 h por destroy, com média perto de 2 h.** O Prometheus só fecha um bloco quando a parte mais recente passa de 3 h. O que está na memória e no WAL do `emptyDir` quando o cluster cai não chega ao S3. O SLO conta só o que chegou |
 | **H4** | **O Query, o Store Gateway e o Compactor vêm do chart `stevehipwell/thanos` 1.24.3** (Thanos v0.42.5, imagem oficial `quay.io/thanos/thanos`), num chart embrulho em `platform/observability/`, como os outros. O sidecar vem do próprio `kube-prometheus-stack` |
 | **H5** | **Controles sobre o chart:** versão fixa, imagem por digest, o sha256 do pacote registrado (`a772c804…`, igual no repositório clássico e no OCI) e a revisão do que ele renderiza a cada atualização. Um chart próprio é o plano B |
 
