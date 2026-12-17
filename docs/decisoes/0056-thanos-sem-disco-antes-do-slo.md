@@ -59,6 +59,8 @@ Continuam valendo da 0050: a R1 (duas réplicas, uma por zona), a R3 (sidecar, Q
   > O critério é o risco. O OpenSSF Scorecard deu nota 0 em revisão de código ao repositório do Thanos, e nota 10 a quase todos os outros 11 charts do projeto (o argo-helm tem 4). A assinatura não diferencia, porque quase nenhum deles publica versões assinadas. Os outros seguem baixados, com a versão fixa. Um repositório ou registry espelho, com varredura e assinatura próprias, fica como evolução para quando houver vários clusters.
 - Uma forma de enviar ao S3 o bloco em aberto antes do destroy: nenhuma está documentada para o sidecar
 - A varredura de segurança dos manifestos renderizados e das imagens no CI do gitops, que hoje só valida o schema
+
+  > **17/12/2026:** respondido em parte. O `validate.yml` do gitops passa o Trivy `config` em tudo o que renderiza, em modo relatório, sem reprovar nada. A tabela por chart e por regra vai para o resumo do job. Os JSONs, com todas as severidades, ficam 30 dias como artefato, no caminho das esteiras (`solidarytech-gitops/<chart>/<sha>/`), que o parser "Trivy Scan" do DefectDojo lê. Na primeira execução, foram 4 CRITICAL e 27 HIGH. Os 18 do chart base, sem `securityContext` e com escrita no sistema de arquivos, pedem endurecimento. Os 13 dos charts de terceiros, como o node-exporter no host e a leitura de Secrets pelo operator e pelo Reloader, pedem exceção justificada. Só depois disso a varredura passa a bloquear. Continuam em aberto o envio ao S3, que entra com a frente do DefectDojo, e a varredura das imagens.
 - A replicação do bucket para a região secundária (R6), na frente de DR
 
 ## Onde aprofundar
