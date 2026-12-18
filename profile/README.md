@@ -12,7 +12,7 @@
 ![Go](https://img.shields.io/badge/Go-donation--service-00ADD8?logo=go&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-Flask-3776AB?logo=python&logoColor=white)
 ![OpenTelemetry](https://img.shields.io/badge/OpenTelemetry-traces·métricas·logs-425CC7?logo=opentelemetry&logoColor=white)
-![Prometheus](https://img.shields.io/badge/Prometheus·Thanos·Grafana-30%20dias%20no%20S3-E6522C?logo=prometheus&logoColor=white)
+![Observabilidade](https://img.shields.io/badge/Observabilidade-Prometheus·Thanos·Grafana-E6522C?logo=prometheus&logoColor=white)
 ![SRE](https://img.shields.io/badge/SRE-SLI·SLO·SLA-2E7D32)
 ![FinOps](https://img.shields.io/badge/FinOps-tags·forecast·rightsizing-00897B)
 
@@ -106,7 +106,7 @@ código ─ PR ─▶ esteira (testes, Gitleaks, Gosec/Bandit, Trivy) ─▶ ima
                   └─ o CD grava a tag no solidarytech-gitops ─▶ Argo CD ─▶ EKS 1.37 (Karpenter)
 Terraform ─ plan no PR, apply no merge ─▶ AWS; o ambiente é destruído toda noite e recriado de manhã
 usuário (IP liberado) ─▶ api.solidarytech.vitaolabs.com.br ─▶ ALB ─▶ serviços
-serviços ─ OpenTelemetry ─▶ Collector ─┬─▶ Prometheus ×2 ─ remote_write ─▶ Thanos ─▶ S3 (30 dias, sobrevive ao destroy)
+serviços ─ OpenTelemetry ─▶ Collector ─┬─▶ Prometheus ×2 ─ remote_write ─▶ Thanos ─▶ S3 (sobrevive ao destroy)
                                        ├─▶ Loki (logs)                       └─▶ Grafana
                                        └─▶ Datadog (APM e tracing distribuído)
 k6 no cluster ─ 1 req/s pela URL pública ─▶ tráfego contínuo para o SLO ter o que medir
@@ -121,7 +121,7 @@ O enunciado organiza a avaliação em cinco frentes. A tabela é atualizada conf
 | Frente | Escopo | Estado |
 |---|---|---|
 | **Fundação DevOps** | Docker, Kubernetes, Terraform, CI/CD com DevSecOps, GitOps, observabilidade e APM com distributed tracing | **Em grande parte no ar.** Terraform em três stages, com plan no PR, apply no merge e destroy diário. EKS com Karpenter. Esteiras com Gitleaks, Gosec/Bandit e Trivy nos serviços, Checkov e Trivy na IaC, e Trivy nos manifestos do GitOps. Deploy só pelo Argo CD. Observabilidade com OpenTelemetry, Prometheus, Thanos, Loki, Grafana e APM no Datadog |
-| **SRE** | SLIs e SLOs do `donation-service`, SLA, dashboard SRE, error budget e redução de MTTR | **Em andamento.** Os SLIs de disponibilidade e latência já são medidos, com tráfego sintético contínuo e 30 dias de histórico no S3. Em 17/12: 100% de disponibilidade, e o p95 do `GET /donations` dobrou em 5 h (de 22 para 48 ms), a degradação esperada de uma lista sem paginação. As metas, as regras e o dashboard estão em definição |
+| **SRE** | SLIs e SLOs do `donation-service`, SLA, dashboard SRE, error budget e redução de MTTR | **Em andamento.** Os SLIs de disponibilidade e latência já são medidos, com tráfego sintético contínuo. Em 17/12: 100% de disponibilidade, e o p95 do `GET /donations` dobrou em 5 h (de 22 para 48 ms), a degradação esperada de uma lista sem paginação. As metas (99,9% de disponibilidade e 99% das requisições em até 100 ms) e o desenho de regras, alertas, health check e dashboard estão decididos; a implementação vem a seguir |
 | **FinOps** | Tags obrigatórias, rightsizing por métrica medida, forecast mensal e recomendação nativa do provedor | **Em andamento.** As tags obrigatórias estão em todo recurso, inclusive nos criados fora do Terraform (nós do Karpenter e discos do driver EBS). O ambiente é destruído toda noite, com custo medido. Os requests e limits vivem no GitOps. Faltam o forecast mensal e a recomendação nativa |
 | **ITSM e AIOps** | Detecção de anomalia por IA do APM e ciclo de vida do incidente até o post-mortem | **Em andamento.** O APM no Datadog recebe os traces pelo Collector. A detecção por IA e o ciclo do incidente ainda não começaram |
 | **Multicloud, Segurança e DR** | Plano de Continuidade de Negócios, RTO e RPO das doações, backup e recuperação demonstráveis | **Em andamento.** Segurança: DevSecOps nas esteiras, roles IRSA com privilégio mínimo, segredos no Secrets Manager e acesso só por IP liberado. DR: decidido como warm standby em outra região, ainda não implementado |
@@ -130,7 +130,7 @@ O enunciado organiza a avaliação em cinco frentes. A tabela é atualizada conf
 
 ## Documentação
 
-São 58 decisões e 38 desafios registrados até 18/12/2026.
+São 66 decisões e 38 desafios registrados até 18/12/2026.
 
 O [registro de decisões](https://github.com/fiap-hackathon-dclt/.github/tree/main/docs/decisoes) guarda, desde a primeira linha de código, o que foi escolhido, o que foi descartado e por quê, incluindo as decisões de **não** fazer e as previsões que a execução desmentiu.
 

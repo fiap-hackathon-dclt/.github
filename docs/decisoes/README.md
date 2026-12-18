@@ -71,6 +71,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0041](0041-workflow-proprio-para-a-observabilidade.md) | `IaC — Observability`, separado da `foundation`: trocar a key do Datadog não roda o Terraform da plataforma | aceita |
 | [0042](0042-environment-production-e-o-que-muda-producao.md) | Todo job que muda produção declara o environment: a aba *Deployments* vira o histórico de applies e destroys | aceita |
 | [0043](0043-destroy-agendado-so-de-madrugada.md) | O agendado confere a hora em Brasília e só derruba entre 00:00 e 06:59; o GitHub chegou a entregá-lo 9 horas atrasado | aceita |
+| [0065](0065-stage-datadog-e-monitor-de-queda-total.md) | O stage `datadog` entra na matriz do plan, como job depois do `addons` no apply e como o primeiro a cair no destroy, com uma esteira própria para `datadog/**` | aceita |
 
 ### GitOps
 
@@ -91,6 +92,9 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0056](0056-thanos-sem-disco-antes-do-slo.md) | O Query, o Store Gateway e o Compactor entram por um chart embrulho do `stevehipwell/thanos`; o sidecar, pelo `kube-prometheus-stack` | aceita, exceto no sidecar, na perda no destroy, no disco do Receive e no chart guardado |
 | [0057](0057-thanos-receive-com-disco-e-desligamento-antes-do-destroy.md) | O Prometheus troca o sidecar pelo `remote_write` a um Receive, que entra pelo mesmo chart do Thanos, com um PVC num StorageClass gp3 | aceita |
 | [0058](0058-chart-do-thanos-baixado-como-os-outros.md) | O chart do Thanos é baixado do repositório do autor, como os outros embrulhos: sem pasta guardada nem exceção no `.gitignore` | aceita |
+| [0061](0061-regras-de-gravacao-a-mao-e-30-dias-pela-razao-das-somas.md) | Um chart próprio, `platform/observability/slo/`, com a `PrometheusRule` escrita à mão; mudar uma regra é um PR | aceita |
+| [0063](0063-health-check-pelo-blackbox-numa-rota-de-dependencias.md) | O Blackbox exporter com Application própria e um `Probe`; a rota de dependências é publicada pelo ingress do serviço | aceita |
+| [0066](0066-dashboard-sre-com-cinco-paineis-por-slo.md) | O primeiro dashboard próprio: um JSON num ConfigMap lido pelo sidecar. Uma mudança feita na tela some no próximo sync | aceita |
 
 ### Documentação
 
@@ -148,6 +152,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0053](0053-allowlist-em-prefix-list-liberada-por-script.md) | A prefix list da allowlist no `foundation`, com as entradas fora do Terraform; o destroy a esvazia | aceita |
 | [0054](0054-trafego-sintetico-com-k6-no-fargate.md) | O gerador de tráfego no Fargate (ARM64), no stage `infra`: nasce no apply, morre no destroy, e grava o IP do NAT na allowlist | aceita, exceto no Fargate, no script e no liga e desliga |
 | [0057](0057-thanos-receive-com-disco-e-desligamento-antes-do-destroy.md) | O driver EBS CSI volta a ser ligado no `infra`, e a esteira de destroy ganha um passo: desligar o Receive e apagar o PVC antes de derrubar o cluster | aceita |
+| [0065](0065-stage-datadog-e-monitor-de-queda-total.md) | Stage `datadog`, com state próprio e a Application key como segredo novo: os monitores nascem com o ambiente e caem antes dele | aceita |
 
 ### Observabilidade
 
@@ -173,6 +178,13 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0057](0057-thanos-receive-com-disco-e-desligamento-antes-do-destroy.md) | O Receive no lugar do sidecar: os dados saem do Prometheus em segundos, e o destroy deixa de perder o bloco aberto | aceita |
 | [0054](0054-trafego-sintetico-com-k6-no-fargate.md) | Tráfego sintético a 1 req/s, com taxa fixa, pelo mesmo caminho de um usuário: sem ele, o SLO não teria o que medir | aceita, exceto no Fargate, no script e no liga e desliga |
 | [0055](0055-trafego-sintetico-com-k6-num-pod-no-cluster.md) | O gerador é um pod no cluster chamando a URL pública: passa pelas mesmas peças que a task do Fargate, sem um segundo orquestrador | aceita |
+| [0059](0059-slis-e-slos-do-donation-service.md) | Os SLIs vêm do mesmo histograma HTTP do OTel, contados por requisição; um 502 gerado pelo ALB fica fora deles | aceita |
+| [0060](0060-o-alerta-nasce-onde-o-dado-mora.md) | As duas pilhas com papéis separados: o Prometheus mede o acordo, o Datadog detecta e responde; o alerta nasce onde o dado mora | aceita |
+| [0061](0061-regras-de-gravacao-a-mao-e-30-dias-pela-razao-das-somas.md) | A conta do SLI vive numa série gravada só; nenhuma janela de 1 dia ou mais roda no Prometheus, que só guarda o dia | aceita |
+| [0062](0062-sete-alertas-do-slo-no-grafana.md) | Os alertas de SLO no Grafana, pelo Thanos Query, que já deduplica as réplicas e tem o mês; sem Alertmanager | aceita |
+| [0063](0063-health-check-pelo-blackbox-numa-rota-de-dependencias.md) | A sonda sai pelo NAT e volta pela URL pública; a rota dela fica fora da telemetria do SLI | aceita |
+| [0065](0065-stage-datadog-e-monitor-de-queda-total.md) | O sinal de vida do cluster é a `otel.datadog_exporter.metrics.running`, que o exporter já manda: a ausência dela é a queda total | aceita |
+| [0066](0066-dashboard-sre-com-cinco-paineis-por-slo.md) | O dashboard lê só as séries gravadas, então mostra a mesma conta que os alertas usam | aceita |
 
 ### Segurança
 
@@ -221,6 +233,20 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0046](0046-instrumentacao-dos-servicos.md) | SDK no código Go, zero-code no Python; o envio à fila leva o contexto do trace, e o `ngo-service` deixa de esconder os spans do banco | aceita |
 | [0048](0048-donation-service-banco-fila-e-desligamento.md) | O `donation-service` ganha desligamento gracioso, e o envio à fila continua assíncrono sem sair do trace | aceita |
 | [0049](0049-analytics-service-sqs-metricas-e-causas.md) | Sem a lista de causas, o `analytics-service` não sobe: o erro aparece no deploy, e não numa métrica errada | aceita |
+| [0063](0063-health-check-pelo-blackbox-numa-rota-de-dependencias.md) | O `donation-service` ganha uma rota que testa o banco, só para a sonda; o `/health` raso continua na liveness, na readiness e no ALB | aceita |
+
+### SRE
+
+| # | Decisão | Status |
+|---|---|---|
+| [0059](0059-slis-e-slos-do-donation-service.md) | Disponibilidade de 99,9% e 99% das requisições em até 100 ms, em 30 dias (~300 h de operação), com o GET sem paginação dentro de propósito | aceita |
+| [0060](0060-o-alerta-nasce-onde-o-dado-mora.md) | SLO, budget e sonda alertam no Grafana; APM, Watchdog e queda total, no Datadog; o destino comum fica para a frente de ITSM | aceita |
+| [0061](0061-regras-de-gravacao-a-mao-e-30-dias-pela-razao-das-somas.md) | 11 regras de gravação à mão, sem o Sloth; os 30 dias pela razão das somas, para os picos pesarem o que pesam | aceita |
+| [0062](0062-sete-alertas-do-slo-no-grafana.md) | Burn rate rápido e lento pelo Workbook (com a ressalva das ~300 h), aviso com 50% do budget e sonda em 2 min | aceita |
+| [0063](0063-health-check-pelo-blackbox-numa-rota-de-dependencias.md) | Health check pelo Blackbox numa rota de dependências: distingue "serviço fora" de "banco fora", sem depender do tráfego | aceita |
+| [0064](0064-sem-status-page.md) | Sem status page: ela comunica, não detecta, e as opções esbarram na allowlist ou trazem uma ferramenta a mais | aceita |
+| [0065](0065-stage-datadog-e-monitor-de-queda-total.md) | A queda total do cluster é detectada por ausência, no Datadog, por um monitor que cai antes do ambiente no destroy | aceita |
+| [0066](0066-dashboard-sre-com-cinco-paineis-por-slo.md) | Dashboard só com SLI, SLO e budget: meta, budget em % e em requisições, burn rate e burn-down | aceita |
 
 ---
 
@@ -288,6 +314,14 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0056](0056-thanos-sem-disco-antes-do-slo.md) | Thanos sem disco, antes do SLO, com os componentes do chart `stevehipwell/thanos` | 17/12 |
 | [0057](0057-thanos-receive-com-disco-e-desligamento-antes-do-destroy.md) | Thanos Receive no lugar do sidecar, com disco EBS e desligamento antes do destroy | 17/12 |
 | [0058](0058-chart-do-thanos-baixado-como-os-outros.md) | O chart do Thanos volta a ser baixado, como os outros charts | 17/12 |
+| [0059](0059-slis-e-slos-do-donation-service.md) | SLIs e SLOs do `donation-service`: 99,9% de disponibilidade e 99% em até 100 ms, em 30 dias | 18/12 |
+| [0060](0060-o-alerta-nasce-onde-o-dado-mora.md) | Prometheus e Datadog com papéis separados: o alerta nasce onde o dado mora | 18/12 |
+| [0061](0061-regras-de-gravacao-a-mao-e-30-dias-pela-razao-das-somas.md) | Regras de gravação escritas à mão, e os 30 dias pela razão das somas | 18/12 |
+| [0062](0062-sete-alertas-do-slo-no-grafana.md) | Sete alertas no Grafana: burn rate, consumo do budget e sonda | 18/12 |
+| [0063](0063-health-check-pelo-blackbox-numa-rota-de-dependencias.md) | Health check pelo Blackbox, numa rota de dependências, saindo pelo NAT | 18/12 |
+| [0064](0064-sem-status-page.md) | Sem status page | 18/12 |
+| [0065](0065-stage-datadog-e-monitor-de-queda-total.md) | Stage `datadog` no IaC e o monitor de queda total do cluster | 18/12 |
+| [0066](0066-dashboard-sre-com-cinco-paineis-por-slo.md) | Dashboard SRE com cinco painéis por SLO | 18/12 |
 
 ---
 

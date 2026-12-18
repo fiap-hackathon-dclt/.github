@@ -1,0 +1,55 @@
+# 0062 — Sete alertas no Grafana: burn rate, consumo do budget e sonda
+
+**Status:** aceita · **Domínio:** SRE · Observabilidade · **Data:** 18/12/2026 · **Fase:** 5 · **Validação:** não validada
+
+## Contexto
+
+A [0060](0060-o-alerta-nasce-onde-o-dado-mora.md) pôs no Grafana os alertas sobre dado do Prometheus. O chart do Grafana (14.7.1, dentro do kube-prometheus-stack 94.4.2) tem um sidecar `alerts`, com o rótulo `grafana_alert`, que provisiona alertas como código. Ele vem desligado.
+
+O SRE Workbook alerta em várias janelas e em vários ritmos de gasto (*burn rate*). Os alertas que acordam alguém são dois:
+- 2% do budget gastos em 1 h (14,4×, confirmado em 5 min);
+- 5% do budget gastos em 6 h (6×, confirmado em 30 min).
+
+Os de ticket usam 1 e 3 dias. Os números partem de um mês de 720 h de tráfego.
+
+## Decisão
+
+| # | Decisão |
+|---|---|
+| **A1** | **Sete alertas como código, provisionados pelo sidecar `grafana_alert` e consultando o Thanos Query** |
+| **A2** | **4 de burn rate, para cada um dos 2 SLIs:** o rápido, com 1 h **e** 5 min acima de 14,4× (erro > 1,44%, lentas > 14,4%); o lento, com 6 h **e** 30 min acima de 6× (erro > 0,6%, lentas > 6%). A janela curta faz o alerta parar logo depois que o problema passa |
+| **A3** | **2 de consumo do budget, um por SLI:** disparam quando 50% do budget de 30 dias foi consumido. São um aviso, o gatilho de uma política de error budget: revisar o que está gastando e segurar mudanças arriscadas. Só existem porque o Thanos guarda o mês |
+| **A4** | **1 da sonda:** `probe_success = 0` por 2 min na rota de dependências da [0063](0063-health-check-pelo-blackbox-numa-rota-de-dependencias.md). São 4 sondas seguidas a cada 30 s |
+| **A5** | **Os limiares do burn rate são os do Workbook, por escolha do usuário.** Fica a **ressalva**: com ~300 h por mês, e não 720 h, 14,4× por 1 h gasta 4,8% do budget, e não 2%. E 6× por 6 h gasta 12%, e não 5%. Os alertas disparam depois de gastar 2,4 vezes mais budget do que o Workbook pretende |
+| **A6** | **Sem alertas de ticket (1 e 3 dias).** Essas janelas não rodam no Prometheus ([0061](0061-regras-de-gravacao-a-mao-e-30-dias-pela-razao-das-somas.md)) e pressupõem um serviço no ar 24 h |
+
+## Alternativas descartadas
+
+**Recalibrar o burn rate para ~300 h** (6× e 2,5×). Mantém a intenção do Workbook, de gastar 2% e 5% do budget. Foi apresentada e não foi a escolhida.
+
+**Sem o consumo do budget, 5 alertas.** Abriria mão do único alerta que depende dos 30 dias do Thanos.
+
+**Só o mínimo, 3 alertas** (os burn rate rápidos e a sonda). Não pegaria um vazamento lento e constante que nunca chega a 14,4×.
+
+**Budget a 75% ou a 100%.** O primeiro avisa tarde. O segundo só avisa depois de o SLO do mês já ter sido descumprido.
+
+**Sonda a 1 min ou a 5 min.** Com 1 min, um pod reiniciando já gera alarme falso. Com 5 min, uma queda real demora mais para aparecer.
+
+## Consequências
+
+- **Na prática, com ~700 requisições por hora:**
+  - o rápido de disponibilidade dispara com ~10 erros em 1 h, e pelo menos um deles nos últimos 5 min;
+  - numa janela de 5 min, que tem ~58 requisições, um erro sozinho já dá 1,7%. Quem segura o alarme é a janela longa
+- **A medição de 17/12** (0,43% de lentas) fica abaixo de todos os limiares. No ritmo medido, o mês gasta ~43% do budget de latência, e o aviso de 50% pode disparar se o GET continuar piorando
+- O sidecar de alertas passa a ser ligado nos values do kube-prometheus-stack
+- Até a frente de ITSM, o estado aparece só na tela de alertas do Grafana
+
+## O que esta decisão não resolve
+
+- O destino das notificações ([0060](0060-o-alerta-nasce-onde-o-dado-mora.md), F4)
+- O que a política de error budget faz quando o aviso dispara: fica para o relatório
+
+## Onde aprofundar
+
+- [*Alerting on SLOs*](https://sre.google/workbook/alerting-on-slos/), do SRE Workbook: a derivação dos 14,4× e 6× e a tabela de janelas.
+- O [provisionamento de alertas do Grafana por arquivo](https://grafana.com/docs/grafana/latest/alerting/set-up/provision-alerting-resources/file-provisioning/).
