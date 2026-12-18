@@ -1,6 +1,6 @@
 # 0058 — O chart do Thanos volta a ser baixado, como os outros charts
 
-**Status:** aceita · **Domínio:** GitOps · Segurança · **Data:** 17/12/2026 · **Fase:** 5
+**Status:** aceita · **Domínio:** GitOps · Segurança · **Data:** 17/12/2026 · **Fase:** 5 · **Validação:** validada em 17/12. O Argo CD instalou o Thanos com o chart baixado do repositório clássico, que redireciona para `steve.hipwell.xyz`. O pacote tem o mesmo sha256 do analisado na 0056, e a renderização é idêntica à do chart guardado
 
 ## Contexto
 

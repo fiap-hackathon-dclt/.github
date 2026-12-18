@@ -12,6 +12,7 @@
 ![Go](https://img.shields.io/badge/Go-donation--service-00ADD8?logo=go&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-Flask-3776AB?logo=python&logoColor=white)
 ![OpenTelemetry](https://img.shields.io/badge/OpenTelemetry-traces·métricas·logs-425CC7?logo=opentelemetry&logoColor=white)
+![Prometheus](https://img.shields.io/badge/Prometheus·Thanos·Grafana-30%20dias%20no%20S3-E6522C?logo=prometheus&logoColor=white)
 ![SRE](https://img.shields.io/badge/SRE-SLI·SLO·SLA-2E7D32)
 ![FinOps](https://img.shields.io/badge/FinOps-tags·forecast·rightsizing-00897B)
 
@@ -63,8 +64,11 @@ Quando a SolidaryTech resolve algo de forma diferente do ToggleMaster, o registr
 | `ngo-service` | Python · Flask | PostgreSQL | Cadastro e gestão das ONGs parceiras |
 | `donation-service` | Go | PostgreSQL · SQS | Processamento das doações e publicação de eventos. **É o caminho crítico** |
 | `volunteer-service` | Python · Flask | DynamoDB | Cadastro de voluntários por ONG |
+| `analytics-service` | Go | SQS · DynamoDB | Consome a fila de doações e soma a arrecadação por causa e por ONG |
 
 O `donation-service` é o componente que recebe prioridade em toda decisão de arquitetura: é onde estão os SLOs, o error budget e o RPO do plano de continuidade.
+
+A API sai em `https://api.solidarytech.vitaolabs.com.br`, num ALB compartilhado com o Grafana e o Argo CD, e só responde a IPs liberados.
 
 O código de partida é o fornecido pelo curso em [`dougls/hackathon-DCLT`](https://github.com/dougls/hackathon-DCLT).
 
@@ -77,15 +81,15 @@ O código de partida é o fornecido pelo curso em [`dougls/hackathon-DCLT`](http
 | Repositório | Papel |
 |---|---|
 | [`terraform-aws-modules`](https://github.com/fiap-hackathon-dclt/terraform-aws-modules) | Biblioteca de módulos Terraform reutilizáveis, consumidos por tag |
-| [`solidarytech-iac`](https://github.com/fiap-hackathon-dclt/solidarytech-iac) | Provisiona a infraestrutura AWS, com as tags FinOps obrigatórias e a região de DR |
-| [`solidarytech-gitops`](https://github.com/fiap-hackathon-dclt/solidarytech-gitops) | Manifests e charts que o Argo CD sincroniza com o cluster |
+| [`solidarytech-iac`](https://github.com/fiap-hackathon-dclt/solidarytech-iac) | A infraestrutura AWS em três stages: `foundation` (vida longa: ECR, DNS, allowlist e o bucket do histórico de métricas), `infra` (sobe e desce: VPC, EKS, bancos, fila e roles IRSA) e `addons` (Argo CD, Karpenter, LB Controller, external-dns e os demais controllers) |
+| [`solidarytech-gitops`](https://github.com/fiap-hackathon-dclt/solidarytech-gitops) | O estado desejado do cluster: os serviços, a observabilidade e o tráfego sintético, que o Argo CD sincroniza |
 | [`reusable-workflows`](https://github.com/fiap-hackathon-dclt/reusable-workflows) | Workflows de CI/CD compartilhados pelos serviços e pela IaC |
 
 **Aplicação**
 
 | Repositório | Papel |
 |---|---|
-| [`solidarytech-microservices`](https://github.com/fiap-hackathon-dclt/solidarytech-microservices) | Os três microsserviços, cada um no seu diretório e com esteira própria |
+| [`solidarytech-microservices`](https://github.com/fiap-hackathon-dclt/solidarytech-microservices) | Os quatro microsserviços, cada um no seu diretório e com esteira própria |
 
 **Documentação**
 
@@ -95,21 +99,38 @@ O código de partida é o fornecido pelo curso em [`dougls/hackathon-DCLT`](http
 
 ---
 
+## Como a plataforma funciona hoje
+
+```
+código ─ PR ─▶ esteira (testes, Gitleaks, Gosec/Bandit, Trivy) ─▶ imagem no ECR
+                  └─ o CD grava a tag no solidarytech-gitops ─▶ Argo CD ─▶ EKS 1.37 (Karpenter)
+Terraform ─ plan no PR, apply no merge ─▶ AWS; o ambiente é destruído toda noite e recriado de manhã
+usuário (IP liberado) ─▶ api.solidarytech.vitaolabs.com.br ─▶ ALB ─▶ serviços
+serviços ─ OpenTelemetry ─▶ Collector ─┬─▶ Prometheus ×2 ─ remote_write ─▶ Thanos ─▶ S3 (30 dias, sobrevive ao destroy)
+                                       ├─▶ Loki (logs)                       └─▶ Grafana
+                                       └─▶ Datadog (APM e tracing distribuído)
+k6 no cluster ─ 1 req/s pela URL pública ─▶ tráfego contínuo para o SLO ter o que medir
+```
+
+---
+
 ## O desafio, frente a frente
 
-O enunciado organiza a avaliação em cinco frentes. A tabela é atualizada conforme cada uma ganha evidência real, não quando é planejada.
+O enunciado organiza a avaliação em cinco frentes. A tabela é atualizada conforme cada uma ganha evidência real, não quando é planejada. Estado em 18/12/2026.
 
 | Frente | Escopo | Estado |
 |---|---|---|
-| **Fundação DevOps** | Docker, Kubernetes, Terraform, CI/CD com DevSecOps, GitOps, observabilidade e APM com distributed tracing | em andamento: repositórios criados |
-| **SRE** | SLIs e SLOs do `donation-service`, SLA, dashboard SRE, error budget e redução de MTTR | não iniciada |
-| **FinOps** | Tags obrigatórias, rightsizing por métrica medida, forecast mensal e recomendação nativa do provedor | não iniciada |
-| **ITSM e AIOps** | Detecção de anomalia por IA do APM e ciclo de vida do incidente até o post-mortem | não iniciada |
-| **Multicloud, Segurança e DR** | Plano de Continuidade de Negócios, RTO e RPO das doações, backup e recuperação demonstráveis | não iniciada |
+| **Fundação DevOps** | Docker, Kubernetes, Terraform, CI/CD com DevSecOps, GitOps, observabilidade e APM com distributed tracing | **Em grande parte no ar.** Terraform em três stages, com plan no PR, apply no merge e destroy diário. EKS com Karpenter. Esteiras com Gitleaks, Gosec/Bandit e Trivy nos serviços, Checkov e Trivy na IaC, e Trivy nos manifestos do GitOps. Deploy só pelo Argo CD. Observabilidade com OpenTelemetry, Prometheus, Thanos, Loki, Grafana e APM no Datadog |
+| **SRE** | SLIs e SLOs do `donation-service`, SLA, dashboard SRE, error budget e redução de MTTR | **Em andamento.** Os SLIs de disponibilidade e latência já são medidos, com tráfego sintético contínuo e 30 dias de histórico no S3. Em 17/12: 100% de disponibilidade, e o p95 do `GET /donations` dobrou em 5 h (de 22 para 48 ms), a degradação esperada de uma lista sem paginação. As metas, as regras e o dashboard estão em definição |
+| **FinOps** | Tags obrigatórias, rightsizing por métrica medida, forecast mensal e recomendação nativa do provedor | **Em andamento.** As tags obrigatórias estão em todo recurso, inclusive nos criados fora do Terraform (nós do Karpenter e discos do driver EBS). O ambiente é destruído toda noite, com custo medido. Os requests e limits vivem no GitOps. Faltam o forecast mensal e a recomendação nativa |
+| **ITSM e AIOps** | Detecção de anomalia por IA do APM e ciclo de vida do incidente até o post-mortem | **Em andamento.** O APM no Datadog recebe os traces pelo Collector. A detecção por IA e o ciclo do incidente ainda não começaram |
+| **Multicloud, Segurança e DR** | Plano de Continuidade de Negócios, RTO e RPO das doações, backup e recuperação demonstráveis | **Em andamento.** Segurança: DevSecOps nas esteiras, roles IRSA com privilégio mínimo, segredos no Secrets Manager e acesso só por IP liberado. DR: decidido como warm standby em outra região, ainda não implementado |
 
 ---
 
 ## Documentação
+
+São 58 decisões e 38 desafios registrados até 18/12/2026.
 
 O [registro de decisões](https://github.com/fiap-hackathon-dclt/.github/tree/main/docs/decisoes) guarda, desde a primeira linha de código, o que foi escolhido, o que foi descartado e por quê, incluindo as decisões de **não** fazer e as previsões que a execução desmentiu.
 

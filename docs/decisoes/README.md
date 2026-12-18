@@ -125,7 +125,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0043](0043-destroy-agendado-so-de-madrugada.md) | Um agendado atrasado não derruba o ambiente em uso; a rede de segurança de custo continua furada e o destroy manual ao fim do dia segue necessário | aceita |
 | [0047](0047-metricas-http-no-padrao-estavel.md) | Sem o rótulo `http_host` do padrão antigo, um cliente não cria séries novas no Prometheus só por mandar outro `Host`; sem `http/dup`, nada em dobro | aceita |
 | [0055](0055-trafego-sintetico-com-k6-num-pod-no-cluster.md) | Custo a mais perto de zero: o pod cabe na sobra do node group, contra uns US$ 3/mês do Fargate | aceita |
-| [0056](0056-thanos-sem-disco-antes-do-slo.md) | Sem EBS: um disco não guardaria nada entre os destroys e deixaria volumes pagos; o histórico no S3 sai por ~US$ 0,15/mês, contra ~US$ 248 no Managed Prometheus | aceita, exceto no sidecar, na perda no destroy, no disco do Receive e no chart guardado |
+| [0056](0056-thanos-sem-disco-antes-do-slo.md) | Sem EBS: um disco não guardaria nada entre os destroys e deixaria volumes pagos; o histórico no S3 sai por ~US$ 0,30/mês (medido, com as duas réplicas), contra ~US$ 248 no Managed Prometheus | aceita, exceto no sidecar, na perda no destroy, no disco do Receive e no chart guardado |
 | [0057](0057-thanos-receive-com-disco-e-desligamento-antes-do-destroy.md) | Um disco gp3 de ~10 GiB no Receive, ~US$ 0,30/mês, apagado no destroy para não ficar órfão e pago | aceita |
 
 ### IaC

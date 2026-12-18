@@ -1,6 +1,6 @@
 # 0056 — Thanos sem disco, antes do SLO, com os componentes do chart `stevehipwell/thanos`
 
-**Status:** aceita, exceto na H1 no Receive, na H3 e no sidecar da H4, superados pela 0057, e no chart guardado no Git e no sha256 da H5, superados pela 0058 · **Domínio:** Observabilidade · GitOps · FinOps · Segurança · **Data:** 17/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita, exceto na H1 no Receive, na H3 e no sidecar da H4, superados pela 0057, e no chart guardado no Git e no sha256 da H5, superados pela 0058 · **Domínio:** Observabilidade · GitOps · FinOps · Segurança · **Data:** 17/12/2026 · **Fase:** 5 · **Validação:** parcial. A H1, a H2, a H4 e a H5 foram validadas em 17/12. O Prometheus segue em `emptyDir`, e o Thanos entrou antes do SLO. Os componentes vêm do `stevehipwell/thanos` 1.24.3, com a imagem por digest. Antes da troca pelo Receive, cada sidecar enviou 2 blocos ao S3 pela IRSA, sem falha, com cerca de 42 MB por réplica a cada 2 h (perto de 1,5 byte por amostra). A H3 foi superada pela 0057
 
 > **17/12/2026 — superada em parte pela [0058](0058-chart-do-thanos-baixado-como-os-outros.md).** Caiu a resposta sobre guardar o pacote do chart no Git: o `stevehipwell/thanos` volta a ser baixado do repositório do autor, como os outros charts. Na implementação, a pasta somou 69 arquivos e exceções que nenhum outro chart tem, e o usuário assumiu os riscos. Cai também o sha256 registrado na H5, que só servia para conferir a pasta. Continuam valendo a versão fixa, a imagem por digest, a revisão do que o chart renderiza e o chart próprio como plano B.
 
@@ -46,7 +46,7 @@ Continuam valendo da 0050: a R1 (duas réplicas, uma por zona), a R3 (sidecar, Q
 
 ## Consequências
 
-- O S3 deve guardar de 5 a 8 GB em 30 dias, cerca de US$ 0,15/mês, numa estimativa de 1 a 2 bytes por amostra, a confirmar com os blocos reais
+- O S3 deve guardar cerca de 13 GB em 30 dias, uns US$ 0,30/mês, antes da compactação. Em 17/12, cada réplica gerou cerca de 42 MB a cada 2 h (perto de 1,5 byte por amostra), e as duas réplicas da R1 dobram o volume
 - Os componentes rodam nos nós baseline, que tinham 23% e 24% da memória reservada em 17/12. A segunda réplica do Prometheus (R1) reserva mais 1 GiB
 - A ponta final de cada dia de uso some do histórico, e as janelas do SLO têm buracos nesses trechos
 - As janelas de mais de 24 h, como a de 30 dias e as de burn rate de 1 e 3 dias, passam do que o Prometheus guarda e são lidas pelo Query

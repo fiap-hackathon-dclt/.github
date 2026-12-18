@@ -1,6 +1,12 @@
 # 0057 — Thanos Receive no lugar do sidecar, com disco EBS e desligamento antes do destroy
 
-**Status:** aceita · **Domínio:** Observabilidade · IaC · FinOps · Disaster Recovery · **Data:** 17/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita · **Domínio:** Observabilidade · IaC · FinOps · Disaster Recovery · **Data:** 17/12/2026 · **Fase:** 5 · **Validação:** validada em 17/12. A V4 foi validada no destroy manual das 18:10 UTC. O `eks-cleanup` apagou as Applications, e o Receive, ao ser desligado, enviou o bloco aberto: no bucket há um bloco dele das 18:00 às 18:11 UTC. O job novo registrou "Nenhum disco órfão: o PVC levou o disco junto", e nenhum disco do driver sobrou na conta. A V1, a V2, a V3, a V5 e a V6 foram validadas no mesmo dia:
+
+- O Prometheus envia por `remote_write` sem falhas e com atraso de 0 s. O Query lê o Receive e o Store Gateway e deduplica (42 séries de `up` viram 21).
+- Um ingestor e um roteador rodam no baseline.
+- O disco é gp3, de 10 GiB, criptografado, na zona do nó, com as tags obrigatórias e as do driver.
+- A IRSA do Receive lê e grava, mas não apaga, no simulador do IAM. A role do sidecar foi removida.
+- O ingestor usou de 804 a 853 MiB na primeira meia hora.
 
 ## Contexto
 

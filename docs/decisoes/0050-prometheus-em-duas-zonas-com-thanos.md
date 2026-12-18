@@ -1,6 +1,6 @@
 # 0050 — Observabilidade resiliente: Prometheus em duas zonas, com o histórico no S3 pelo Thanos
 
-**Status:** aceita, exceto na R2 e na ordem, superadas pela 0056, e no sidecar da R3, superado pela 0057 · **Domínio:** Observabilidade · Disaster Recovery · **Data:** 14/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita, exceto na R2 e na ordem, superadas pela 0056, e no sidecar da R3, superado pela 0057 · **Domínio:** Observabilidade · Disaster Recovery · **Data:** 14/12/2026 · **Fase:** 5 · **Validação:** parcial. A R1, a R3 e a R4 foram validadas em 17/12. As duas réplicas do Prometheus subiram em us-east-1a e us-east-1b, com anti-afinidade `hard`. O Query deduplica: eram 46 séries de `up` sem dedup e 23 com ela; depois, com o Receive, 42 e 21. O Store Gateway serve os blocos do S3 (das 12:09 às 14:00 UTC), e o Compactor sincroniza o bucket sem erro. A fonte de dados padrão do Grafana aponta para o Query. Faltam a retenção de 30 dias, que só se confirma com o tempo, e a R6, na frente de DR
 
 > **17/12/2026 — superada em parte pela [0057](0057-thanos-receive-com-disco-e-desligamento-antes-do-destroy.md).** Caiu o sidecar da R3: o Prometheus envia por `remote_write` a um Thanos Receive, que fecha e envia o bloco aberto ao ser desligado, antes do destroy. O disco volta, mas no Receive, e não no Prometheus, então a R2 continua superada. Continuam valendo a R1, o resto da R3 (o Query, o Store Gateway e o Compactor com 30 dias), a R4, a R5 e a R6.
 
