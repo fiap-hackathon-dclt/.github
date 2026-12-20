@@ -1,6 +1,6 @@
 # 0062 — Sete alertas no Grafana: burn rate, consumo do budget e sonda
 
-**Status:** aceita · **Domínio:** SRE · Observabilidade · **Data:** 18/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita · **Domínio:** SRE · Observabilidade · **Data:** 18/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 20/12, os 7 alertas carregaram no Grafana do cluster e fizeram 21 avaliações sem falha, todos em "normal". Com dados simulados, num Grafana da mesma versão, cada um disparou e parou quando devia. Falta ver um disparo no cluster
 
 > **20/12/2026 — completada na etapa do código, com a aprovação do usuário.** Nenhum limiar mudou. Dois comportamentos foram definidos:
 >
