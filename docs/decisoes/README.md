@@ -95,6 +95,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0061](0061-regras-de-gravacao-a-mao-e-30-dias-pela-razao-das-somas.md) | Um chart próprio, `platform/observability/slo/`, com a `PrometheusRule` escrita à mão; mudar uma regra é um PR | aceita |
 | [0063](0063-health-check-pelo-blackbox-numa-rota-de-dependencias.md) | O Blackbox exporter com Application própria e um `Probe`; a rota de dependências é publicada pelo ingress do serviço | aceita |
 | [0066](0066-dashboard-sre-com-cinco-paineis-por-slo.md) | O primeiro dashboard próprio: um JSON num ConfigMap lido pelo sidecar. Uma mudança feita na tela some no próximo sync | aceita |
+| [0068](0068-pod-espera-o-alb-antes-de-encerrar.md) | O chart base ganha `preStop` de 15 s e prazo de 45 s para encerrar: vale para os quatro serviços, sem mexer no código deles | aceita |
 
 ### Documentação
 
@@ -248,6 +249,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0064](0064-sem-status-page.md) | Sem status page: ela comunica, não detecta, e as opções esbarram na allowlist ou trazem uma ferramenta a mais | aceita |
 | [0065](0065-stage-datadog-e-monitor-de-queda-total.md) | A queda total do cluster é detectada por ausência, no Datadog, por um monitor que cai antes do ambiente no destroy | aceita |
 | [0066](0066-dashboard-sre-com-cinco-paineis-por-slo.md) | Dashboard só com SLI, SLO e budget: meta, budget em % e em requisições, burn rate e burn-down | aceita |
+| [0068](0068-pod-espera-o-alb-antes-de-encerrar.md) | Um deploy deixa de derrubar doações: o pod antigo atende por mais 15 s enquanto o ALB para de usá-lo | aceita |
 
 ---
 
@@ -324,6 +326,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0065](0065-stage-datadog-e-monitor-de-queda-total.md) | Stage `datadog` no IaC e o monitor de queda total do cluster | 18/12 |
 | [0066](0066-dashboard-sre-com-cinco-paineis-por-slo.md) | Dashboard SRE com cinco painéis por SLO | 18/12 |
 | [0067](0067-portal-de-finops-e-aiops-reutilizavel.md) | Um portal de FinOps e AIOps reutilizável em outros projetos (ideia em aberto) | 20/12 |
+| [0068](0068-pod-espera-o-alb-antes-de-encerrar.md) | O pod continua atendendo por 15 s antes de encerrar, para o ALB parar de usá-lo | 20/12 |
 
 ---
 
