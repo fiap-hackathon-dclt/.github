@@ -25,8 +25,12 @@ Para o schema do CRD, o campo `expr` é só um texto. O kubeconform confere a fo
 
 ## Solução
 
-**Em aberto.** A proposta é um passo no `validate.yml` com o `promtool`, na versão do Prometheus em uso: `check rules`, para a sintaxe, e `test rules`, para conferir as contas com dados simulados. Até lá, as regras do primeiro PR foram conferidas com o `promtool` na máquina local.
+O `validate.yml` ganhou o passo **Test Prometheus rules** ([PR #20](https://github.com/fiap-hackathon-dclt/solidarytech-gitops/pull/20)). O `promtool test rules` executa as regras geradas pelo Helm sobre um dia simulado e compara com o resultado esperado, em `platform/observability/slo/tests/regras_test.yaml`. A versão do `promtool` sai do próprio chart, então é a mesma do Prometheus do cluster.
+
+Testar a conta, e não só a sintaxe, pega também o PromQL válido e errado, como `4..` no lugar de `5..`.
+
+**Lição:** o teste também precisa ser testado. A primeira versão usava tráfego constante e deixou passar uma janela de 6 h calculada com 5 min, porque as duas davam o mesmo número. Só ao injetar esse erro o furo apareceu, e o cenário com pico entrou por isso.
 
 ## Como verificar
 
-Um PR com `rat(` no lugar de `rate(` numa `PrometheusRule` tem de reprovar no check `Validate manifests`.
+No log do check `Validate manifests`, o passo `Test Prometheus rules` termina em `SUCCESS`. Trocando `rate(` por `rat(` ou `5..` por `4..` no template das regras, o `promtool test rules` sai com erro. As duas trocas, e mais oito, foram conferidas na máquina local com o `promtool` 3.16.0.

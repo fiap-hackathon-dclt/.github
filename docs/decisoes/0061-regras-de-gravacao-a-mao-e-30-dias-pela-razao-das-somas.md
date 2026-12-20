@@ -1,6 +1,6 @@
 # 0061 — Regras de gravação escritas à mão, e os 30 dias pela razão das somas
 
-**Status:** aceita · **Domínio:** SRE · Observabilidade · GitOps · **Data:** 18/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita · **Domínio:** SRE · Observabilidade · GitOps · **Data:** 18/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 20/12, as 11 regras rodaram sem erro nas duas réplicas do Prometheus, e as 11 séries apareceram no Thanos Query. Falta a conta dos 30 dias, que chega com o dashboard
 
 ## Contexto
 
