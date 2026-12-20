@@ -53,4 +53,4 @@ Seções: **Sintoma · Investigação · Causa · Solução · Como verificar.**
 | [0037](0037-id-da-entrada-vaza-o-ip-do-nat.md) | O `sensitive()` esconde o `cidr` no plan, mas o ID da entrada leva o IP do NAT ao log público | `solidarytech-iac` |
 | [0038](0038-chart-guardado-validado-como-outro-chart.md) | O CI validou o chart guardado do Thanos como outro chart, e a varredura leu os valores padrão | `solidarytech-gitops` |
 | [0039](0039-ci-do-gitops-nao-confere-promql.md) | O CI do gitops aprova uma regra com PromQL quebrado | `solidarytech-gitops` |
-| [0040](0040-deploy-derruba-requisicoes.md) | Cada deploy do `donation-service` derruba requisições por alguns segundos | `solidarytech-gitops` |
+| [0040](0040-deploy-derruba-requisicoes.md) | Cada deploy derruba requisições por alguns segundos | `solidarytech-gitops` |

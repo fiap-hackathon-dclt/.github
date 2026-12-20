@@ -1,6 +1,6 @@
 # 0068 — O pod continua atendendo por 15 s antes de encerrar, para o ALB parar de usá-lo
 
-**Status:** aceita · **Domínio:** GitOps · SRE · **Data:** 20/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita · **Domínio:** GitOps · SRE · **Data:** 20/12/2026 · **Fase:** 5 · **Validação:** validada em 20/12. Com o k6 a 1 req/s, a troca dos pods sem a espera perdeu 1 requisição no `donation-service` e 3 no `ngo-service`. A troca com a espera não perdeu nenhuma, e o ALB não registrou erro
 
 ## Contexto
 
