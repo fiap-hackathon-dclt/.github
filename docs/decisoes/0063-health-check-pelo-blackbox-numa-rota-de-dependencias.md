@@ -54,6 +54,12 @@ O artigo da AWS sobre health checks separa a verificação **rasa** (o processo 
 - A sonda dos outros serviços
 - O que a rota testa além do banco, como a fila SQS
 
+  > 20/12/2026 — respondido na etapa do código. A rota é **`/donations/health`** e testa **só o banco**, com limite de 2 s.
+  >
+  > **A fila fica de fora** porque, com ela fora do ar, a doação é salva e a resposta é 201: o que se perde é o evento para o `analytics-service`. Uma sonda que a incluísse acusaria "doações fora do ar" com as doações funcionando. Também pediria uma permissão nova na AWS, porque a role do serviço só envia mensagens. A falha de envio já marca erro no trace e combina com um monitor do Datadog, na frente de ITSM.
+  >
+  > **O ingress não muda.** O ALB já manda `/donations/*` para o `donation-service`, então a publicação prevista na H3 não foi necessária. O nome sob `/donations` também deixa cada serviço ter a sua rota no mesmo host
+
 ## Onde aprofundar
 
 - [*Implementing health checks*](https://aws.amazon.com/builders-library/implementing-health-checks/), da AWS Builders' Library.
