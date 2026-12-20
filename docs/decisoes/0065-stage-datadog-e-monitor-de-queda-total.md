@@ -6,9 +6,9 @@
 
 A [0060](0060-o-alerta-nasce-onde-o-dado-mora.md) deixou a queda total do cluster com o Datadog. Com a allowlist fechada, ela só pode ser detectada por **ausência** ([0063](0063-health-check-pelo-blackbox-numa-rota-de-dependencias.md)).
 
-O sinal de vida existe sem código novo. O exporter do Datadog manda a métrica `otel.datadog_exporter.metrics.running`, com valor 1, a cada envio de métricas. Conferi isso em `internal/metrics/series.go` do contrib v0.166.0, que é o Collector em uso ([0045](0045-collector-envia-pelo-exporter-do-datadog.md)).
+O sinal de vida existe sem código novo. O exporter do Datadog manda a métrica `otel.datadog_exporter.metrics.running`, com valor 1, a cada envio de métricas. Conferi isso no código que o contrib v0.166.0, o Collector em uso, chama para enviar métricas (`consumer_collector.go`, no repositório `datadog-agent`), e no catálogo oficial do Datadog. Ela sai junto com as métricas, uma por host ([0045](0045-collector-envia-pelo-exporter-do-datadog.md)).
 
-Hoje o `solidarytech-iac` não tem stage `datadog` nem guarda a Application key, que o provider do Datadog exige além da API key.
+Hoje o `solidarytech-iac` não tem stage `datadog`. A Application key, que o provider do Datadog exige além da API key, está no environment `production` desde 04/12 (`DATADOG_APP_KEY`), mas nenhum código a usa.
 
 O ToggleMaster resolveu o mesmo problema assim:
 - os monitores ficavam num stage Terraform próprio (0023 de lá);
@@ -21,7 +21,7 @@ O ToggleMaster resolveu o mesmo problema assim:
 |---|---|
 | **D1** | **Stage `solidarytech-iac/datadog/`, com provider do Datadog e state próprio, no padrão do ToggleMaster:**<br>• o plan entra na matriz do `iac-plan.yml`;<br>• o apply é um job depois do `addons` no `iac-apply.yml`, mais uma esteira própria para `datadog/**`;<br>• no `iac-destroy.yml`, ele cai **primeiro** (`datadog → addons → infra`) |
 | **D2** | **Monitor de queda total:** ausência da `otel.datadog_exporter.metrics.running` por **10 min** |
-| **D3** | **A Application key entra como segredo novo** no environment `production`, ao lado da API key |
+| **D3** | **A Application key passa a ser usada pela esteira**, lida do environment `production`, ao lado da API key |
 | **D4** | **O mesmo stage recebe depois** os outros monitores do Datadog e as integrações da frente de ITSM |
 
 ## Alternativas descartadas
@@ -50,4 +50,4 @@ O ToggleMaster resolveu o mesmo problema assim:
 ## Onde aprofundar
 
 - As ADRs [0023](https://github.com/fiap-tech-challenge-devops/.github/blob/main/docs/decisoes/0023-datadog-como-codigo.md), 0024 e 0027 do ToggleMaster.
-- A [métrica de execução do exporter](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.166.0/exporter/datadogexporter/internal/metrics/series.go).
+- A métrica de execução do exporter, no [código](https://github.com/DataDog/datadog-agent/blob/4fcf7d423463/comp/otelcol/otlp/components/exporter/serializerexporter/consumer_collector.go) e no [catálogo oficial](https://github.com/DataDog/integrations-core/blob/master/otel/metadata.csv).

@@ -154,7 +154,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0053](0053-allowlist-em-prefix-list-liberada-por-script.md) | A prefix list da allowlist no `foundation`, com as entradas fora do Terraform; o destroy a esvazia | aceita |
 | [0054](0054-trafego-sintetico-com-k6-no-fargate.md) | O gerador de tráfego no Fargate (ARM64), no stage `infra`: nasce no apply, morre no destroy, e grava o IP do NAT na allowlist | aceita, exceto no Fargate, no script e no liga e desliga |
 | [0057](0057-thanos-receive-com-disco-e-desligamento-antes-do-destroy.md) | O driver EBS CSI volta a ser ligado no `infra`, e a esteira de destroy ganha um passo: desligar o Receive e apagar o PVC antes de derrubar o cluster | aceita |
-| [0065](0065-stage-datadog-e-monitor-de-queda-total.md) | Stage `datadog`, com state próprio e a Application key como segredo novo: os monitores nascem com o ambiente e caem antes dele | aceita |
+| [0065](0065-stage-datadog-e-monitor-de-queda-total.md) | Stage `datadog`, com state próprio e as duas keys lidas do environment `production`: os monitores nascem com o ambiente e caem antes dele | aceita |
 
 ### Observabilidade
 
