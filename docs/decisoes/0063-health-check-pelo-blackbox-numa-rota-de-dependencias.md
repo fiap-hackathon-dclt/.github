@@ -1,6 +1,6 @@
 # 0063 — Health check pelo Blackbox, numa rota de dependências, saindo pelo NAT
 
-**Status:** aceita · **Domínio:** SRE · Observabilidade · Serviços · GitOps · **Data:** 18/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita · **Domínio:** SRE · Observabilidade · Serviços · GitOps · **Data:** 18/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 20/12, a sonda chamou `/donations/health` pela URL pública e registrou `probe_success = 1` nas duas réplicas do Prometheus, sem entrar no SLI. Com um PostgreSQL congelado e depois desligado, no Docker, a rota respondeu 503 em 2,2 s. Falta ver o alerta disparar
 
 ## Contexto
 
