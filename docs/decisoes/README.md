@@ -131,6 +131,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0055](0055-trafego-sintetico-com-k6-num-pod-no-cluster.md) | Custo a mais perto de zero: o pod cabe na sobra do node group, contra uns US$ 3/mês do Fargate | aceita |
 | [0056](0056-thanos-sem-disco-antes-do-slo.md) | Sem EBS: um disco não guardaria nada entre os destroys e deixaria volumes pagos; o histórico no S3 sai por ~US$ 0,30/mês (medido, com as duas réplicas), contra ~US$ 248 no Managed Prometheus | aceita, exceto no sidecar, na perda no destroy, no disco do Receive e no chart guardado |
 | [0057](0057-thanos-receive-com-disco-e-desligamento-antes-do-destroy.md) | Um disco gp3 de ~10 GiB no Receive, ~US$ 0,30/mês, apagado no destroy para não ficar órfão e pago | aceita |
+| [0067](0067-portal-de-finops-e-aiops-reutilizavel.md) | Ideia em aberto: um portal fino de FinOps e AIOps, reutilizável, para depois do obrigatório. Traz o alerta de que a recomendação nativa da AWS pode vir vazia num ambiente recriado todo dia | proposta |
 
 ### IaC
 
@@ -322,6 +323,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0064](0064-sem-status-page.md) | Sem status page | 18/12 |
 | [0065](0065-stage-datadog-e-monitor-de-queda-total.md) | Stage `datadog` no IaC e o monitor de queda total do cluster | 18/12 |
 | [0066](0066-dashboard-sre-com-cinco-paineis-por-slo.md) | Dashboard SRE com cinco painéis por SLO | 18/12 |
+| [0067](0067-portal-de-finops-e-aiops-reutilizavel.md) | Um portal de FinOps e AIOps reutilizável em outros projetos (ideia em aberto) | 20/12 |
 
 ---
 

@@ -3,6 +3,8 @@
 **Status:** proposta · **Domínio:** Observabilidade · AIOps · **Data:** 02/12/2026 · **Fase:** 5
 
 > Registro de uma ideia para discutir no fim do projeto. **Nada aqui está decidido**, nem a estrutura do serviço. A ideia fica guardada com o que já se sabe e com as perguntas que faltam responder.
+>
+> 20/12/2026 — a [0067](0067-portal-de-finops-e-aiops-reutilizavel.md) registra a ideia de juntar este copiloto a um portal de FinOps, num serviço reutilizável em outros projetos. Também em aberto.
 
 ## Contexto
 
