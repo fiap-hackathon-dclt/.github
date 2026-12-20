@@ -248,7 +248,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0063](0063-health-check-pelo-blackbox-numa-rota-de-dependencias.md) | Health check pelo Blackbox numa rota de dependências: distingue "serviço fora" de "banco fora", sem depender do tráfego | aceita |
 | [0064](0064-sem-status-page.md) | Sem status page: ela comunica, não detecta, e as opções esbarram na allowlist ou trazem uma ferramenta a mais | aceita |
 | [0065](0065-stage-datadog-e-monitor-de-queda-total.md) | A queda total do cluster é detectada por ausência, no Datadog, por um monitor que cai antes do ambiente no destroy | aceita |
-| [0066](0066-dashboard-sre-com-cinco-paineis-por-slo.md) | Dashboard só com SLI, SLO e budget: meta, budget em % e em requisições, burn rate e burn-down | aceita |
+| [0066](0066-dashboard-sre-com-cinco-paineis-por-slo.md) | Dashboard só com SLI, SLO e budget: SLI contra a meta, budget consumido, burn rate e o consumo ao longo do mês | aceita |
 | [0068](0068-pod-espera-o-alb-antes-de-encerrar.md) | Um deploy deixa de derrubar doações: o pod antigo atende por mais 15 s enquanto o ALB para de usá-lo | aceita |
 
 ---
@@ -324,7 +324,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0063](0063-health-check-pelo-blackbox-numa-rota-de-dependencias.md) | Health check pelo Blackbox, numa rota de dependências, saindo pelo NAT | 18/12 |
 | [0064](0064-sem-status-page.md) | Sem status page | 18/12 |
 | [0065](0065-stage-datadog-e-monitor-de-queda-total.md) | Stage `datadog` no IaC e o monitor de queda total do cluster | 18/12 |
-| [0066](0066-dashboard-sre-com-cinco-paineis-por-slo.md) | Dashboard SRE com cinco painéis por SLO | 18/12 |
+| [0066](0066-dashboard-sre-com-cinco-paineis-por-slo.md) | Dashboard SRE com uma linha por SLO (quatro painéis cada, depois da revisão de 20/12) | 18/12 |
 | [0067](0067-portal-de-finops-e-aiops-reutilizavel.md) | Um portal de FinOps e AIOps reutilizável em outros projetos (ideia em aberto) | 20/12 |
 | [0068](0068-pod-espera-o-alb-antes-de-encerrar.md) | O pod continua atendendo por 15 s antes de encerrar, para o ALB parar de usá-lo | 20/12 |
 

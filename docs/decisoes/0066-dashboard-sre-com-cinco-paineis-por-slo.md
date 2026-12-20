@@ -1,6 +1,14 @@
 # 0066 — Dashboard SRE com cinco painéis por SLO
 
-**Status:** aceita · **Domínio:** SRE · Observabilidade · GitOps · **Data:** 18/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 20/12, o dashboard carregou no Grafana do cluster sem erro. Com dados reais e com um mês simulado, num Grafana da mesma versão, os 10 painéis mostraram os valores certos, inclusive com o budget estourado. A consulta mais pesada não passou do tempo de uma consulta vazia no Thanos, mas só com ~3 h de séries. Falta vê-la com um mês de dados
+**Status:** aceita · **Domínio:** SRE · Observabilidade · GitOps · **Data:** 18/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 20/12, o dashboard carregou no Grafana do cluster sem erro. Com dados reais e com um mês simulado, num Grafana da mesma versão, os 10 painéis mostraram os valores certos, inclusive com o budget estourado. A versão revista, com 8 painéis, passou pelo mesmo teste, mas ainda não está no cluster. A consulta mais pesada não passou do tempo de uma consulta vazia no Thanos, mas só com ~3 h de séries. Falta vê-la com um mês de dados
+
+> **20/12/2026 — revista pelo usuário ao ver o dashboard pronto: quatro painéis por SLO, e o budget mostrado como consumido.**
+>
+> - **O que caiu:** o painel 3, o budget em requisições, e o "restante" dos painéis 2 e 5.
+> - **Por que o painel 3 saiu:** este dashboard diz se o budget está sendo gasto. Descobrir a causa é trabalho de outros painéis. Ele também repetia, em outra unidade, a conta do painel 2.
+> - **Por que consumido:** chegar a 100% diz na hora que o budget acabou. Amarelo em 50%, o aviso da [0062](0062-sete-alertas-do-slo-no-grafana.md); vermelho em 100%. Estourado, o número passa de 100% e mostra por quanto. É a mesma conta do alerta de consumo.
+> - **O que se perde:** com pouco tráfego, o medidor salta sem explicação na tela. Em 20/12, com ~5.200 requisições gravadas, um único erro gastaria ~19% do budget de disponibilidade.
+> - **O que continua valendo:** uma linha por SLO, as fontes de dados e a conta dos 30 dias.
 
 ## Contexto
 
