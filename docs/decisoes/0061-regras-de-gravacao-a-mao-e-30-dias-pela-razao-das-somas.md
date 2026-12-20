@@ -48,6 +48,8 @@ Uma janela de 30 dias calculada ali enxergaria só o dia.
 
 - Se o Prometheus ganhar disco e uma retenção maior, as janelas longas no Prometheus, e com elas o Sloth, voltam a ser opção
 - Os nomes e as expressões exatas ficam para o código
+  > 20/12/2026 — respondido no código, em `platform/observability/slo/`. As três "contagens" da P2 são gravadas como **taxa** (requisições por segundo na janela de 5 min): é a mesma conta dividida por 300 s, e a razão das somas não muda. O grupo roda a cada 30 s fixos, então `sum_over_time(taxa) × 30` devolve o número de requisições.
+- **O primeiro erro de cada série não é contado.** O `rate` precisa de um valor anterior, e uma série de 5xx (por pod, método e código) já nasce valendo 1. No teste com o `promtool`, 1 erro virou 0 e 3 viraram 2. O SLI fica um pouco otimista. O contorno em PromQL, somar a série recém-nascida, contaria erros antigos como novos a cada reinício do Prometheus. O limite fica aceito
 
 ## Onde aprofundar
 
