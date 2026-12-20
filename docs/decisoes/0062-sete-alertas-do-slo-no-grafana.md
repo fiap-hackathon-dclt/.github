@@ -2,6 +2,11 @@
 
 **Status:** aceita · **Domínio:** SRE · Observabilidade · **Data:** 18/12/2026 · **Fase:** 5 · **Validação:** não validada
 
+> **20/12/2026 — completada na etapa do código, com a aprovação do usuário.** Nenhum limiar mudou. Dois comportamentos foram definidos:
+>
+> - **O consumo do budget (A3) só vale a partir de 10 mil requisições gravadas**, cerca de 14 h de tráfego. No primeiro dia das regras, 2 requisições lentas já marcavam 16% do budget de latência, e um único erro marcaria 80% do de disponibilidade.
+> - **Falta de dado:** a sonda dispara, porque sonda parada é ficar no escuro. Os outros seis não disparam, porque o ambiente nasce vazio toda manhã. O risco de um alerta de SLO ficar mudo por falta de dado é coberto pelo monitor de ausência da [0065](0065-stage-datadog-e-monitor-de-queda-total.md).
+
 ## Contexto
 
 A [0060](0060-o-alerta-nasce-onde-o-dado-mora.md) pôs no Grafana os alertas sobre dado do Prometheus. O chart do Grafana (14.7.1, dentro do kube-prometheus-stack 94.4.2) tem um sidecar `alerts`, com o rótulo `grafana_alert`, que provisiona alertas como código. Ele vem desligado.
@@ -48,6 +53,7 @@ Os de ticket usam 1 e 3 dias. Os números partem de um mês de 720 h de tráfego
 
 - O destino das notificações ([0060](0060-o-alerta-nasce-onde-o-dado-mora.md), F4)
 - O que a política de error budget faz quando o aviso dispara: fica para o relatório
+- **A sonda dispara toda manhã**, enquanto o ALB e o DNS sobem. Em 20/12, o endereço da API só resolveu ~8 min depois de as aplicações começarem a subir. Precisa ser tratado na frente de ITSM, antes de ligar as notificações
 
 ## Onde aprofundar
 
