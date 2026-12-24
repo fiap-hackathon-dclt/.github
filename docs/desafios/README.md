@@ -55,3 +55,5 @@ Seções: **Sintoma · Investigação · Causa · Solução · Como verificar.**
 | [0039](0039-ci-do-gitops-nao-confere-promql.md) | O CI do gitops aprova uma regra com PromQL quebrado | `solidarytech-gitops` |
 | [0040](0040-deploy-derruba-requisicoes.md) | Cada deploy derruba requisições por alguns segundos | `solidarytech-gitops` |
 | [0041](0041-mesma-consulta-duas-respostas.md) | A mesma consulta no Prometheus dá respostas diferentes: são duas réplicas | `solidarytech-gitops` |
+| [0042](0042-histograma-do-banco-no-ngo-service.md) | O histograma do banco no `ngo-service` diz que toda consulta leva segundos | `solidarytech-microservices` |
+| [0043](0043-lista-de-voluntarios-incompleta-sem-erro.md) | A lista de voluntários vem incompleta, sem nenhum erro | `solidarytech-microservices` |

@@ -160,6 +160,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0065](0065-stage-datadog-e-monitor-de-queda-total.md) | Stage `datadog`, com state próprio: os monitores nascem com o ambiente e caem antes dele | aceita, exceto em de onde o Terraform lê as keys |
 | [0069](0069-terraform-do-datadog-le-as-keys-da-aws.md) | O stage `datadog` lê as keys com `ephemeral`: o valor não vai para o state nem para o plan | aceita |
 | [0070](0070-stage-datadog-no-apply-e-no-observability.md) | Um stage, duas esteiras: mudar um alerta não roda a cadeia da infra nem sobe o cluster | aceita, exceto na checagem do cluster |
+| [0075](0075-lista-de-voluntarios-por-indice-e-com-todas-as-paginas.md) | A tabela de voluntários ganha um índice por ONG, e a role só pode consultar esse índice | aceita |
 
 ### Observabilidade
 
@@ -193,6 +194,8 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0065](0065-stage-datadog-e-monitor-de-queda-total.md) | O sinal de vida do cluster é a `otel.datadog_exporter.metrics.running`, que o exporter já manda: a ausência dela é a queda total | aceita, exceto em de onde o Terraform lê as keys |
 | [0070](0070-stage-datadog-no-apply-e-no-observability.md) | Os monitores nascem com o ambiente; a conta do Datadog é trocada com ele desligado | aceita, exceto na checagem do cluster |
 | [0072](0072-monitor-de-queda-total-avisa-pela-falta-de-dados.md) | O monitor de queda total avisa por `NO DATA`, de 10 a 11 min depois da queda, e fica quieto na subida | aceita |
+| [0073](0073-golden-signals-no-datadog.md) | O Datadog passa a receber também as métricas dos pods, pelo Collector, e as do RDS e do SQS, pela integração com a AWS | aceita |
+| [0074](0074-doze-monitores-por-servico-e-pelo-caminho-da-doacao.md) | Os monitores usam o que os traces já trazem: requisições, envio à fila e processamento | aceita |
 | [0066](0066-dashboard-sre-com-cinco-paineis-por-slo.md) | O dashboard lê só as séries gravadas, então mostra a mesma conta que os alertas usam | aceita |
 
 ### Segurança
@@ -245,6 +248,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0048](0048-donation-service-banco-fila-e-desligamento.md) | O `donation-service` ganha desligamento gracioso, e o envio à fila continua assíncrono sem sair do trace | aceita |
 | [0049](0049-analytics-service-sqs-metricas-e-causas.md) | Sem a lista de causas, o `analytics-service` não sobe: o erro aparece no deploy, e não numa métrica errada | aceita |
 | [0063](0063-health-check-pelo-blackbox-numa-rota-de-dependencias.md) | O `donation-service` ganha uma rota que testa o banco, só para a sonda; o `/health` raso continua na liveness, na readiness e no ALB | aceita |
+| [0075](0075-lista-de-voluntarios-por-indice-e-com-todas-as-paginas.md) | A lista de voluntários de uma ONG vem completa: `Query` num índice, lendo todas as páginas | aceita |
 
 ### SRE
 
@@ -259,6 +263,8 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0065](0065-stage-datadog-e-monitor-de-queda-total.md) | A queda total do cluster é detectada por ausência, no Datadog, por um monitor que cai antes do ambiente no destroy | aceita, exceto em de onde o Terraform lê as keys |
 | [0066](0066-dashboard-sre-com-cinco-paineis-por-slo.md) | Dashboard só com SLI, SLO e budget: SLI contra a meta, budget consumido, burn rate e o consumo ao longo do mês | aceita |
 | [0072](0072-monitor-de-queda-total-avisa-pela-falta-de-dados.md) | A queda total vira aviso pela falta de dados, sem alarme falso quando o ambiente sobe | aceita |
+| [0073](0073-golden-signals-no-datadog.md) | Latência, tráfego, erros e saturação viram monitores para os 4 serviços e a fila das doações, em três etapas | aceita |
+| [0074](0074-doze-monitores-por-servico-e-pelo-caminho-da-doacao.md) | Doze monitores: p95 e erro por serviço, mais 4 no caminho da fila, onde uma doação se perde com o SLO em 100% | aceita |
 | [0068](0068-pod-espera-o-alb-antes-de-encerrar.md) | Um deploy deixa de derrubar doações: o pod antigo atende por mais 15 s enquanto o ALB para de usá-lo | aceita |
 
 ---
@@ -341,6 +347,9 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0070](0070-stage-datadog-no-apply-e-no-observability.md) | O stage `datadog` é aplicado pelo `IaC — Apply` e pelo `IaC — Observability` | 24/12 |
 | [0071](0071-plan-do-datadog-com-a-permissao-que-ja-existe.md) | O plan do `datadog` nos PRs usa a permissão que já existe | 24/12 |
 | [0072](0072-monitor-de-queda-total-avisa-pela-falta-de-dados.md) | O monitor de queda total avisa pela falta de dados | 24/12 |
+| [0073](0073-golden-signals-no-datadog.md) | Os quatro golden signals viram monitores no Datadog | 24/12 |
+| [0074](0074-doze-monitores-por-servico-e-pelo-caminho-da-doacao.md) | Doze monitores: os quatro serviços e o caminho da doação pela fila | 24/12 |
+| [0075](0075-lista-de-voluntarios-por-indice-e-com-todas-as-paginas.md) | A lista de voluntários usa um índice por ONG e lê todas as páginas | 24/12 |
 
 ---
 
