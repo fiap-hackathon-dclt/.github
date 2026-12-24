@@ -54,3 +54,4 @@ Seções: **Sintoma · Investigação · Causa · Solução · Como verificar.**
 | [0038](0038-chart-guardado-validado-como-outro-chart.md) | O CI validou o chart guardado do Thanos como outro chart, e a varredura leu os valores padrão | `solidarytech-gitops` |
 | [0039](0039-ci-do-gitops-nao-confere-promql.md) | O CI do gitops aprova uma regra com PromQL quebrado | `solidarytech-gitops` |
 | [0040](0040-deploy-derruba-requisicoes.md) | Cada deploy derruba requisições por alguns segundos | `solidarytech-gitops` |
+| [0041](0041-mesma-consulta-duas-respostas.md) | A mesma consulta no Prometheus dá respostas diferentes: são duas réplicas | `solidarytech-gitops` |

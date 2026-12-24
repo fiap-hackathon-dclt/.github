@@ -130,7 +130,7 @@ O enunciado organiza a avaliação em cinco frentes. A tabela é atualizada conf
 
 ## Documentação
 
-São 72 decisões e 40 desafios registrados até 24/12/2026.
+São 72 decisões e 41 desafios registrados até 24/12/2026.
 
 O [registro de decisões](https://github.com/fiap-hackathon-dclt/.github/tree/main/docs/decisoes) guarda, desde a primeira linha de código, o que foi escolhido, o que foi descartado e por quê, incluindo as decisões de **não** fazer e as previsões que a execução desmentiu.
 

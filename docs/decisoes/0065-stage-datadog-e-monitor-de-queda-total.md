@@ -1,6 +1,6 @@
 # 0065 — Stage `datadog` no IaC e o monitor de queda total do cluster
 
-**Status:** aceita, exceto em de onde o Terraform lê as keys, superada pela [0069](0069-terraform-do-datadog-le-as-keys-da-aws.md) · **Domínio:** IaC · CI/CD · Observabilidade · SRE · **Data:** 18/12/2026 · **Fase:** 5 · **Validação:** parcial em 24/12. O [PR #29](https://github.com/fiap-hackathon-dclt/solidarytech-iac/pull/29) criou o stage, com o plan na matriz e o job depois do `addons`, e o merge criou o monitor no Datadog. Falta: a ordem no destroy, e o monitor quieto numa subida e avisando numa parada real
+**Status:** aceita, exceto em de onde o Terraform lê as keys, superada pela [0069](0069-terraform-do-datadog-le-as-keys-da-aws.md) · **Domínio:** IaC · CI/CD · Observabilidade · SRE · **Data:** 18/12/2026 · **Fase:** 5 · **Validação:** parcial em 24/12. O [PR #29](https://github.com/fiap-hackathon-dclt/solidarytech-iac/pull/29) criou o stage, com o plan na matriz e o job depois do `addons`, e o merge criou o monitor no Datadog. No mesmo dia, num teste que parou o envio de propósito, o monitor avisou 10 min 12 s depois ([0072](0072-monitor-de-queda-total-avisa-pela-falta-de-dados.md)). Falta: a ordem no destroy, e o monitor quieto numa subida
 
 > **24/12/2026, superada em parte pela [0069](0069-terraform-do-datadog-le-as-keys-da-aws.md).**
 > - **O que caiu:** na D3, as keys lidas do environment `production`. O Terraform passa a ler as duas do Secrets Manager.

@@ -192,7 +192,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0063](0063-health-check-pelo-blackbox-numa-rota-de-dependencias.md) | A sonda sai pelo NAT e volta pela URL pública; a rota dela fica fora da telemetria do SLI | aceita |
 | [0065](0065-stage-datadog-e-monitor-de-queda-total.md) | O sinal de vida do cluster é a `otel.datadog_exporter.metrics.running`, que o exporter já manda: a ausência dela é a queda total | aceita, exceto em de onde o Terraform lê as keys |
 | [0070](0070-stage-datadog-no-apply-e-no-observability.md) | Os monitores nascem com o ambiente; a conta do Datadog é trocada com ele desligado | aceita, exceto na checagem do cluster |
-| [0072](0072-monitor-de-queda-total-avisa-pela-falta-de-dados.md) | O monitor de queda total avisa por `NO DATA`, cerca de 11 min depois da queda, e fica quieto na subida | aceita |
+| [0072](0072-monitor-de-queda-total-avisa-pela-falta-de-dados.md) | O monitor de queda total avisa por `NO DATA`, de 10 a 11 min depois da queda, e fica quieto na subida | aceita |
 | [0066](0066-dashboard-sre-com-cinco-paineis-por-slo.md) | O dashboard lê só as séries gravadas, então mostra a mesma conta que os alertas usam | aceita |
 
 ### Segurança

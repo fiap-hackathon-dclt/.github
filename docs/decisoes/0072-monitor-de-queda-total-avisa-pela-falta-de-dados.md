@@ -1,6 +1,6 @@
 # 0072 — O monitor de queda total avisa pela falta de dados
 
-**Status:** aceita · **Domínio:** Observabilidade · SRE · **Data:** 24/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita · **Domínio:** Observabilidade · SRE · **Data:** 24/12/2026 · **Fase:** 5 · **Validação:** parcial em 24/12. Com a aplicação no ar e o envio desligado pelo gitops ([PR #27](https://github.com/fiap-hackathon-dclt/solidarytech-gitops/pull/27)), a métrica parou às 13:52:12, e o monitor foi para `NO DATA` às 14:02:24, 10 min 12 s depois. Religado pelo [PR #28](https://github.com/fiap-hackathon-dclt/solidarytech-gitops/pull/28), o envio voltou às 15:50:27, e o monitor retornou a `OK`. Falta: o monitor quieto numa subida
 
 > Detalha a D2 da [0065](0065-stage-datadog-e-monitor-de-queda-total.md) e supera a [0070](0070-stage-datadog-no-apply-e-no-observability.md) em um ponto: a checagem do cluster.
 
@@ -34,7 +34,7 @@ A documentação do Datadog diz que um monitor só avisa sobre falta de dados de
 
 ## Consequências
 
-- **O aviso sai cerca de 11 min depois da queda:** a janela de 10 min, avaliada a cada minuto
+- **O aviso sai de 10 a 11 min depois da queda:** a janela de 10 min, avaliada a cada minuto
 - **O estado na lista é `NO DATA`,** e não `ALERT`
 - **Um ponto cego:** um ambiente em que o Collector nunca começa a enviar não gera aviso. O Argo CD mostra o erro, e o dashboard de SLO fica vazio, porque as métricas passam pelo Collector. Uma API key inválida é barrada antes, no `IaC — Observability`
 - **Ele também dispara com o cluster de pé,** se pararem o Collector, a saída pela internet ou os quatro serviços, que são a origem das métricas. A mensagem do alerta lista as causas na ordem de conferir
@@ -45,6 +45,8 @@ A documentação do Datadog diz que um monitor só avisa sobre falta de dados de
 - **A região de DR.** A consulta olha qualquer origem. Uma segunda região mandando métricas para a mesma conta esconderia a queda da primeira
 - **O destino e a severidade do aviso:** frente de ITSM
 - **Ver acontecer:** o monitor quieto na subida, e avisando numa parada real
+
+  > **24/12/2026: avisando, visto.** Num teste que parou o envio de propósito, o aviso saiu 10 min 12 s depois, e o monitor voltou a `OK` com o envio religado. Falta vê-lo quieto na subida.
 
 ## Onde aprofundar
 
