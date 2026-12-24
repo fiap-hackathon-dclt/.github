@@ -1,6 +1,6 @@
 # 0069 — O Terraform do Datadog lê as keys do Secrets Manager
 
-**Status:** aceita · **Domínio:** Segurança · IaC · CI/CD · **Data:** 24/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita · **Domínio:** Segurança · IaC · CI/CD · **Data:** 24/12/2026 · **Fase:** 5 · **Validação:** parcial em 24/12. No merge do [PR #28](https://github.com/fiap-hackathon-dclt/solidarytech-iac/pull/28), o job `secrets` testou as duas keys na conta real e gravou o segredo, e o `ExternalSecret` do Collector continuou pedindo só a API key e o site. Falta: o Terraform lendo as keys
 
 > Supera a D3 da [0065](0065-stage-datadog-e-monitor-de-queda-total.md) em um ponto: de onde o Terraform lê as keys.
 
