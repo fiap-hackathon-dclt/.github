@@ -1,6 +1,6 @@
 # 0066 — Dashboard SRE com cinco painéis por SLO
 
-**Status:** aceita · **Domínio:** SRE · Observabilidade · GitOps · **Data:** 18/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 20/12, o dashboard carregou no Grafana do cluster sem erro. Com dados reais e com um mês simulado, num Grafana da mesma versão, os 10 painéis mostraram os valores certos, inclusive com o budget estourado. A versão revista, com 8 painéis, passou pelo mesmo teste, mas ainda não está no cluster. A consulta mais pesada não passou do tempo de uma consulta vazia no Thanos, mas só com ~3 h de séries. Falta vê-la com um mês de dados
+**Status:** aceita · **Domínio:** SRE · Observabilidade · GitOps · **Data:** 18/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 20/12, o dashboard carregou no Grafana do cluster sem erro. Com dados reais e com um mês simulado, num Grafana da mesma versão, os 10 painéis mostraram os valores certos, inclusive com o budget estourado. A versão revista, com 8 painéis, passou pelo mesmo teste e, em 24/12, carregou no Grafana do cluster sem erro. A consulta mais pesada não passou do tempo de uma consulta vazia no Thanos, mas só com ~3 h de séries. Falta vê-la com um mês de dados
 
 > **20/12/2026 — revista pelo usuário ao ver o dashboard pronto: quatro painéis por SLO, e o budget mostrado como consumido.**
 >

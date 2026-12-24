@@ -1,6 +1,11 @@
 # 0065 — Stage `datadog` no IaC e o monitor de queda total do cluster
 
-**Status:** aceita · **Domínio:** IaC · CI/CD · Observabilidade · SRE · **Data:** 18/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita, exceto em de onde o Terraform lê as keys, superada pela [0069](0069-terraform-do-datadog-le-as-keys-da-aws.md) · **Domínio:** IaC · CI/CD · Observabilidade · SRE · **Data:** 18/12/2026 · **Fase:** 5 · **Validação:** não validada
+
+> **24/12/2026, superada em parte pela [0069](0069-terraform-do-datadog-le-as-keys-da-aws.md).**
+> - **O que caiu:** na D3, as keys lidas do environment `production`. O Terraform passa a ler as duas do Secrets Manager.
+> - **O que foi precisado:** na D1, a "esteira própria" é o `IaC — Observability`, pela [0070](0070-stage-datadog-no-apply-e-no-observability.md).
+> - **O que continua valendo:** o stage próprio, a ordem no apply e no destroy, o monitor de queda total e o uso da Application key.
 
 ## Contexto
 
@@ -44,7 +49,13 @@ O ToggleMaster resolveu o mesmo problema assim:
 
 - **A validar:**
   - a métrica chega mesmo sem tráfego, porque os serviços exportam métricas periodicamente;
+
+    > **24/12/2026: chega.** Em 20/12, foram mais de 8 min sem nenhuma requisição, e as métricas continuaram passando pelo Collector.
+
   - o monitor não dispara alarme falso na subida, se nascer antes de o Collector começar a enviar
+
+    > **24/12/2026:** pela documentação do Datadog, não dispara, porque um monitor só avisa sobre falta de dados depois de ter recebido algum ([0072](0072-monitor-de-queda-total-avisa-pela-falta-de-dados.md)). Falta ver acontecer.
+
 - **O destino da notificação:** frente de ITSM
 
 ## Onde aprofundar
