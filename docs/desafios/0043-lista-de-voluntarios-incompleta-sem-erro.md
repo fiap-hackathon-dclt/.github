@@ -22,15 +22,15 @@ Até uns 8 mil cadastros na tabela inteira, a lista vem completa. Daí em diante
 
 ## Causa
 
-A rota faz um `Scan`, que lê a tabela inteira, e filtra pela ONG. Uma chamada de `Scan` lê no máximo 1 MB, e o filtro só é aplicado depois dessa leitura ([documentação da AWS](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html)). Quando há mais dados, a resposta traz a `LastEvaluatedKey`, e o cliente precisa pedir a página seguinte. O código não pede.
+A rota fazia um `Scan`, que lê a tabela inteira, e filtrava pela ONG. Uma chamada de `Scan` lê no máximo 1 MB, e o filtro só é aplicado depois dessa leitura ([documentação da AWS](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html)). Quando há mais dados, a resposta traz a `LastEvaluatedKey`, e o cliente precisa pedir a página seguinte. O código não pedia.
 
 O comentário do código oficial avisa que o `Scan` é uma simplificação e que a produção exigiria um índice secundário global (GSI). Ele não diz que a lista fica errada.
 
 ## Solução
 
-**Decidida na [ADR 0075](../decisoes/0075-lista-de-voluntarios-por-indice-e-com-todas-as-paginas.md), ainda não aplicada.** Um protótipo local usou um índice por `ngo_id`, com `Query` no lugar do `Scan` e a leitura de todas as páginas. Comparação da chamada ao banco, com 20 mil cadastros:
+**Aplicada em 24/12** ([ADR 0075](../decisoes/0075-lista-de-voluntarios-por-indice-e-com-todas-as-paginas.md)): um índice por `ngo_id`, com `Query` no lugar do `Scan` e a leitura de todas as páginas. Comparação da chamada ao banco, com 20 mil cadastros:
 
-| ONG | Hoje | Com o índice |
+| ONG | Antes | Com o índice |
 |---|---|---|
 | Com 10 inscritos | 2 pessoas, 128,5 unidades de leitura, 80 ms | 10 pessoas, 0,5 unidade, 3 ms |
 | Com 10.001 inscritos | 3.923 pessoas, 128,5 unidades, 156 ms | 10.001 pessoas, 163 unidades, 273 ms |

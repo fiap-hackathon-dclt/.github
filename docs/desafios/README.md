@@ -57,3 +57,4 @@ Seções: **Sintoma · Investigação · Causa · Solução · Como verificar.**
 | [0041](0041-mesma-consulta-duas-respostas.md) | A mesma consulta no Prometheus dá respostas diferentes: são duas réplicas | `solidarytech-gitops` |
 | [0042](0042-histograma-do-banco-no-ngo-service.md) | O histograma do banco no `ngo-service` diz que toda consulta leva segundos | `solidarytech-microservices` |
 | [0043](0043-lista-de-voluntarios-incompleta-sem-erro.md) | A lista de voluntários vem incompleta, sem nenhum erro | `solidarytech-microservices` |
+| [0044](0044-permissao-certa-e-acesso-negado.md) | A role já tinha a permissão, e o acesso continuou negado por 4 min 33 s | `solidarytech-iac` |

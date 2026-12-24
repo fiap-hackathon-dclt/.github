@@ -89,7 +89,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0038](0038-observabilidade-collector-no-meio-pilha-no-gitops.md) | Collector, Prometheus, Grafana e Loki entram por `platform/observability/`, cada chart de terceiro num chart "embrulho" | aceita, exceto no disco do Prometheus |
 | [0044](0044-conta-do-datadog-trocavel.md) | `datadog.enabled` no values do Collector liga e desliga a conta, o exporter e as variáveis; o Reloader reinicia o pod na troca | aceita, exceto na esteira e no nome do stage do Datadog |
 | [0046](0046-instrumentacao-dos-servicos.md) | Um bloco `otel` no chart base, ligado por serviço; a lista de causas da métrica fica no values, e mudá-la é um PR sem build | aceita |
-| [0051](0051-exposicao-com-dominio-e-allowlist.md) | O Ingress volta ao chart base; o external-dns cria os registros a partir dele, e a lista de IPs vive no gitops | aceita, exceto na delegação do subdomínio e na lista de IPs |
+| [0051](0051-exposicao-com-dominio-e-allowlist.md) | O Ingress volta ao chart base; o external-dns cria os registros a partir dele, e a lista de IPs vive no gitops | aceita, exceto na delegação do subdomínio, na lista de IPs e no cadastro de voluntários |
 | [0053](0053-allowlist-em-prefix-list-liberada-por-script.md) | O Ingress referencia a prefix list pelo ID, numa anotação fixa no template do chart base; nenhum IP no Git | aceita |
 | [0055](0055-trafego-sintetico-com-k6-num-pod-no-cluster.md) | Um chart próprio em `platform/trafego-sintetico/`, com o script num ConfigMap: mudar o script ou desligar o tráfego é um PR | aceita |
 | [0056](0056-thanos-sem-disco-antes-do-slo.md) | O Query, o Store Gateway e o Compactor entram por um chart embrulho do `stevehipwell/thanos`; o sidecar, pelo `kube-prometheus-stack` | aceita, exceto no sidecar, na perda no destroy, no disco do Receive e no chart guardado |
@@ -99,6 +99,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0063](0063-health-check-pelo-blackbox-numa-rota-de-dependencias.md) | O Blackbox exporter com Application própria e um `Probe`; a rota de dependências é publicada pelo ingress do serviço | aceita |
 | [0066](0066-dashboard-sre-com-cinco-paineis-por-slo.md) | O primeiro dashboard próprio: um JSON num ConfigMap lido pelo sidecar. Uma mudança feita na tela some no próximo sync | aceita |
 | [0068](0068-pod-espera-o-alb-antes-de-encerrar.md) | O chart base ganha `preStop` de 15 s e prazo de 45 s para encerrar: vale para os quatro serviços, sem mexer no código deles | aceita |
+| [0076](0076-so-o-cadastro-de-voluntarios-e-publicado.md) | O chart base deixa escolher o tipo de caminho do Ingress: o `volunteer-service` publica só `/volunteers`, exato | aceita |
 
 ### Documentação
 
@@ -152,10 +153,10 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0029](0029-stage-infra.md) | Stage `infra`: VPC, EKS 1.37, PostgreSQL 18, DynamoDB, filas, IRSA e segredos, num ambiente que sobe e desce | aceita, exceto nos workflows de apply e destroy |
 | [0031](0031-stage-addons.md) | Stage `addons`: a base da plataforma por `helm_release`, lendo o SSM da `infra`; a biblioteca na `v1.2.0` | aceita, exceto em quem grava a senha do Argo CD e no acesso só por túnel |
 | [0040](0040-segredo-digitado-entra-pelo-github.md) | O bootstrap encolhe para o que vem antes do Terraform e a deploy key; os parâmetros dos segredos digitados são gravados pela esteira | aceita, exceto no workflow da conta do Datadog |
-| [0051](0051-exposicao-com-dominio-e-allowlist.md) | A zona do subdomínio e o certificado no `foundation`, que nunca é destruído; a delegação é o passo manual | aceita, exceto na delegação do subdomínio e na lista de IPs |
+| [0051](0051-exposicao-com-dominio-e-allowlist.md) | A zona do subdomínio e o certificado no `foundation`, que nunca é destruído; a delegação é o passo manual | aceita, exceto na delegação do subdomínio, na lista de IPs e no cadastro de voluntários |
 | [0052](0052-dns-do-dominio-na-cloudflare.md) | O DNS do `vitaolabs.com.br` passa para a Cloudflare, que delega `solidarytech` ao Route 53 por 4 registros NS: a Hostinger não aceita NS em subdomínio | aceita |
 | [0053](0053-allowlist-em-prefix-list-liberada-por-script.md) | A prefix list da allowlist no `foundation`, com as entradas fora do Terraform; o destroy a esvazia | aceita |
-| [0054](0054-trafego-sintetico-com-k6-no-fargate.md) | O gerador de tráfego no Fargate (ARM64), no stage `infra`: nasce no apply, morre no destroy, e grava o IP do NAT na allowlist | aceita, exceto no Fargate, no script e no liga e desliga |
+| [0054](0054-trafego-sintetico-com-k6-no-fargate.md) | O gerador de tráfego no Fargate (ARM64), no stage `infra`: nasce no apply, morre no destroy, e grava o IP do NAT na allowlist | aceita, exceto no Fargate, no script, no liga e desliga e na proporção das chamadas |
 | [0057](0057-thanos-receive-com-disco-e-desligamento-antes-do-destroy.md) | O driver EBS CSI volta a ser ligado no `infra`, e a esteira de destroy ganha um passo: desligar o Receive e apagar o PVC antes de derrubar o cluster | aceita |
 | [0065](0065-stage-datadog-e-monitor-de-queda-total.md) | Stage `datadog`, com state próprio: os monitores nascem com o ambiente e caem antes dele | aceita, exceto em de onde o Terraform lê as keys |
 | [0069](0069-terraform-do-datadog-le-as-keys-da-aws.md) | O stage `datadog` lê as keys com `ephemeral`: o valor não vai para o state nem para o plan | aceita |
@@ -184,7 +185,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0050](0050-prometheus-em-duas-zonas-com-thanos.md) | O SLO de 30 dias é medido de verdade, e a perda de um disco ou de uma zona não apaga o histórico | aceita, exceto no disco, na ordem e no sidecar |
 | [0056](0056-thanos-sem-disco-antes-do-slo.md) | O Thanos vem antes do SLO e sem disco: o histórico de dias fica no S3, e cada destroy perde até ~3 h, o bloco ainda aberto | aceita, exceto no sidecar, na perda no destroy, no disco do Receive e no chart guardado |
 | [0057](0057-thanos-receive-com-disco-e-desligamento-antes-do-destroy.md) | O Receive no lugar do sidecar: os dados saem do Prometheus em segundos, e o destroy deixa de perder o bloco aberto | aceita |
-| [0054](0054-trafego-sintetico-com-k6-no-fargate.md) | Tráfego sintético a 1 req/s, com taxa fixa, pelo mesmo caminho de um usuário: sem ele, o SLO não teria o que medir | aceita, exceto no Fargate, no script e no liga e desliga |
+| [0054](0054-trafego-sintetico-com-k6-no-fargate.md) | Tráfego sintético a 1 req/s, com taxa fixa, pelo mesmo caminho de um usuário: sem ele, o SLO não teria o que medir | aceita, exceto no Fargate, no script, no liga e desliga e na proporção das chamadas |
 | [0055](0055-trafego-sintetico-com-k6-num-pod-no-cluster.md) | O gerador é um pod no cluster chamando a URL pública: passa pelas mesmas peças que a task do Fargate, sem um segundo orquestrador | aceita |
 | [0059](0059-slis-e-slos-do-donation-service.md) | Os SLIs vêm do mesmo histograma HTTP do OTel, contados por requisição; um 502 gerado pelo ALB fica fora deles | aceita |
 | [0060](0060-o-alerta-nasce-onde-o-dado-mora.md) | As duas pilhas com papéis separados: o Prometheus mede o acordo, o Datadog detecta e responde; o alerta nasce onde o dado mora | aceita |
@@ -197,6 +198,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0073](0073-golden-signals-no-datadog.md) | O Datadog passa a receber também as métricas dos pods, pelo Collector, e as do RDS e do SQS, pela integração com a AWS | aceita |
 | [0074](0074-doze-monitores-por-servico-e-pelo-caminho-da-doacao.md) | Os monitores usam o que os traces já trazem: requisições, envio à fila e processamento | aceita |
 | [0066](0066-dashboard-sre-com-cinco-paineis-por-slo.md) | O dashboard lê só as séries gravadas, então mostra a mesma conta que os alertas usam | aceita |
+| [0076](0076-so-o-cadastro-de-voluntarios-e-publicado.md) | O k6 passa a cadastrar voluntários em 10% das chamadas, e o `volunteer-service` ganha tráfego para medir | aceita |
 
 ### Segurança
 
@@ -219,13 +221,14 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0039](0039-environment-production-sem-aprovacao.md) | O `production` sem revisor: a trava que continua é a regra de branch, só a `main` declara o environment e assume a role de apply | aceita |
 | [0040](0040-segredo-digitado-entra-pelo-github.md) | Segredo digitado entra pelo environment `production`, e não por script local; o GitHub guarda só esses, e os gerados ficam na AWS | aceita, exceto no workflow da conta do Datadog |
 | [0042](0042-environment-production-e-o-que-muda-producao.md) | Os segredos digitados como secrets do environment, legíveis só por jobs da `main` | aceita |
-| [0051](0051-exposicao-com-dominio-e-allowlist.md) | Nada exposto a quem não está na lista de IPs; liberar um IP é um workflow versionado, sem credencial da AWS | aceita, exceto na delegação do subdomínio e na lista de IPs |
+| [0051](0051-exposicao-com-dominio-e-allowlist.md) | Nada exposto a quem não está na lista de IPs; liberar um IP é um workflow versionado, sem credencial da AWS | aceita, exceto na delegação do subdomínio, na lista de IPs e no cadastro de voluntários |
 | [0053](0053-allowlist-em-prefix-list-liberada-por-script.md) | Os IPs liberados ficam só na AWS, nunca no Git nem em log público; liberar é um script com credencial da AWS, e o destroy limpa a lista | aceita |
-| [0054](0054-trafego-sintetico-com-k6-no-fargate.md) | O gerador sai pelo NAT, e só o IP do NAT do dia entra na allowlist, gravado e removido pelo Terraform | aceita, exceto no Fargate, no script e no liga e desliga |
+| [0054](0054-trafego-sintetico-com-k6-no-fargate.md) | O gerador sai pelo NAT, e só o IP do NAT do dia entra na allowlist, gravado e removido pelo Terraform | aceita, exceto no Fargate, no script, no liga e desliga e na proporção das chamadas |
 | [0056](0056-thanos-sem-disco-antes-do-slo.md) | Um chart de terceiro sem assinatura e com um mantenedor só entra com versão fixa, imagem por digest, sha256 registrado e revisão do que ele cria | aceita, exceto no sidecar, na perda no destroy, no disco do Receive e no chart guardado |
 | [0058](0058-chart-do-thanos-baixado-como-os-outros.md) | Riscos aceitos: uma versão regravada do chart do Thanos chegaria ao cluster; sobram a imagem por digest e a revisão do render | aceita |
 | [0069](0069-terraform-do-datadog-le-as-keys-da-aws.md) | A Application key do Datadog segue a regra da 0040: digitada no GitHub, lida da AWS. O Collector não a recebe | aceita |
 | [0071](0071-plan-do-datadog-com-a-permissao-que-ja-existe.md) | Nenhuma permissão nova para a role de plan: ela só lê as keys do Datadog com o ambiente ligado | aceita |
+| [0076](0076-so-o-cadastro-de-voluntarios-e-publicado.md) | O cadastro de voluntários fica público para os IPs liberados; a lista, com nome e e-mail, continua fechada | aceita |
 
 ### Serviços
 
@@ -350,6 +353,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0073](0073-golden-signals-no-datadog.md) | Os quatro golden signals viram monitores no Datadog | 24/12 |
 | [0074](0074-doze-monitores-por-servico-e-pelo-caminho-da-doacao.md) | Doze monitores: os quatro serviços e o caminho da doação pela fila | 24/12 |
 | [0075](0075-lista-de-voluntarios-por-indice-e-com-todas-as-paginas.md) | A lista de voluntários usa um índice por ONG e lê todas as páginas | 24/12 |
+| [0076](0076-so-o-cadastro-de-voluntarios-e-publicado.md) | Só o cadastro de voluntários é publicado, e o k6 passa a usá-lo | 24/12 |
 
 ---
 

@@ -1,6 +1,6 @@
 # 0075 — A lista de voluntários usa um índice por ONG e lê todas as páginas
 
-**Status:** aceita · **Domínio:** Serviços · IaC · **Data:** 24/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita · **Domínio:** Serviços · IaC · **Data:** 24/12/2026 · **Fase:** 5 · **Validação:** validada em 24/12. No cluster, três cadastros em duas ONGs, e cada lista trouxe só os inscritos dela. O índice levou 8 min 37 s para ficar pronto, com a tabela vazia. A lista de mais de uma página foi validada só no Docker
 
 ## Contexto
 
@@ -31,7 +31,7 @@ O próprio código do enunciado avisa, num comentário para os alunos, que a pro
 - **Medido no Docker, com 20 mil cadastros:** a ONG com 10 inscritos recebe os 10, em 9 ms; a ONG com 9.995 recebe todos, em 283 ms
 - **Cada cadastro grava duas vezes:** na tabela e no índice
 - **Quem acabou de se inscrever pode demorar um instante a aparecer na lista,** porque a leitura de um GSI é eventualmente consistente
-- **O índice vem antes do código.** Sem ele, a `Query` falha com `The table does not have the specified index`
+- **O índice e a permissão vêm antes do código,** com folga: a permissão nova levou 4 min 33 s para valer, e nesse tempo a lista respondeu 500 ([desafio 0044](../desafios/0044-permissao-certa-e-acesso-negado.md))
 
 ## O que esta decisão não resolve
 
