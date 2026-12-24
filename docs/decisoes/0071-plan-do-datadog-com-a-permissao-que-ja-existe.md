@@ -1,6 +1,6 @@
 # 0071 — O plan do `datadog` nos PRs usa a permissão que já existe
 
-**Status:** aceita · **Domínio:** CI/CD · Segurança · **Data:** 24/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita · **Domínio:** CI/CD · Segurança · **Data:** 24/12/2026 · **Fase:** 5 · **Validação:** parcial em 24/12. No [PR #29](https://github.com/fiap-hackathon-dclt/solidarytech-iac/pull/29), a role de plan leu o segredo sem permissão nova, e o Datadog aceitou a consulta durante o plan. Falta: o aviso ⚠️ num PR aberto com o ambiente desligado
 
 ## Contexto
 
@@ -29,6 +29,8 @@ O `datadog` entra na matriz com **`required: false`**, como o `addons`, e **nenh
 ## O que esta decisão não resolve
 
 - Os checks do `datadog` no ruleset da `main`. O README do `solidarytech-iac` pede que uma stage nova entre na lista, e isso só pode ser feito depois do merge: antes dele, os outros PRs esperariam por checks que ninguém reporta
+
+  > **24/12/2026, resolvido:** os dois entraram no ruleset `protection-main` logo depois do merge do [PR #29](https://github.com/fiap-hackathon-dclt/solidarytech-iac/pull/29). A `main` passou de sete para nove checks exigidos.
 
 ## Onde aprofundar
 
