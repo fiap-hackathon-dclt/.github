@@ -46,6 +46,8 @@ O dado para vigiar isso já existe nos traces: o span de envio e o de processame
 - Os limiares e as janelas de cada monitor
 - Como evitar vários alertas para a mesma falha. Com o banco do `donation-service` fora, por exemplo, disparam a sonda, o SLO e a taxa de 5xx dele
 - O tráfego do `volunteer-service`: hoje ninguém o chama, e os 2 monitores dele ficariam sem dado
+
+  > 24/12/2026 — respondido pela [0076](0076-so-o-cadastro-de-voluntarios-e-publicado.md): o cadastro foi publicado, e o k6 passou a usá-lo. O serviço recebe de 32 a 40 requisições a cada 5 min
 - A conta do T1 quando uma das séries some. A documentação do Datadog não diz como fica, e esse é justamente o caso do `analytics-service` parado. Precisa de um teste
 
 ## Onde aprofundar

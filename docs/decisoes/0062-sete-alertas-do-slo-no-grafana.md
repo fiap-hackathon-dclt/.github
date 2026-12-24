@@ -1,6 +1,6 @@
 # 0062 — Sete alertas no Grafana: burn rate, consumo do budget e sonda
 
-**Status:** aceita · **Domínio:** SRE · Observabilidade · **Data:** 18/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 20/12, os 7 alertas carregaram no Grafana do cluster e fizeram 21 avaliações sem falha, todos em "normal". Com dados simulados, num Grafana da mesma versão, cada um disparou e parou quando devia. Falta ver um disparo no cluster
+**Status:** aceita · **Domínio:** SRE · Observabilidade · **Data:** 18/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 20/12, os 7 alertas carregaram no Grafana do cluster e fizeram 21 avaliações sem falha, todos em "normal". Com dados simulados, num Grafana da mesma versão, cada um disparou e parou quando devia. Em 24/12, dois dispararam no cluster: o da sonda, na subida do ambiente, e o do budget de latência, ao passar de 50%. Falta ver um de burn rate no cluster
 
 > **20/12/2026 — completada na etapa do código, com a aprovação do usuário.** Nenhum limiar mudou. Dois comportamentos foram definidos:
 >
@@ -46,6 +46,9 @@ Os de ticket usam 1 e 3 dias. Os números partem de um mês de 720 h de tráfego
   - o rápido de disponibilidade dispara com ~10 erros em 1 h, e pelo menos um deles nos últimos 5 min;
   - numa janela de 5 min, que tem ~58 requisições, um erro sozinho já dá 1,7%. Quem segura o alarme é a janela longa
 - **A medição de 17/12** (0,43% de lentas) fica abaixo de todos os limiares. No ritmo medido, o mês gasta ~43% do budget de latência, e o aviso de 50% pode disparar se o GET continuar piorando
+
+  > 24/12/2026 — disparou às 22:15:30 UTC, com 50,2% do budget consumido. A causa é a prevista: o `GET /donations`, que fica mais lento a cada doação gravada ([desafio 0032](../desafios/0032-get-donations-sem-paginacao.md)). Os de burn rate ficaram quietos, porque o ritmo não passou de 4,6×
+
 - O sidecar de alertas passa a ser ligado nos values do kube-prometheus-stack
 - Até a frente de ITSM, o estado aparece só na tela de alertas do Grafana
 
@@ -54,6 +57,8 @@ Os de ticket usam 1 e 3 dias. Os números partem de um mês de 720 h de tráfego
 - O destino das notificações ([0060](0060-o-alerta-nasce-onde-o-dado-mora.md), F4)
 - O que a política de error budget faz quando o aviso dispara: fica para o relatório
 - **A sonda dispara toda manhã**, enquanto o ALB e o DNS sobem. Em 20/12, o endereço da API só resolveu ~8 min depois de as aplicações começarem a subir. Precisa ser tratado na frente de ITSM, antes de ligar as notificações
+
+  > 24/12/2026 — medido: a sonda disparou duas vezes na subida, por 1 min e por 3 min, e voltou sozinha. Nas duas, o nome da API não resolvia. Na segunda, o registro já existia no Route 53 havia 7 min. A suspeita é uma resposta negativa guardada em cache de DNS, ainda não provada
 
 ## Onde aprofundar
 

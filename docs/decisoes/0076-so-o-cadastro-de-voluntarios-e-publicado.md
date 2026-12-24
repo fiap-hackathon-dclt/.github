@@ -1,6 +1,6 @@
 # 0076 — Só o cadastro de voluntários é publicado, e o k6 passa a usá-lo
 
-**Status:** aceita · **Domínio:** Segurança · GitOps · Observabilidade · **Data:** 24/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita · **Domínio:** Segurança · GitOps · Observabilidade · **Data:** 24/12/2026 · **Fase:** 5 · **Validação:** validada em 24/12. O ALB ganhou só a regra `/volunteers`, exata. Pela URL pública, o cadastro responde 201, e a lista, 404, inclusive com o caminho disfarçado (`%2F`, `..` e `//`). O k6 fez 61 cadastros em 10 min, sem falha, e o `donation-service` seguiu com 20% das chamadas. A trava do CI rodou no PR
 
 > Supera em parte a [0051](0051-exposicao-com-dominio-e-allowlist.md) (na E6, o `volunteer-service` todo interno) e a [0054](0054-trafego-sintetico-com-k6-no-fargate.md) (na T4, a proporção das chamadas do k6).
 

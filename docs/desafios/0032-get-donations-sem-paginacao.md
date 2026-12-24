@@ -17,6 +17,19 @@ Cada chamada lê e serializa todas as doações já gravadas.
 - Com um gerador de carga criando doações de forma constante, a tabela cresce sem parar, e o custo de cada `GET /donations` cresce junto: mais linhas lidas no banco, mais memória no serviço, uma resposta maior na rede.
 - A latência do `GET` vai piorar com o tempo sem nenhuma mudança de código, e o SLI de latência do `donation-service` vai registrar isso.
 - O código veio assim do repositório oficial do hackathon.
+- **24/12/2026 — a degradação apareceu nas métricas.** Num dia de tráfego sintético, com a tabela vazia às 8h26 e nenhuma mudança na rota:
+
+  | Hora (Brasília) | Doações na tabela | p95 do `GET /donations` |
+  |---|---|---|
+  | 9h | 232 | 8 ms |
+  | 11h | 1.295 | 19 ms |
+  | 13h | 2.341 | 26 ms |
+  | 15h | 3.434 | 49 ms |
+  | 17h | 4.512 | 97 ms |
+  | 19h | 5.596 | 172 ms |
+  | 20h | 6.156 | 202 ms |
+
+  O `POST` ficou entre 5 e 9 ms o dia inteiro. O `GET` gastou o budget de latência do mês e disparou o aviso de 50% às 19h15 ([0062](../decisoes/0062-sete-alertas-do-slo-no-grafana.md)).
 
 ## Causa
 
