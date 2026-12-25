@@ -1,6 +1,6 @@
 # 0073 — Os quatro golden signals viram monitores no Datadog
 
-**Status:** aceita · **Domínio:** SRE · Observabilidade · **Data:** 24/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita · **Domínio:** SRE · Observabilidade · **Data:** 24/12/2026 · **Fase:** 5 · **Validação:** parcial. A etapa 1, os 12 monitores, está no ar desde 25/12 ([0074](0074-doze-monitores-por-servico-e-pelo-caminho-da-doacao.md)). Faltam os pods e a AWS
 
 > Detalha a D4 da [0065](0065-stage-datadog-e-monitor-de-queda-total.md), que previu os outros monitores no stage `datadog`.
 

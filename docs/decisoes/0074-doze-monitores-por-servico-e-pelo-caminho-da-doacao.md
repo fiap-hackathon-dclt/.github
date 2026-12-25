@@ -1,6 +1,6 @@
 # 0074 — Doze monitores: os quatro serviços e o caminho da doação pela fila
 
-**Status:** aceita · **Domínio:** SRE · Observabilidade · **Data:** 24/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita · **Domínio:** SRE · Observabilidade · **Data:** 24/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 25/12, o [PR #31](https://github.com/fiap-hackathon-dclt/solidarytech-iac/pull/31) criou os 12 no Datadog. Cerca de meia hora depois, com o tráfego normal, todos estavam em OK. Falta provocar uma falha, inclusive a do T1, com o `analytics-service` parado
 
 > Detalha a etapa 1 da [0073](0073-golden-signals-no-datadog.md): os monitores com o dado que já chega ao Datadog.
 

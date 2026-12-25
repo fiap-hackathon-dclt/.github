@@ -1,6 +1,6 @@
 # 0081 — Sem dado, a contagem vale zero e a latência fica cinza
 
-**Status:** aceita · **Domínio:** SRE · Observabilidade · **Data:** 25/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita · **Domínio:** SRE · Observabilidade · **Data:** 25/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 25/12, com o tráfego normal, os 5 monitores de latência ficaram verdes no Datadog, e não cinza: os nomes das métricas estão certos também na conta. Falta o T1 com o `analytics-service` parado
 
 > Completa a P4 da [0080](0080-cada-alerta-tem-um-papel-chamar-ou-informar.md), "falta de dado não dispara nenhum dos 12", e define a conta do T1, em aberto desde a [0074](0074-doze-monitores-por-servico-e-pelo-caminho-da-doacao.md).
 

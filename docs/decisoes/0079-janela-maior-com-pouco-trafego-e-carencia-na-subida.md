@@ -1,6 +1,6 @@
 # 0079 — Janela de 10 minutos onde há pouco tráfego, e carência de 5 minutos na subida
 
-**Status:** aceita · **Domínio:** SRE · Observabilidade · **Data:** 25/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita · **Domínio:** SRE · Observabilidade · **Data:** 25/12/2026 · **Fase:** 5 · **Validação:** parcial. No ar desde 25/12. Às 14h28 (Brasília), a janela de 10 min tinha cerca de 60 requests em cada um dos dois serviços, bem acima dos 20. Falta ver a carência de 5 min na próxima subida do ambiente
 
 > Responde a pergunta do volume mínimo, em aberto na [0078](0078-limiares-dos-doze-monitores.md), e supera a janela dela em dois serviços.
 

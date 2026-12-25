@@ -1,6 +1,6 @@
 # 0078 — Os limiares dos doze monitores: agir na hora é com o Datadog, analisar é com o SLO
 
-**Status:** aceita, exceto na janela de dois serviços, superada pela [0079](0079-janela-maior-com-pouco-trafego-e-carencia-na-subida.md) · **Domínio:** SRE · Observabilidade · **Data:** 25/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita, exceto na janela de dois serviços, superada pela [0079](0079-janela-maior-com-pouco-trafego-e-carencia-na-subida.md) · **Domínio:** SRE · Observabilidade · **Data:** 25/12/2026 · **Fase:** 5 · **Validação:** parcial. No ar desde 25/12, em OK com o tráfego normal ([0074](0074-doze-monitores-por-servico-e-pelo-caminho-da-doacao.md)). Falta ver um aviso e um crítico numa falha provocada
 
 > Responde a primeira pergunta em aberto da [0074](0074-doze-monitores-por-servico-e-pelo-caminho-da-doacao.md): a partir de quanto cada monitor avisa.
 
