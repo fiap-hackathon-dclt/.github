@@ -46,6 +46,8 @@ Aqui o k6 manda 1 requisição por segundo ([0055](0055-trafego-sintetico-com-k6
 - Como um Collector só, em Deployment, coleta as métricas dos pods de todos os nós: etapa 2
 - O destino e a severidade dos avisos: frente de ITSM
 
+  > 25/12/2026 — respondido, para a etapa 1: o destino na [0083](0083-pagerduty-chama-e-slack-recebe-tudo.md) e a severidade na [0084](0084-severidade-por-impacto-e-urgencia.md).
+
 ## Onde aprofundar
 
 - Os [golden signals](https://sre.google/sre-book/monitoring-distributed-systems/) no livro de SRE do Google.

@@ -1,8 +1,12 @@
 # 0080 — Cada alerta tem um papel: chamar alguém na hora ou só informar
 
-**Status:** aceita · **Domínio:** SRE · Observabilidade · **Data:** 25/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 25/12, os 7 alertas do Grafana ganharam o rótulo do papel no cluster ([PR #30](https://github.com/fiap-hackathon-dclt/solidarytech-gitops/pull/30)): 6 informam, e a sonda chama. Falta conferir a tabela das falhas com uma falha provocada
+**Status:** aceita, exceto no papel de 9 situações, superada pela [0084](0084-severidade-por-impacto-e-urgencia.md) · **Domínio:** SRE · Observabilidade · **Data:** 25/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 25/12, os 7 alertas do Grafana ganharam o rótulo do papel no cluster ([PR #30](https://github.com/fiap-hackathon-dclt/solidarytech-gitops/pull/30)): 6 informam, e a sonda chama. Falta conferir a tabela das falhas com uma falha provocada
 
 > Responde a pergunta dos vários alertas para a mesma falha, em aberto desde a [0074](0074-doze-monitores-por-servico-e-pelo-caminho-da-doacao.md).
+
+> **25/12/2026, superada em parte pela [0084](0084-severidade-por-impacto-e-urgencia.md).**
+> - **O que caiu:** todo crítico chamar na hora (P2) e todo aviso só informar (P3). Com a severidade, 7 críticos avisam uma vez e esperam a manhã, e 2 avisos passam a ir para o PagerDuty: o de erro no `donation-service`, que toca, e o de envio à fila, que não toca.
+> - **O que continua valendo:** a queda total, a sonda e os outros 5 críticos tocam na hora; os 6 alertas de SLO só informam; e falta de dado não dispara nenhum dos 12 (P4). Na tabela das falhas, só muda o `analytics-service` parado, que passa a esperar a manhã.
 
 ## Contexto
 
@@ -68,6 +72,9 @@ Só a última linha aconteceu. As outras saem da leitura das regras e do código
 ## O que esta decisão não resolve
 
 - **Para onde cada papel vai, e como juntar dois chamados num incidente só:** frente de ITSM. Hoje nenhum alerta toca
+
+  > 25/12/2026 — respondido em parte pela [0083](0083-pagerduty-chama-e-slack-recebe-tudo.md): o que chama vai para o PagerDuty, e o Slack recebe tudo. Juntar os dois chamados segue em aberto.
+
 - **A sonda dispara toda manhã na subida,** aberto na [0062](0062-sete-alertas-do-slo-no-grafana.md). Como ela chama, precisa ser tratada antes de ligar as notificações
 - **A conta do T1.** Para a tabela valer, ele precisa descontar os envios que falharam e contar também os processamentos que falharam. Senão, dispara junto com o E2 e com o E3. Fica para o código dos monitores
 

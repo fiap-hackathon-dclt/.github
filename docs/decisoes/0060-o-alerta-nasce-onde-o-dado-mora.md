@@ -45,6 +45,9 @@ No ToggleMaster, os alertas eram monitores do Datadog em Terraform ([0023 de lá
 ## O que esta decisão não resolve
 
 - **O destino, a severidade e o roteamento:** frente de ITSM
+
+  > 25/12/2026 — o destino foi respondido pela [0083](0083-pagerduty-chama-e-slack-recebe-tudo.md): o PagerDuty recebe o que chama, e o Slack recebe tudo. A severidade, pela [0084](0084-severidade-por-impacto-e-urgencia.md): quatro níveis, por impacto e urgência.
+
 - **A correlação entre ferramentas:** um mesmo incidente pode disparar a sonda no Grafana e um monitor de APM no Datadog
 
   > 25/12/2026 — respondido em parte pela [0080](0080-cada-alerta-tem-um-papel-chamar-ou-informar.md): cada alerta chama ou só informa. Os dois deste exemplo continuam chamando, e juntá-los num incidente fica para a frente de ITSM.

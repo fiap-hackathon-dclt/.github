@@ -60,6 +60,8 @@ O ToggleMaster resolveu o mesmo problema assim:
 
 - **O destino da notificação:** frente de ITSM
 
+  > **25/12/2026:** respondido pela [0083](0083-pagerduty-chama-e-slack-recebe-tudo.md). A queda total chama, então vai para o PagerDuty e para o Slack.
+
 ## Onde aprofundar
 
 - As ADRs [0023](https://github.com/fiap-tech-challenge-devops/.github/blob/main/docs/decisoes/0023-datadog-como-codigo.md), 0024 e 0027 do ToggleMaster.

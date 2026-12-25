@@ -44,6 +44,9 @@ A documentação do Datadog diz que um monitor só avisa sobre falta de dados de
 
 - **A região de DR.** A consulta olha qualquer origem. Uma segunda região mandando métricas para a mesma conta esconderia a queda da primeira
 - **O destino e a severidade do aviso:** frente de ITSM
+
+  > 25/12/2026 — respondido: vai para o PagerDuty e para o Slack ([0083](0083-pagerduty-chama-e-slack-recebe-tudo.md)), como SEV1 ([0084](0084-severidade-por-impacto-e-urgencia.md)).
+
 - **Ver acontecer:** o monitor quieto na subida, e avisando numa parada real
 
   > **24/12/2026: avisando, visto.** Num teste que parou o envio de propósito, o aviso saiu 10 min 12 s depois, e o monitor voltou a `OK` com o envio religado.

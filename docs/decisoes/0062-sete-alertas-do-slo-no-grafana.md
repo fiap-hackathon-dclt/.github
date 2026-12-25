@@ -55,6 +55,9 @@ Os de ticket usam 1 e 3 dias. Os números partem de um mês de 720 h de tráfego
 ## O que esta decisão não resolve
 
 - O destino das notificações ([0060](0060-o-alerta-nasce-onde-o-dado-mora.md), F4)
+
+  > 25/12/2026 — respondido pela [0083](0083-pagerduty-chama-e-slack-recebe-tudo.md): os seis de SLO vão só para o Slack; a sonda, para o PagerDuty e para o Slack.
+
 - O que a política de error budget faz quando o aviso dispara: fica para o relatório
 - **A sonda dispara toda manhã**, enquanto o ALB e o DNS sobem. Em 20/12, o endereço da API só resolveu ~8 min depois de as aplicações começarem a subir. Precisa ser tratado na frente de ITSM, antes de ligar as notificações
 
