@@ -51,6 +51,8 @@ Medido em 20/12, com o k6 a 1 req/s, nas duas trocas de pods dos mesmos serviço
 
 O `ngo-service` é a prova mais forte: recebe 70% do tráfego do k6 e tem um pod só, sem outro para cobrir a troca. No `donation-service`, com 20% do tráfego, uma troca limpa pode ser em parte sorte.
 
+Em 25/12, outra troca do `donation-service`, das 10h14 às 10h15 de Brasília, também foi limpa: nenhuma falha no log do k6, nenhum 5xx e nenhum erro de conexão no ALB.
+
 **Lição:** a primeira explicação parecia completa e estava metade errada. As métricas do ALB chegam com alguns minutos de atraso, e foram elas que mostraram qual metade.
 
 ## Como verificar

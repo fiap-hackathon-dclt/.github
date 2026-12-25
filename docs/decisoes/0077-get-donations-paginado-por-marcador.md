@@ -1,6 +1,6 @@
 # 0077 — O `GET /donations` devolve páginas de 50, por marcador
 
-**Status:** aceita · **Domínio:** Serviços · SRE · **Data:** 25/12/2026 · **Fase:** 5 · **Validação:** parcial. No Docker, com PostgreSQL 17 e o limite de CPU do pod, o p95 caiu de 75,9 para 4,1 ms com 6.156 doações. Falta medir no cluster
+**Status:** aceita · **Domínio:** Serviços · SRE · **Data:** 25/12/2026 · **Fase:** 5 · **Validação:** parcial. Em produção desde 25/12, 10h15: a página, o `Link` e o 400 conferidos pela URL pública, e nenhuma requisição perdida na troca. No Docker, com 6.156 doações, a mediana caiu de 12,2–14,7 ms para 1,6–3,1 ms. Falta o p95 no cluster com a tabela cheia
 
 ## Contexto
 
@@ -28,15 +28,17 @@ Em 24/12, ela apareceu. Com 6.156 doações, o p95 da rota chegou a 202 ms, e o 
 
 ## Consequências
 
-- **Medido no Docker,** com o limite de `250m` e 80 chamadas em 40 s:
+- **Medido no Docker,** com o limite de `250m` e 80 chamadas em 40 s por rodada:
 
-  | | Doações | p95 | Resposta |
-  |---|---|---|---|
-  | Antes | 6.156 | 75,9 ms | 849 KB |
-  | Depois | 6.156 | 4,1 ms | 7 KB |
-  | Depois | 1 milhão | 4,1 ms | 7 KB |
+  | | Doações | Mediana | p95 | Resposta |
+  |---|---|---|---|---|
+  | Antes | 6.156 | 12,2 a 14,7 ms | 17,6 a 75,9 ms | 849 KB |
+  | Depois | 6.156 | 1,6 a 3,1 ms | 2,8 a 4,3 ms | 7 KB |
+  | Depois | 1 milhão | 1,7 a 1,8 ms | 3,5 a 4,1 ms | 7 KB |
 
-- **Nada se perde entre as páginas:** seguindo o `Link`, as 6.156 doações vieram em 124 páginas, sem repetir nem faltar nenhuma, com uma doação nova entrando no meio
+  O p95 do código antigo varia tanto porque salta quando mais de 5% das chamadas passam da cota de CPU. A explicação está no [desafio 0032](../desafios/0032-get-donations-sem-paginacao.md#5-o-limite-de-cpu-25-ms-a-cada-100-ms)
+
+- **Nada se perde entre as páginas:** no Docker, seguindo o `Link`, as 6.156 doações vieram em 124 páginas, sem repetir nem faltar nenhuma, com uma doação nova entrando no meio. Em produção, 326 em 7 páginas
 - **Nenhuma mudança no banco:** a chave primária já atende o filtro e a ordem
 - **Quem consumia a lista inteira precisa seguir o `Link`.** Nos nossos repositórios, só o k6 chama a rota, e ele confere apenas o status
 - **O aviso de budget deve continuar disparado depois do deploy.** Ele soma 30 dias, e as requisições lentas de 24/12 seguem na conta. A melhora se prova pelo p95 da rota
