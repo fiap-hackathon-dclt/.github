@@ -41,6 +41,8 @@ Aqui o k6 manda 1 requisição por segundo ([0055](0055-trafego-sintetico-com-k6
 ## O que esta decisão não resolve
 
 - A lista dos monitores, os limiares e como evitar vários alertas para a mesma falha: próximas decisões desta frente
+
+  > 25/12/2026 — respondido, para a etapa 1: a lista na [0074](0074-doze-monitores-por-servico-e-pelo-caminho-da-doacao.md), os limiares na [0078](0078-limiares-dos-doze-monitores.md) e na [0079](0079-janela-maior-com-pouco-trafego-e-carencia-na-subida.md), e os alertas repetidos na [0080](0080-cada-alerta-tem-um-papel-chamar-ou-informar.md).
 - Como um Collector só, em Deployment, coleta as métricas dos pods de todos os nós: etapa 2
 - O destino e a severidade dos avisos: frente de ITSM
 

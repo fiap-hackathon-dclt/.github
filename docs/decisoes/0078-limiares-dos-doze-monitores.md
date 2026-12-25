@@ -1,8 +1,12 @@
 # 0078 — Os limiares dos doze monitores: agir na hora é com o Datadog, analisar é com o SLO
 
-**Status:** aceita · **Domínio:** SRE · Observabilidade · **Data:** 25/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita, exceto na janela de dois serviços, superada pela [0079](0079-janela-maior-com-pouco-trafego-e-carencia-na-subida.md) · **Domínio:** SRE · Observabilidade · **Data:** 25/12/2026 · **Fase:** 5 · **Validação:** não validada
 
 > Responde a primeira pergunta em aberto da [0074](0074-doze-monitores-por-servico-e-pelo-caminho-da-doacao.md): a partir de quanto cada monitor avisa.
+
+> **25/12/2026, superada em parte pela [0079](0079-janela-maior-com-pouco-trafego-e-carencia-na-subida.md).**
+> - **O que caiu:** a janela de 5 min no E1 e no L1 do `analytics-service` e do `volunteer-service`. Passa a ser de 10 min.
+> - **O que continua valendo:** todos os limiares, a janela de 5 min nos outros monitores e a espera de 1 min pelos dados.
 
 ## Contexto
 
@@ -61,7 +65,13 @@ Os tempos de detecção são contas, sem o atraso do Datadog.
 ## O que esta decisão não resolve
 
 - **Pouco tráfego.** Com 5 requisições na janela, um erro ou um request lento já é 20%. Em 10 dias, 21 das 418 janelas do `analytics-service` e 18 das 46 do `volunteer-service` tiveram menos de 20. Falta um volume mínimo
+
+  > 25/12/2026 — respondido pela [0079](0079-janela-maior-com-pouco-trafego-e-carencia-na-subida.md): janela de 10 min nos dois, e carência de 5 min na subida.
+
 - **Vários alertas para a mesma falha,** aberto desde a 0074
+
+  > 25/12/2026 — respondido pela [0080](0080-cada-alerta-tem-um-papel-chamar-ou-informar.md): o crítico chama, e o aviso só informa.
+
 - **A conta do T1 quando uma das séries some,** também aberto desde a 0074. É o caso do `analytics-service` parado, e precisa de um teste
 - **A meta de 100 ms do SLO.** Ela partiu do que o sistema já fazia ([0059](0059-slis-e-slos-do-donation-service.md)). Com usuários reais, seria combinada com quem cuida do produto
 

@@ -199,7 +199,9 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0074](0074-doze-monitores-por-servico-e-pelo-caminho-da-doacao.md) | Os monitores usam o que os traces já trazem: requisições, envio à fila e processamento | aceita |
 | [0066](0066-dashboard-sre-com-cinco-paineis-por-slo.md) | O dashboard lê só as séries gravadas, então mostra a mesma conta que os alertas usam | aceita |
 | [0076](0076-so-o-cadastro-de-voluntarios-e-publicado.md) | O k6 passa a cadastrar voluntários em 10% das chamadas, e o `volunteer-service` ganha tráfego para medir | aceita |
-| [0078](0078-limiares-dos-doze-monitores.md) | Os 12 monitores olham 5 minutos e têm dois degraus, aviso e crítico, com os mesmos valores nos 4 serviços | aceita |
+| [0078](0078-limiares-dos-doze-monitores.md) | Os 12 monitores olham 5 minutos e têm dois degraus, aviso e crítico, com os mesmos valores nos 4 serviços | aceita, exceto na janela de dois serviços |
+| [0079](0079-janela-maior-com-pouco-trafego-e-carencia-na-subida.md) | Os dois serviços com menos tráfego usam janela de 10 minutos, e um serviço que acabou de subir tem 5 minutos de carência | aceita |
+| [0080](0080-cada-alerta-tem-um-papel-chamar-ou-informar.md) | No Datadog, o papel é o nível do monitor: crítico chama, aviso informa. No Grafana, é um rótulo em cada alerta | aceita |
 
 ### Segurança
 
@@ -270,7 +272,9 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0072](0072-monitor-de-queda-total-avisa-pela-falta-de-dados.md) | A queda total vira aviso pela falta de dados, sem alarme falso quando o ambiente sobe | aceita |
 | [0073](0073-golden-signals-no-datadog.md) | Latência, tráfego, erros e saturação viram monitores para os 4 serviços e a fila das doações, em três etapas | aceita |
 | [0074](0074-doze-monitores-por-servico-e-pelo-caminho-da-doacao.md) | Doze monitores: p95 e erro por serviço, mais 4 no caminho da fila, onde uma doação se perde com o SLO em 100% | aceita |
-| [0078](0078-limiares-dos-doze-monitores.md) | Erro em 5% e 10%, p95 em 250 e 500 ms: o Datadog é para agir na hora, e o SLO, para analisar e melhorar | aceita |
+| [0078](0078-limiares-dos-doze-monitores.md) | Erro em 5% e 10%, p95 em 250 e 500 ms: o Datadog é para agir na hora, e o SLO, para analisar e melhorar | aceita, exceto na janela de dois serviços |
+| [0079](0079-janela-maior-com-pouco-trafego-e-carencia-na-subida.md) | Um request sozinho nunca dispara um alerta: janela maior onde há pouco tráfego, em vez de 12 monitores a mais | aceita |
+| [0080](0080-cada-alerta-tem-um-papel-chamar-ou-informar.md) | Só chamam o crítico do Datadog, a queda total e a sonda; o SLO vira notificação. Com o banco do `donation-service` fora, disparam 5 e chamam 2 | aceita |
 | [0077](0077-get-donations-paginado-por-marcador.md) | A degradação que o SLO mostrou é corrigida no código; o GET continua no SLI | aceita |
 | [0068](0068-pod-espera-o-alb-antes-de-encerrar.md) | Um deploy deixa de derrubar doações: o pod antigo atende por mais 15 s enquanto o ALB para de usá-lo | aceita |
 
@@ -360,6 +364,8 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0076](0076-so-o-cadastro-de-voluntarios-e-publicado.md) | Só o cadastro de voluntários é publicado, e o k6 passa a usá-lo | 24/12 |
 | [0077](0077-get-donations-paginado-por-marcador.md) | O `GET /donations` devolve páginas de 50, por marcador | 25/12 |
 | [0078](0078-limiares-dos-doze-monitores.md) | Os limiares dos doze monitores: agir na hora é com o Datadog, analisar é com o SLO | 25/12 |
+| [0079](0079-janela-maior-com-pouco-trafego-e-carencia-na-subida.md) | Janela de 10 minutos onde há pouco tráfego, e carência de 5 minutos na subida | 25/12 |
+| [0080](0080-cada-alerta-tem-um-papel-chamar-ou-informar.md) | Cada alerta tem um papel: chamar alguém na hora ou só informar | 25/12 |
 
 ---
 
