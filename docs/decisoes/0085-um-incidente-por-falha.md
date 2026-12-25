@@ -1,6 +1,6 @@
 # 0085 — Um incidente por falha: antes de tocar, o alerta filho confere o pai
 
-**Status:** aceita · **Domínio:** ITSM · SRE · Observabilidade · **Data:** 25/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 25/12, no cluster, as duas sondas responderam 1 e os 8 alertas carregaram. No Datadog, os 2 monitores nasceram, mas o composto ficou sem estado ([desafio 0045](../desafios/0045-composto-sem-estado.md)). Faltam o composto em OK e as falhas provocadas
+**Status:** aceita · **Domínio:** ITSM · SRE · Observabilidade · **Data:** 25/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 25/12, no cluster, as duas sondas responderam 1 e os 8 alertas carregaram. No Datadog, o composto nasceu sem estado e ficou em OK depois de uma correção ([desafio 0045](../desafios/0045-composto-sem-estado.md)). Faltam as falhas provocadas
 
 > Responde como evitar dois chamados pela mesma falha, em aberto desde a [0060](0060-o-alerta-nasce-onde-o-dado-mora.md). Muda em parte a [0062](0062-sete-alertas-do-slo-no-grafana.md), a [0080](0080-cada-alerta-tem-um-papel-chamar-ou-informar.md) e a [0084](0084-severidade-por-impacto-e-urgencia.md).
 
@@ -68,6 +68,7 @@ As siglas são as da [0074](0074-doze-monitores-por-servico-e-pelo-caminho-da-do
 - **Se juntar incidentes vale no plano gratuito.** A [documentação](https://docs.pagerduty.com/incident-management/incidents/edit-incidents) não diz. Precisa ser conferido no primeiro teste
 - **As duas sondas no mesmo incidente.** Com o DNS fora por mais de 15 min, as duas disparam. Elas precisam ir no mesmo grupo de notificação do Grafana, na etapa dos destinos
 - **O `ngo-service` que não subiu nenhuma vez no dia.** Os monitores nascem com o ambiente, e a documentação avisa que um monitor precisa ter avaliado algum dado antes de reagir à [falta dele](https://docs.datadoghq.com/monitors/configuration/#no-data). O pai pode ficar sem estado, e o composto, sem tocar. Precisa de teste
+  > **25/12/2026:** o pai passou a somar um zero que vem do `analytics-service`, e assim tem valor mesmo sem o `ngo-service` ([desafio 0045](../desafios/0045-composto-sem-estado.md)). O teste continua faltando.
 - **O alarme falso na subida do ambiente,** aberto na 0062. Agora ele é da sonda do caminho
 
 ## Onde aprofundar

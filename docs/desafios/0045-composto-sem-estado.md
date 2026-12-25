@@ -43,11 +43,11 @@ O zero não muda a conta. Nos 43 erros reais do `volunteer-service` em 24/12, a 
 
 O Datadog tem uma função para isso, a `default_zero()`, mas a [documentação](https://docs.datadoghq.com/dashboards/functions/interpolation/#default-zero) pede para evitá-la em taxa de erro, que é o caso do pai.
 
-Pendente: ver o composto em OK depois do merge.
+Deu certo em 25/12: 2 min 30 s depois do apply, o E3 tinha um grupo avaliado, e o composto passou de No Data a OK, sem nenhuma falha. O E2 ficou como estava, porque nenhum composto depende dele.
 
 **Lição:** monitor verde não quer dizer monitor medindo. No Datadog, a diferença está nos grupos avaliados, e não na cor.
 
 ## Como verificar
 
 - **O E3:** o composto fica em OK poucos minutos depois do apply, sem precisar de nenhuma falha
-- **O pai:** o ambiente sobe com o `ngo-service` parado, e o composto dispara
+- **O pai:** o ambiente sobe com o `ngo-service` parado, e o composto dispara. Falta fazer, no teste de falha provocada

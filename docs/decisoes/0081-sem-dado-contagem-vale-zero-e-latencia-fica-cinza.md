@@ -4,6 +4,8 @@
 
 > Completa a P4 da [0080](0080-cada-alerta-tem-um-papel-chamar-ou-informar.md), "falta de dado não dispara nenhum dos 12", e define a conta do T1, em aberto desde a [0074](0074-doze-monitores-por-servico-e-pelo-caminho-da-doacao.md).
 
+> **25/12/2026 — completada pelo [desafio 0045](../desafios/0045-composto-sem-estado.md).** O zero da G1 só vale depois que o monitor recebeu algum dado. Antes disso, ele fica verde sem ser avaliado, e um composto que dependa dele fica sem estado. Por isso o E3 passou a somar `0 ×` as doações processadas.
+
 ## Contexto
 
 No ToggleMaster, os monitores de latência [nasceram mudos](https://github.com/fiap-tech-challenge-devops/.github/blob/main/docs/decisoes/0029-dois-golden-signals.md): o nome e a unidade da métrica estavam errados. Eles foram criados, ficaram verdes e nunca disparariam.
