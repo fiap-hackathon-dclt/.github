@@ -44,6 +44,8 @@ O dado para vigiar isso já existe nos traces: o span de envio e o de processame
 ## O que esta decisão não resolve
 
 - Os limiares e as janelas de cada monitor
+
+  > 25/12/2026 — respondido pela [0078](0078-limiares-dos-doze-monitores.md).
 - Como evitar vários alertas para a mesma falha. Com o banco do `donation-service` fora, por exemplo, disparam a sonda, o SLO e a taxa de 5xx dele
 - O tráfego do `volunteer-service`: hoje ninguém o chama, e os 2 monitores dele ficariam sem dado
 
