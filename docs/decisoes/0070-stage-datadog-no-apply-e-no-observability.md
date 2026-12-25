@@ -1,6 +1,6 @@
 # 0070 — O stage `datadog` é aplicado pelo `IaC — Apply` e pelo `IaC — Observability`
 
-**Status:** aceita, exceto na checagem do cluster, superada pela [0072](0072-monitor-de-queda-total-avisa-pela-falta-de-dados.md) · **Domínio:** CI/CD · IaC · Observabilidade · **Data:** 24/12/2026 · **Fase:** 5 · **Validação:** parcial em 24/12. O merge do [PR #29](https://github.com/fiap-hackathon-dclt/solidarytech-iac/pull/29) disparou as duas esteiras: o `IaC — Observability` criou o monitor, e o `IaC — Apply` chegou ao stage 45 s depois e terminou com `No changes`. Falta: as duas disputando a fila, o destroy e uma troca de conta com o ambiente desligado
+**Status:** aceita, exceto na checagem do cluster, superada pela [0072](0072-monitor-de-queda-total-avisa-pela-falta-de-dados.md) · **Domínio:** CI/CD · IaC · Observabilidade · **Data:** 24/12/2026 · **Fase:** 5 · **Validação:** parcial em 24/12. O merge do [PR #29](https://github.com/fiap-hackathon-dclt/solidarytech-iac/pull/29) disparou as duas esteiras: o `IaC — Observability` criou o monitor, e o `IaC — Apply` chegou ao stage 45 s depois e terminou com `No changes`. O [destroy de 24/12](https://github.com/fiap-hackathon-dclt/solidarytech-iac/actions/runs/51695065977) derrubou o `datadog` primeiro, em 27 s, antes do `addons` e do `infra`. Falta: as duas disputando a fila e uma troca de conta com o ambiente desligado
 
 > Concilia a O6d da [0044](0044-conta-do-datadog-trocavel.md) com a D1 da [0065](0065-stage-datadog-e-monitor-de-queda-total.md), que diziam coisas diferentes.
 

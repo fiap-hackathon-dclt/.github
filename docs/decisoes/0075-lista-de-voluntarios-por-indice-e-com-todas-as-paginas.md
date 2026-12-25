@@ -36,6 +36,8 @@ O próprio código do enunciado avisa, num comentário para os alunos, que a pro
 ## O que esta decisão não resolve
 
 - A resposta traz a lista inteira de uma vez, sem paginação para quem chama, como no `GET /donations` ([desafio 0032](../desafios/0032-get-donations-sem-paginacao.md))
+
+  > 25/12/2026 — o `GET /donations` ganhou páginas na [0077](0077-get-donations-paginado-por-marcador.md). A lista de voluntários continua inteira
 - O serviço continua aceitando cadastro repetido, ONG inexistente e e-mail inválido, e não tem rota para sair da lista
 - O módulo `dynamodb` na `v1.3.0` declara o índice com `hash_key`, que o provider AWS 6.74 marca como obsoleto em favor do `key_schema`. O plan mostra o aviso, e a troca depende de uma versão nova do módulo
 

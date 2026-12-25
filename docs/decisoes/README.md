@@ -252,6 +252,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0049](0049-analytics-service-sqs-metricas-e-causas.md) | Sem a lista de causas, o `analytics-service` não sobe: o erro aparece no deploy, e não numa métrica errada | aceita |
 | [0063](0063-health-check-pelo-blackbox-numa-rota-de-dependencias.md) | O `donation-service` ganha uma rota que testa o banco, só para a sonda; o `/health` raso continua na liveness, na readiness e no ALB | aceita |
 | [0075](0075-lista-de-voluntarios-por-indice-e-com-todas-as-paginas.md) | A lista de voluntários de uma ONG vem completa: `Query` num índice, lendo todas as páginas | aceita |
+| [0077](0077-get-donations-paginado-por-marcador.md) | O `GET /donations` devolve 50 doações por vez e aponta a próxima página no cabeçalho `Link`; marcador inválido responde 400 | aceita |
 
 ### SRE
 
@@ -268,6 +269,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0072](0072-monitor-de-queda-total-avisa-pela-falta-de-dados.md) | A queda total vira aviso pela falta de dados, sem alarme falso quando o ambiente sobe | aceita |
 | [0073](0073-golden-signals-no-datadog.md) | Latência, tráfego, erros e saturação viram monitores para os 4 serviços e a fila das doações, em três etapas | aceita |
 | [0074](0074-doze-monitores-por-servico-e-pelo-caminho-da-doacao.md) | Doze monitores: p95 e erro por serviço, mais 4 no caminho da fila, onde uma doação se perde com o SLO em 100% | aceita |
+| [0077](0077-get-donations-paginado-por-marcador.md) | A degradação que o SLO mostrou é corrigida no código; o GET continua no SLI | aceita |
 | [0068](0068-pod-espera-o-alb-antes-de-encerrar.md) | Um deploy deixa de derrubar doações: o pod antigo atende por mais 15 s enquanto o ALB para de usá-lo | aceita |
 
 ---
@@ -354,6 +356,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0074](0074-doze-monitores-por-servico-e-pelo-caminho-da-doacao.md) | Doze monitores: os quatro serviços e o caminho da doação pela fila | 24/12 |
 | [0075](0075-lista-de-voluntarios-por-indice-e-com-todas-as-paginas.md) | A lista de voluntários usa um índice por ONG e lê todas as páginas | 24/12 |
 | [0076](0076-so-o-cadastro-de-voluntarios-e-publicado.md) | Só o cadastro de voluntários é publicado, e o k6 passa a usá-lo | 24/12 |
+| [0077](0077-get-donations-paginado-por-marcador.md) | O `GET /donations` devolve páginas de 50, por marcador | 25/12 |
 
 ---
 

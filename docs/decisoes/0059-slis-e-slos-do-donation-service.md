@@ -28,7 +28,7 @@ A disponibilidade foi de 100%. O p95 do GET subiu de 22 para 48 ms em 5 h, porqu
 
 | # | Decisão |
 |---|---|
-| **L1** | **Dois SLIs contados por requisição, no `/donations` (POST e GET):** disponibilidade = requisições sem 5xx ÷ total; latência = requisições em até 100 ms ÷ total. Um 4xx não gasta budget. O GET sem paginação fica dentro de propósito, porque a degradação dele é o que o SLO precisa mostrar |
+| **L1** | **Dois SLIs contados por requisição, no `/donations` (POST e GET):** disponibilidade = requisições sem 5xx ÷ total; latência = requisições em até 100 ms ÷ total. Um 4xx não gasta budget. O GET sem paginação fica dentro de propósito, porque a degradação dele é o que o SLO precisa mostrar. *Em 25/12, depois de aparecer no SLO, ela foi corrigida ([0077](0077-get-donations-paginado-por-marcador.md))* |
 | **L2** | **As metas: 99,9% de disponibilidade e 99% das requisições em até 100 ms** |
 | **L3** | **Janela de 30 dias corridos, calculada no Thanos Query.** Com o ambiente no ar ~10 h por dia, são ~300 h de operação. As horas desligadas não entram na conta, nem a favor nem contra |
 | **L4** | **O SLO é código no gitops:** regras ([0061](0061-regras-de-gravacao-a-mao-e-30-dias-pela-razao-das-somas.md)), alertas ([0062](0062-sete-alertas-do-slo-no-grafana.md)) e dashboard ([0066](0066-dashboard-sre-com-cinco-paineis-por-slo.md)). A definição formal, o SLA e o MTTR ficam no relatório, como manda a [0004](0004-documentos-de-entrega-no-relatorio.md), e o relatório repete estes números |
