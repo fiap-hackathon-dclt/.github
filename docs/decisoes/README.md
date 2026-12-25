@@ -277,6 +277,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0079](0079-janela-maior-com-pouco-trafego-e-carencia-na-subida.md) | Um request sozinho nunca dispara um alerta: janela maior onde há pouco tráfego, em vez de 12 monitores a mais | aceita |
 | [0080](0080-cada-alerta-tem-um-papel-chamar-ou-informar.md) | Só chamam o crítico do Datadog, a queda total e a sonda; o SLO vira notificação. Com o banco do `donation-service` fora, disparam 5 e chamam 2 | aceita |
 | [0081](0081-sem-dado-contagem-vale-zero-e-latencia-fica-cinza.md) | Latência sem tráfego não finge que está tudo bem, e a conta da fila desconta o que falhou, para uma falha só não disparar dois monitores | aceita |
+| [0082](0082-falha-provocada-depois-do-ciclo-de-itsm.md) | Derrubar o `donation-service` por 8 min gastaria quase 5 vezes o budget do mês, e ainda não há quem chamar; três falhas sem custo de budget ficam prontas para depois | aceita |
 | [0077](0077-get-donations-paginado-por-marcador.md) | A degradação que o SLO mostrou é corrigida no código; o GET continua no SLI | aceita |
 | [0068](0068-pod-espera-o-alb-antes-de-encerrar.md) | Um deploy deixa de derrubar doações: o pod antigo atende por mais 15 s enquanto o ALB para de usá-lo | aceita |
 
@@ -369,6 +370,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0079](0079-janela-maior-com-pouco-trafego-e-carencia-na-subida.md) | Janela de 10 minutos onde há pouco tráfego, e carência de 5 minutos na subida | 25/12 |
 | [0080](0080-cada-alerta-tem-um-papel-chamar-ou-informar.md) | Cada alerta tem um papel: chamar alguém na hora ou só informar | 25/12 |
 | [0081](0081-sem-dado-contagem-vale-zero-e-latencia-fica-cinza.md) | Sem dado, a contagem vale zero e a latência fica cinza | 25/12 |
+| [0082](0082-falha-provocada-depois-do-ciclo-de-itsm.md) | A falha provocada fica para depois do ciclo de ITSM | 25/12 |
 
 ---
 
