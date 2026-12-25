@@ -1,0 +1,46 @@
+# 0046 — O nome da API já existia, e o cluster continuou ouvindo que não
+
+**Onde:** `solidarytech-iac` (`foundation`) e `solidarytech-gitops` (`slo`) · **Data:** 25/12/2026 · **Fase:** 5
+
+## Sintoma
+
+Na subida do ambiente, a sonda do `donation-service` falha em dois momentos. O segundo vem depois de ela já ter funcionado, por 4 min 30 s num dia e por 8 min 30 s no outro. Horários de Brasília:
+
+| Dia | Nome criado no Route 53 | Primeira queda | Segunda queda | Disparos do alerta |
+|---|---|---|---|---|
+| 24/12 | 08:29:23 | 08:28:30 a 08:31:30 | 08:36:30 a 08:41:00 | 2 |
+| 25/12 | 09:37:53 | 09:36:00 a 09:39:30 | 09:48:30 a 09:49:30 | 1 |
+
+Nos três disparos, o serviço não tinha nenhum defeito. Pela tabela da [ADR 0084](../decisoes/0084-severidade-por-impacto-e-urgencia.md), cada um seria um SEV1 e chamaria alguém à toa.
+
+## Investigação
+
+1. **Onde a sonda parou.** Nas 28 leituras com falha, o nome não resolveu (`probe_ip_protocol` em 0), e ela nem tentou abrir a conexão. O ALB, o certificado e o serviço ficaram de fora
+2. **Um engano no caminho.** No começo, o DNS foi descartado, porque o tempo da consulta vinha preenchido, de 3 a 38 ms. Essa métrica diz quanto a consulta demorou, e não se ela deu certo
+3. **Quem perguntou primeiro.** Foi o tráfego sintético, que sobe antes de o nome existir. Em 25/12, o log dele traz `lookup api.solidarytech.vitaolabs.com.br: no such host` desde as 09:34:28
+4. **Quanto tempo a resposta dura.** Somando 15 min à primeira pergunta, chega-se ao fim da segunda queda, nos dois dias:
+
+| Dia | Primeira pergunta | Mais 15 min | Última falha | Primeiro acerto |
+|---|---|---|---|---|
+| 24/12 | 08:26:04, início do contêiner | 08:41:04 | 08:41:00 | 08:41:30 |
+| 25/12 | 09:34:28, pelo log | 09:49:28 | 09:49:30 | 09:50:00 |
+
+Em 20/12, a sonda foi instalada 2 h depois da subida, e as 906 leituras do dia deram certo.
+
+## Causa
+
+O destroy da noite apaga o nome da API, e a subida da manhã o cria de novo. O tráfego sintético começa a chamar uns 3 min antes disso, e o DNS responde "não existe".
+
+**O DNS também guarda o "não existe", e criar o nome não apaga essa resposta.** No Route 53, ela dura [o menor dos dois tempos do registro SOA](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/SOA-NSrecords.html) da zona. A nossa usa o padrão: 900 s, ou 15 min. O CoreDNS do cluster guarda por até 30 s. Quem lembra por 15 min é o DNS da AWS, que ele consulta.
+
+Falta provar por que a sonda funciona entre as duas quedas. A suspeita é que o DNS da AWS tenha vários servidores, cada um com a própria memória, e que a consulta caia ora num, ora noutro.
+
+## Solução
+
+**Em aberto.** É a próxima decisão da frente de ITSM, a do alarme falso. Até lá ninguém é chamado, porque os alertas ainda não têm destino.
+
+**Lição:** no DNS, perguntar cedo demais tem custo. O "não existe" pode continuar valendo por até 15 min depois que o nome já está no ar.
+
+## Como verificar
+
+Na subida seguinte à correção, a sonda do caminho não dispara, e o nome resolve de dentro do cluster logo depois de ser criado.

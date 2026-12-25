@@ -67,6 +67,8 @@ Os de ticket usam 1 e 3 dias. Os números partem de um mês de 720 h de tráfego
 
   > 24/12/2026 — medido: a sonda disparou duas vezes na subida, por 1 min e por 3 min, e voltou sozinha. Nas duas, o nome da API não resolvia. Na segunda, o registro já existia no Route 53 havia 7 min. A suspeita é uma resposta negativa guardada em cache de DNS, ainda não provada
 
+  > 25/12/2026 — confirmada em duas subidas: o tráfego sintético pergunta pelo nome antes de ele existir, e o "não existe" fica guardado por 15 min ([desafio 0046](../desafios/0046-dns-guarda-o-nao-existe.md)). O que fazer ainda será decidido
+
 ## Onde aprofundar
 
 - [*Alerting on SLOs*](https://sre.google/workbook/alerting-on-slos/), do SRE Workbook: a derivação dos 14,4× e 6× e a tabela de janelas.
