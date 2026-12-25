@@ -51,6 +51,8 @@ No ToggleMaster, os alertas eram monitores do Datadog em Terraform ([0023 de lá
 - **A correlação entre ferramentas:** um mesmo incidente pode disparar a sonda no Grafana e um monitor de APM no Datadog
 
   > 25/12/2026 — respondido em parte pela [0080](0080-cada-alerta-tem-um-papel-chamar-ou-informar.md): cada alerta chama ou só informa. Os dois deste exemplo continuam chamando, e juntá-los num incidente fica para a frente de ITSM.
+  >
+  > 25/12/2026 — respondido pela [0085](0085-um-incidente-por-falha.md): cada alerta olha só o seu trecho. Com o banco fora, toca o do Datadog, e a sonda espera 15 min.
 
 ## Onde aprofundar
 

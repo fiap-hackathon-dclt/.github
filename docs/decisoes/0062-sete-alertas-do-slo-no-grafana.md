@@ -1,11 +1,15 @@
 # 0062 — Sete alertas no Grafana: burn rate, consumo do budget e sonda
 
-**Status:** aceita · **Domínio:** SRE · Observabilidade · **Data:** 18/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 20/12, os 7 alertas carregaram no Grafana do cluster e fizeram 21 avaliações sem falha, todos em "normal". Com dados simulados, num Grafana da mesma versão, cada um disparou e parou quando devia. Em 24/12, dois dispararam no cluster: o da sonda, na subida do ambiente, e o do budget de latência, ao passar de 50%. Falta ver um de burn rate no cluster
+**Status:** aceita, exceto no tempo da sonda, superada pela [0085](0085-um-incidente-por-falha.md) · **Domínio:** SRE · Observabilidade · **Data:** 18/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 20/12, os 7 alertas carregaram no Grafana do cluster e fizeram 21 avaliações sem falha, todos em "normal". Com dados simulados, num Grafana da mesma versão, cada um disparou e parou quando devia. Em 24/12, dois dispararam no cluster: o da sonda, na subida do ambiente, e o do budget de latência, ao passar de 50%. Falta ver um de burn rate no cluster
 
 > **20/12/2026 — completada na etapa do código, com a aprovação do usuário.** Nenhum limiar mudou. Dois comportamentos foram definidos:
 >
 > - **O consumo do budget (A3) só vale a partir de 10 mil requisições gravadas**, cerca de 14 h de tráfego. No primeiro dia das regras, 2 requisições lentas já marcavam 16% do budget de latência, e um único erro marcaria 80% do de disponibilidade.
 > - **Falta de dado:** a sonda dispara, porque sonda parada é ficar no escuro. Os outros seis não disparam, porque o ambiente nasce vazio toda manhã. O risco de um alerta de SLO ficar mudo por falta de dado é coberto pelo monitor de ausência da [0065](0065-stage-datadog-e-monitor-de-queda-total.md).
+
+> **25/12/2026, superada em parte pela [0085](0085-um-incidente-por-falha.md).**
+> - **O que caiu:** a sonda disparar com 2 min de falha (A4). Ela passa a esperar 15, e os 2 min ficam com uma sonda nova, que testa só o caminho até a aplicação. São oito alertas, e não sete.
+> - **O que continua valendo:** os 4 de burn rate, os 2 de consumo do budget, os limiares deles e a regra da falta de dado.
 
 ## Contexto
 

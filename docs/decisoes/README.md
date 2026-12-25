@@ -168,7 +168,8 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | # | Decisão | Status |
 |---|---|---|
 | [0083](0083-pagerduty-chama-e-slack-recebe-tudo.md) | O PagerDuty recebe só o que chama e guarda os horários do incidente, de onde sai o MTTR; o Slack recebe tudo e, depois, o diagnóstico do AIOps | aceita |
-| [0084](0084-severidade-por-impacto-e-urgencia.md) | Cada uma das 32 situações de alerta tem nível, prazo e o que vem depois: 3 são SEV1, 5 SEV2, 8 SEV3 e 16 SEV4 | aceita |
+| [0084](0084-severidade-por-impacto-e-urgencia.md) | Cada uma das 32 situações de alerta tem nível, prazo e o que vem depois: 3 são SEV1, 5 SEV2, 8 SEV3 e 16 SEV4 | aceita, exceto em quando o E3 toca |
+| [0085](0085-um-incidente-por-falha.md) | O telefone toca uma vez por falha: o alerta filho fica só no Slack se o pai já falhou, e o que escapar se junta à mão no PagerDuty | aceita |
 
 ### Observabilidade
 
@@ -197,7 +198,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0059](0059-slis-e-slos-do-donation-service.md) | Os SLIs vêm do mesmo histograma HTTP do OTel, contados por requisição; um 502 gerado pelo ALB fica fora deles | aceita |
 | [0060](0060-o-alerta-nasce-onde-o-dado-mora.md) | As duas pilhas com papéis separados: o Prometheus mede o acordo, o Datadog detecta e responde; o alerta nasce onde o dado mora | aceita |
 | [0061](0061-regras-de-gravacao-a-mao-e-30-dias-pela-razao-das-somas.md) | A conta do SLI vive numa série gravada só; nenhuma janela de 1 dia ou mais roda no Prometheus, que só guarda o dia | aceita |
-| [0062](0062-sete-alertas-do-slo-no-grafana.md) | Os alertas de SLO no Grafana, pelo Thanos Query, que já deduplica as réplicas e tem o mês; sem Alertmanager | aceita |
+| [0062](0062-sete-alertas-do-slo-no-grafana.md) | Os alertas de SLO no Grafana, pelo Thanos Query, que já deduplica as réplicas e tem o mês; sem Alertmanager | aceita, exceto no tempo da sonda |
 | [0063](0063-health-check-pelo-blackbox-numa-rota-de-dependencias.md) | A sonda sai pelo NAT e volta pela URL pública; a rota dela fica fora da telemetria do SLI | aceita |
 | [0065](0065-stage-datadog-e-monitor-de-queda-total.md) | O sinal de vida do cluster é a `otel.datadog_exporter.metrics.running`, que o exporter já manda: a ausência dela é a queda total | aceita, exceto em de onde o Terraform lê as keys |
 | [0070](0070-stage-datadog-no-apply-e-no-observability.md) | Os monitores nascem com o ambiente; a conta do Datadog é trocada com ele desligado | aceita, exceto na checagem do cluster |
@@ -208,8 +209,9 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0076](0076-so-o-cadastro-de-voluntarios-e-publicado.md) | O k6 passa a cadastrar voluntários em 10% das chamadas, e o `volunteer-service` ganha tráfego para medir | aceita |
 | [0078](0078-limiares-dos-doze-monitores.md) | Os 12 monitores olham 5 minutos e têm dois degraus, aviso e crítico, com os mesmos valores nos 4 serviços | aceita, exceto na janela de dois serviços |
 | [0079](0079-janela-maior-com-pouco-trafego-e-carencia-na-subida.md) | Os dois serviços com menos tráfego usam janela de 10 minutos, e um serviço que acabou de subir tem 5 minutos de carência | aceita |
-| [0080](0080-cada-alerta-tem-um-papel-chamar-ou-informar.md) | No Datadog, o papel é o nível do monitor: crítico chama, aviso informa. No Grafana, é um rótulo em cada alerta | aceita, exceto no papel de 9 situações |
+| [0080](0080-cada-alerta-tem-um-papel-chamar-ou-informar.md) | No Datadog, o papel é o nível do monitor: crítico chama, aviso informa. No Grafana, é um rótulo em cada alerta | aceita, exceto no papel de 10 situações |
 | [0081](0081-sem-dado-contagem-vale-zero-e-latencia-fica-cinza.md) | Um nome de métrica errado aparece em cinza na latência, em vez de deixar tudo verde para sempre; os nomes foram testados na versão do Collector do cluster | aceita |
+| [0085](0085-um-incidente-por-falha.md) | Um monitor composto do Datadog confere se o `ngo-service` deu erro antes de tocar pelas falhas na fila; entre Datadog e Grafana, cada alerta olha só o seu trecho | aceita |
 
 ### Segurança
 
@@ -272,7 +274,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0059](0059-slis-e-slos-do-donation-service.md) | Disponibilidade de 99,9% e 99% das requisições em até 100 ms, em 30 dias (~300 h de operação), com o GET sem paginação dentro de propósito | aceita |
 | [0060](0060-o-alerta-nasce-onde-o-dado-mora.md) | SLO, budget e sonda alertam no Grafana; APM, Watchdog e queda total, no Datadog; o destino comum fica para a frente de ITSM | aceita |
 | [0061](0061-regras-de-gravacao-a-mao-e-30-dias-pela-razao-das-somas.md) | 11 regras de gravação à mão, sem o Sloth; os 30 dias pela razão das somas, para os picos pesarem o que pesam | aceita |
-| [0062](0062-sete-alertas-do-slo-no-grafana.md) | Burn rate rápido e lento pelo Workbook (com a ressalva das ~300 h), aviso com 50% do budget e sonda em 2 min | aceita |
+| [0062](0062-sete-alertas-do-slo-no-grafana.md) | Burn rate rápido e lento pelo Workbook (com a ressalva das ~300 h), aviso com 50% do budget e sonda em 2 min | aceita, exceto no tempo da sonda |
 | [0063](0063-health-check-pelo-blackbox-numa-rota-de-dependencias.md) | Health check pelo Blackbox numa rota de dependências: distingue "serviço fora" de "banco fora", sem depender do tráfego | aceita |
 | [0064](0064-sem-status-page.md) | Sem status page: ela comunica, não detecta, e as opções esbarram na allowlist ou trazem uma ferramenta a mais | aceita |
 | [0065](0065-stage-datadog-e-monitor-de-queda-total.md) | A queda total do cluster é detectada por ausência, no Datadog, por um monitor que cai antes do ambiente no destroy | aceita, exceto em de onde o Terraform lê as keys |
@@ -282,10 +284,11 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0074](0074-doze-monitores-por-servico-e-pelo-caminho-da-doacao.md) | Doze monitores: p95 e erro por serviço, mais 4 no caminho da fila, onde uma doação se perde com o SLO em 100% | aceita |
 | [0078](0078-limiares-dos-doze-monitores.md) | Erro em 5% e 10%, p95 em 250 e 500 ms: o Datadog é para agir na hora, e o SLO, para analisar e melhorar | aceita, exceto na janela de dois serviços |
 | [0079](0079-janela-maior-com-pouco-trafego-e-carencia-na-subida.md) | Um request sozinho nunca dispara um alerta: janela maior onde há pouco tráfego, em vez de 12 monitores a mais | aceita |
-| [0080](0080-cada-alerta-tem-um-papel-chamar-ou-informar.md) | Só chamam o crítico do Datadog, a queda total e a sonda; o SLO vira notificação. Com o banco do `donation-service` fora, disparam 5 e chamam 2 | aceita, exceto no papel de 9 situações |
+| [0080](0080-cada-alerta-tem-um-papel-chamar-ou-informar.md) | Só chamam o crítico do Datadog, a queda total e a sonda; o SLO vira notificação. Com o banco do `donation-service` fora, disparam 5 e chamam 2 | aceita, exceto no papel de 10 situações |
 | [0081](0081-sem-dado-contagem-vale-zero-e-latencia-fica-cinza.md) | Latência sem tráfego não finge que está tudo bem, e a conta da fila desconta o que falhou, para uma falha só não disparar dois monitores | aceita |
 | [0082](0082-falha-provocada-depois-do-ciclo-de-itsm.md) | Derrubar o `donation-service` por 8 min gastaria quase 5 vezes o budget do mês, e ainda não há quem chamar; três falhas sem custo de budget ficam prontas para depois | aceita |
-| [0084](0084-severidade-por-impacto-e-urgencia.md) | O prazo do SEV1 sai do error budget: 18 min de queda total por mês, menos 3 até o alerta disparar | aceita |
+| [0084](0084-severidade-por-impacto-e-urgencia.md) | O prazo do SEV1 sai do error budget: 18 min de queda total por mês, menos 3 até o alerta disparar | aceita, exceto em quando o E3 toca |
+| [0085](0085-um-incidente-por-falha.md) | A sonda vira duas: a do caminho toca em 2 min, e a completa espera 15, como seguro para quando o Datadog não avisar | aceita |
 | [0077](0077-get-donations-paginado-por-marcador.md) | A degradação que o SLO mostrou é corrigida no código; o GET continua no SLI | aceita |
 | [0068](0068-pod-espera-o-alb-antes-de-encerrar.md) | Um deploy deixa de derrubar doações: o pod antigo atende por mais 15 s enquanto o ALB para de usá-lo | aceita |
 
@@ -381,6 +384,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0082](0082-falha-provocada-depois-do-ciclo-de-itsm.md) | A falha provocada fica para depois do ciclo de ITSM | 25/12 |
 | [0083](0083-pagerduty-chama-e-slack-recebe-tudo.md) | O PagerDuty chama e guarda o incidente, e o Slack recebe tudo | 25/12 |
 | [0084](0084-severidade-por-impacto-e-urgencia.md) | Quatro níveis de severidade, pelo impacto e pela urgência | 25/12 |
+| [0085](0085-um-incidente-por-falha.md) | Um incidente por falha: antes de tocar, o alerta filho confere o pai | 25/12 |
 
 ---
 

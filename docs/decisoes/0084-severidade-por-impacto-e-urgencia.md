@@ -1,8 +1,12 @@
 # 0084 — Quatro níveis de severidade, pelo impacto e pela urgência
 
-**Status:** aceita · **Domínio:** ITSM · SRE · **Data:** 25/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita, exceto em quando o E3 toca, superada pela [0085](0085-um-incidente-por-falha.md) · **Domínio:** ITSM · SRE · **Data:** 25/12/2026 · **Fase:** 5 · **Validação:** não validada
 
 > Responde a severidade, em aberto desde a [0060](0060-o-alerta-nasce-onde-o-dado-mora.md). Muda em parte a [0080](0080-cada-alerta-tem-um-papel-chamar-ou-informar.md): nem todo crítico toca de madrugada, e nem todo aviso só informa.
+
+> **25/12/2026, superada em parte pela [0085](0085-um-incidente-por-falha.md).**
+> - **O que caiu:** as falhas no processamento (E3) tocarem sempre que ficam críticas. Elas só tocam se o `ngo-service` não deu erro, por um monitor que herda o SEV2.
+> - **O que continua valendo:** a matriz, os prazos e o nível de cada alerta. A sonda vira duas, as duas SEV1, e as situações passam de 32 a 33.
 
 ## Contexto
 

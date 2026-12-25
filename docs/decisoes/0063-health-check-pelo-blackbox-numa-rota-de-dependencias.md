@@ -2,6 +2,8 @@
 
 **Status:** aceita · **Domínio:** SRE · Observabilidade · Serviços · GitOps · **Data:** 18/12/2026 · **Fase:** 5 · **Validação:** validada em 24/12. Em 20/12, a sonda chamou `/donations/health` pela URL pública e registrou `probe_success = 1` nas duas réplicas do Prometheus, sem entrar no SLI. Com um PostgreSQL congelado e depois desligado, no Docker, a rota respondeu 503 em 2,2 s. Em 24/12, o alerta disparou no cluster enquanto o nome da API não resolvia, e parou sozinho quando ela voltou a responder
 
+> **25/12/2026 — completada pela [0085](0085-um-incidente-por-falha.md).** Uma segunda sonda chama a mesma rota e aceita o 503 da aplicação: testa só o caminho até ela. A sonda desta decisão continua testando também o banco.
+
 ## Contexto
 
 O usuário descartou o alerta de "sem tráfego", que deduziria a queda a partir do k6, e pediu um health check que chame os endpoints.

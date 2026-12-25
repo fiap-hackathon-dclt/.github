@@ -49,6 +49,9 @@ A conta do PagerDuty é a mesma do ToggleMaster, no plano gratuito.
   > 25/12/2026 — respondido pela [0084](0084-severidade-por-impacto-e-urgencia.md): o PagerDuty recebe 16 situações, das quais 8 tocam e 8 avisam uma vez.
 
 - **Os dois chamados da mesma queda.** Sem agrupamento no plano gratuito, o Datadog e a sonda abrem dois incidentes
+
+  > 25/12/2026 — respondido pela [0085](0085-um-incidente-por-falha.md): o corte vem antes do PagerDuty. O alerta filho não toca se o pai já falhou, e o que escapar se junta à mão.
+
 - **Onde o PagerDuty mora no Terraform.** No ToggleMaster, ele caía toda noite com o ambiente. Só que os incidentes de um serviço apagado [somem do relatório de atividade](https://docs.pagerduty.com/incident-management/analytics/insights/incident-activity). Falta conferir se a API ainda os devolve. Se não, o MTTR iria junto
 - **Como o Datadog chega ao Slack.** A integração nativa pede uma autorização à mão em cada conta nova, e a 0044 não deixa nada à mão no Datadog
 

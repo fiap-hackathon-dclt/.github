@@ -48,7 +48,7 @@ O dado para vigiar isso já existe nos traces: o span de envio e o de processame
   > 25/12/2026 — respondido pela [0078](0078-limiares-dos-doze-monitores.md).
 - Como evitar vários alertas para a mesma falha. Com o banco do `donation-service` fora, por exemplo, disparam a sonda, o SLO e a taxa de 5xx dele
 
-  > 25/12/2026 — respondido pela [0080](0080-cada-alerta-tem-um-papel-chamar-ou-informar.md): cada alerta chama ou só informa. Neste exemplo, disparam 5 e chamam 2.
+  > 25/12/2026 — respondido pela [0080](0080-cada-alerta-tem-um-papel-chamar-ou-informar.md): cada alerta chama ou só informa. Neste exemplo, disparam 5 e chamam 2. Com a [0085](0085-um-incidente-por-falha.md), do mesmo dia, chama 1.
 - O tráfego do `volunteer-service`: hoje ninguém o chama, e os 2 monitores dele ficariam sem dado
 
   > 24/12/2026 — respondido pela [0076](0076-so-o-cadastro-de-voluntarios-e-publicado.md): o cadastro foi publicado, e o k6 passou a usá-lo. O serviço recebe de 32 a 40 requisições a cada 5 min
