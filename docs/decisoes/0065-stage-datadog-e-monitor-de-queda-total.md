@@ -1,6 +1,6 @@
 # 0065 — Stage `datadog` no IaC e o monitor de queda total do cluster
 
-**Status:** aceita, exceto em de onde o Terraform lê as keys, superada pela [0069](0069-terraform-do-datadog-le-as-keys-da-aws.md) · **Domínio:** IaC · CI/CD · Observabilidade · SRE · **Data:** 18/12/2026 · **Fase:** 5 · **Validação:** parcial em 24/12. O [PR #29](https://github.com/fiap-hackathon-dclt/solidarytech-iac/pull/29) criou o stage, com o plan na matriz e o job depois do `addons`, e o merge criou o monitor no Datadog. No mesmo dia, num teste que parou o envio de propósito, o monitor avisou 10 min 12 s depois ([0072](0072-monitor-de-queda-total-avisa-pela-falta-de-dados.md)). O [destroy de 24/12](https://github.com/fiap-hackathon-dclt/solidarytech-iac/actions/runs/51695065977) seguiu a ordem: `datadog` (27 s), `addons` e `infra`. Falta: o monitor quieto numa subida
+**Status:** aceita, exceto em de onde o Terraform lê as keys, superada pela [0069](0069-terraform-do-datadog-le-as-keys-da-aws.md) · **Domínio:** IaC · CI/CD · Observabilidade · SRE · **Data:** 18/12/2026 · **Fase:** 5 · **Validação:** validada em 25/12. O [PR #29](https://github.com/fiap-hackathon-dclt/solidarytech-iac/pull/29) criou o stage, com o plan na matriz e o job depois do `addons`, e o merge criou o monitor no Datadog, em 24/12. No mesmo dia, num teste que parou o envio de propósito, o monitor avisou 10 min 12 s depois ([0072](0072-monitor-de-queda-total-avisa-pela-falta-de-dados.md)). O [destroy de 24/12](https://github.com/fiap-hackathon-dclt/solidarytech-iac/actions/runs/51695065977) seguiu a ordem: `datadog` (27 s), `addons` e `infra`. Na [subida de 25/12](https://github.com/fiap-hackathon-dclt/solidarytech-iac/actions/runs/51784026383), o monitor nasceu 3 min 30 s antes do primeiro dado e ficou quieto
 
 > **24/12/2026, superada em parte pela [0069](0069-terraform-do-datadog-le-as-keys-da-aws.md).**
 > - **O que caiu:** na D3, as keys lidas do environment `production`. O Terraform passa a ler as duas do Secrets Manager.
@@ -54,7 +54,9 @@ O ToggleMaster resolveu o mesmo problema assim:
 
   - o monitor não dispara alarme falso na subida, se nascer antes de o Collector começar a enviar
 
-    > **24/12/2026:** pela documentação do Datadog, não dispara, porque um monitor só avisa sobre falta de dados depois de ter recebido algum ([0072](0072-monitor-de-queda-total-avisa-pela-falta-de-dados.md)). Falta ver acontecer.
+    > **24/12/2026:** pela documentação do Datadog, não dispara, porque um monitor só avisa sobre falta de dados depois de ter recebido algum ([0072](0072-monitor-de-queda-total-avisa-pela-falta-de-dados.md)).
+    >
+    > **25/12/2026:** não disparou. O primeiro dado chegou 3 min 30 s depois de o monitor nascer.
 
 - **O destino da notificação:** frente de ITSM
 
