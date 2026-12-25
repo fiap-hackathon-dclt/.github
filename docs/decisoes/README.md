@@ -202,6 +202,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0078](0078-limiares-dos-doze-monitores.md) | Os 12 monitores olham 5 minutos e têm dois degraus, aviso e crítico, com os mesmos valores nos 4 serviços | aceita, exceto na janela de dois serviços |
 | [0079](0079-janela-maior-com-pouco-trafego-e-carencia-na-subida.md) | Os dois serviços com menos tráfego usam janela de 10 minutos, e um serviço que acabou de subir tem 5 minutos de carência | aceita |
 | [0080](0080-cada-alerta-tem-um-papel-chamar-ou-informar.md) | No Datadog, o papel é o nível do monitor: crítico chama, aviso informa. No Grafana, é um rótulo em cada alerta | aceita |
+| [0081](0081-sem-dado-contagem-vale-zero-e-latencia-fica-cinza.md) | Um nome de métrica errado aparece em cinza na latência, em vez de deixar tudo verde para sempre; os nomes foram testados na versão do Collector do cluster | aceita |
 
 ### Segurança
 
@@ -275,6 +276,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0078](0078-limiares-dos-doze-monitores.md) | Erro em 5% e 10%, p95 em 250 e 500 ms: o Datadog é para agir na hora, e o SLO, para analisar e melhorar | aceita, exceto na janela de dois serviços |
 | [0079](0079-janela-maior-com-pouco-trafego-e-carencia-na-subida.md) | Um request sozinho nunca dispara um alerta: janela maior onde há pouco tráfego, em vez de 12 monitores a mais | aceita |
 | [0080](0080-cada-alerta-tem-um-papel-chamar-ou-informar.md) | Só chamam o crítico do Datadog, a queda total e a sonda; o SLO vira notificação. Com o banco do `donation-service` fora, disparam 5 e chamam 2 | aceita |
+| [0081](0081-sem-dado-contagem-vale-zero-e-latencia-fica-cinza.md) | Latência sem tráfego não finge que está tudo bem, e a conta da fila desconta o que falhou, para uma falha só não disparar dois monitores | aceita |
 | [0077](0077-get-donations-paginado-por-marcador.md) | A degradação que o SLO mostrou é corrigida no código; o GET continua no SLI | aceita |
 | [0068](0068-pod-espera-o-alb-antes-de-encerrar.md) | Um deploy deixa de derrubar doações: o pod antigo atende por mais 15 s enquanto o ALB para de usá-lo | aceita |
 
@@ -366,6 +368,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0078](0078-limiares-dos-doze-monitores.md) | Os limiares dos doze monitores: agir na hora é com o Datadog, analisar é com o SLO | 25/12 |
 | [0079](0079-janela-maior-com-pouco-trafego-e-carencia-na-subida.md) | Janela de 10 minutos onde há pouco tráfego, e carência de 5 minutos na subida | 25/12 |
 | [0080](0080-cada-alerta-tem-um-papel-chamar-ou-informar.md) | Cada alerta tem um papel: chamar alguém na hora ou só informar | 25/12 |
+| [0081](0081-sem-dado-contagem-vale-zero-e-latencia-fica-cinza.md) | Sem dado, a contagem vale zero e a latência fica cinza | 25/12 |
 
 ---
 

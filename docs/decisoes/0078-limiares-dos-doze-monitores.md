@@ -73,6 +73,9 @@ Os tempos de detecção são contas, sem o atraso do Datadog.
   > 25/12/2026 — respondido pela [0080](0080-cada-alerta-tem-um-papel-chamar-ou-informar.md): o crítico chama, e o aviso só informa.
 
 - **A conta do T1 quando uma das séries some,** também aberto desde a 0074. É o caso do `analytics-service` parado, e precisa de um teste
+
+  > 25/12/2026 — respondido em parte pela [0081](0081-sem-dado-contagem-vale-zero-e-latencia-fica-cinza.md): pela documentação, a série que falta vale zero. O teste continua pendente.
+
 - **A meta de 100 ms do SLO.** Ela partiu do que o sistema já fazia ([0059](0059-slis-e-slos-do-donation-service.md)). Com usuários reais, seria combinada com quem cuida do produto
 
 ## Onde aprofundar

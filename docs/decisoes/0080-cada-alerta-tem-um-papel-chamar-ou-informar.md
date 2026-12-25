@@ -68,6 +68,9 @@ Só a última linha aconteceu. As outras saem da leitura das regras e do código
 - **Para onde cada papel vai, e como juntar dois chamados num incidente só:** frente de ITSM. Hoje nenhum alerta toca
 - **A sonda dispara toda manhã na subida,** aberto na [0062](0062-sete-alertas-do-slo-no-grafana.md). Como ela chama, precisa ser tratada antes de ligar as notificações
 - **A conta do T1.** Para a tabela valer, ele precisa descontar os envios que falharam e contar também os processamentos que falharam. Senão, dispara junto com o E2 e com o E3. Fica para o código dos monitores
+
+  > 25/12/2026 — respondido pela [0081](0081-sem-dado-contagem-vale-zero-e-latencia-fica-cinza.md): a conta é publicadas − recusadas pelo SQS − processadas, com ou sem sucesso.
+
 - **A tabela precisa ser conferida com uma falha provocada**
 
 ## Onde aprofundar

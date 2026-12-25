@@ -54,6 +54,8 @@ O dado para vigiar isso já existe nos traces: o span de envio e o de processame
   > 24/12/2026 — respondido pela [0076](0076-so-o-cadastro-de-voluntarios-e-publicado.md): o cadastro foi publicado, e o k6 passou a usá-lo. O serviço recebe de 32 a 40 requisições a cada 5 min
 - A conta do T1 quando uma das séries some. A documentação do Datadog não diz como fica, e esse é justamente o caso do `analytics-service` parado. Precisa de um teste
 
+  > 25/12/2026 — respondido em parte pela [0081](0081-sem-dado-contagem-vale-zero-e-latencia-fica-cinza.md): a página das funções do Datadog diz que, com `as_count()`, o ponto que falta vale zero. O teste continua pendente.
+
 ## Onde aprofundar
 
 - As [métricas de trace](https://docs.datadoghq.com/tracing/metrics/metrics_namespace/) do Datadog e a [avaliação de monitores com `as_count()`](https://docs.datadoghq.com/monitors/guide/as-count-in-monitor-evaluations/).
