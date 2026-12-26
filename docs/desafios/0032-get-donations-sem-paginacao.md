@@ -28,8 +28,10 @@ Cada chamada lê e serializa todas as doações já gravadas.
   | 13h | 2.341 | 26 ms |
   | 15h | 3.434 | 49 ms |
   | 17h | 4.512 | 97 ms |
-  | 19h | 5.596 | 172 ms |
-  | 20h | 6.156 | 202 ms |
+  | 19h | 5.596 | 106 ms |
+  | 20h | 6.156 | 106 ms |
+
+  > **Correção de 26/12:** a primeira versão trazia 172 ms às 19h e 202 ms às 20h, estimados pelo Thanos. O Datadog mediu 106 ms nas duas. Acima de 100 ms, a conta do Thanos sai alta, e o motivo está no [desafio 0048](0048-p95-estimado-por-faixas.md). O que piorou das 19h às 20h foi a parcela acima de 100 ms, de 9,7% para 15,5%, e a mediana, de 54 para 85 ms. O número certo também combina com o desenho da [parte 5 do estudo](#5-o-limite-de-cpu-25-ms-a-cada-100-ms), que dá ~104 ms.
 
   O `POST` ficou entre 5 e 9 ms o dia inteiro. O `GET` consumiu o budget de latência do mês e disparou o aviso de 50% às 19h15 ([0062](../decisoes/0062-sete-alertas-do-slo-no-grafana.md)).
 - **Só o aviso de budget disparou.** Às 21h, o burn rate estava em 4,5 na janela de 1 h e em 2,2 na de 6 h, abaixo dos limiares de 14,4 e 6. É o esperado num vazamento lento.
@@ -121,7 +123,7 @@ Horários de Brasília.
 
 A latência do `GET /donations` no Prometheus (`http_server_request_duration_seconds`, rota `/donations`, método `GET`) comparada ao número de linhas da tabela `donations` ao longo dos dias. As consultas prontas estão na [parte 9 do estudo](#9-refaça-você-mesmo).
 
-Depois da correção, comparar com o mesmo número de doações: com 6.156, o p95 era de 202 ms.
+Depois da correção, comparar com o mesmo número de doações: com 6.156, o p95 era de 106 ms no Datadog. As duas medidas precisam sair da mesma ferramenta.
 
 O alerta de budget não serve de prova: ele soma 30 dias e deve continuar disparado, com as requisições lentas de 24/12 ainda na conta.
 
@@ -281,7 +283,7 @@ As alternativas que chegaram a ser avaliadas para a decisão estão na [ADR 0077
 
 ### 9. Refaça você mesmo
 
-**No Grafana.** Em *Explore*, fonte `Prometheus`, que responde pelo Thanos. Com o horário em 24/12/2026, 20h, as três dão 6.148, 202 ms e 0,58. A diferença para as 6.156 da tabela do começo é de menos de um minuto de doações:
+**No Grafana.** Em *Explore*, fonte `Prometheus`, que responde pelo Thanos. Com o horário em 24/12/2026, 20h, as três dão 6.148, 202 ms e 0,58. O 202 é uma estimativa que sai alta: o medido foi 106 ms, e o [desafio 0048](0048-p95-estimado-por-faixas.md) explica por quê. A diferença para as 6.156 da tabela do começo é de menos de um minuto de doações:
 
 ```promql
 # Doações criadas no dia

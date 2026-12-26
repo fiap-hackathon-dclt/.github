@@ -6,7 +6,7 @@
 
 O `GET /donations` lia a tabela inteira a cada chamada. O defeito era conhecido desde 14/12, pela leitura do código, e ficou no ar de propósito: o SLI de latência inclui a rota para mostrar a degradação ([0059](0059-slis-e-slos-do-donation-service.md), L1).
 
-Em 24/12, ela apareceu. Com 6.156 doações, o p95 da rota chegou a 202 ms, e o aviso de budget disparou às 19h15 ([desafio 0032](../desafios/0032-get-donations-sem-paginacao.md)). O `POST` ficou entre 5 e 9 ms o dia inteiro: doar não ficou mais lento.
+Em 24/12, ela apareceu. Com 6.156 doações, o p95 da rota chegou a 106 ms, e o aviso de budget disparou às 19h15 ([desafio 0032](../desafios/0032-get-donations-sem-paginacao.md)). O `POST` ficou entre 5 e 9 ms o dia inteiro: doar não ficou mais lento.
 
 ## Decisão
 

@@ -61,3 +61,4 @@ Seções: **Sintoma · Investigação · Causa · Solução · Como verificar.**
 | [0045](0045-composto-sem-estado.md) | O monitor composto nasceu sem estado, porque um dos dois nunca mediu nada | `solidarytech-iac` |
 | [0046](0046-dns-guarda-o-nao-existe.md) | O nome da API já existia, e o cluster continuou ouvindo que não | `solidarytech-iac` · `solidarytech-gitops` |
 | [0047](0047-validacao-falha-no-download-dos-modelos.md) | A validação falhou sem nada errado nos arquivos: o download dos modelos do Kubernetes falhou | `solidarytech-gitops` |
+| [0048](0048-p95-estimado-por-faixas.md) | O p95 do Thanos saiu quase o dobro do real, porque entre 100 e 250 ms há uma faixa só | `solidarytech-microservices` · `solidarytech-gitops` |
