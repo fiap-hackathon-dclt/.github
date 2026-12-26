@@ -35,6 +35,9 @@ Aqui o histórico importa: dele saem a hora do aviso e a hora em que alguém ass
 
 - **Um incidente aberto na hora do destroy pode continuar aberto no PagerDuty.** O monitor que o fecharia é apagado com o ambiente
 - **Uma pasta, um state e uma esteira a mais,** no molde da `foundation`
+
+  > 26/12/2026 — **sem esteira a mais.** Essa frase contrariava a [0041](0041-workflow-proprio-para-a-observabilidade.md), que já punha o PagerDuty na esteira de observabilidade, e o usuário notou. A stage segue própria e fora do destroy, e quem a aplica é o `IaC — Observability`. Numa execução só, o PagerDuty cria a chave e o Datadog a recebe, na ordem certa. Uma falha do PagerDuty não segura os monitores: o token recusado vira aviso, e o job do Datadog roda mesmo assim.
+
 - **No fim do projeto, ela sai à parte,** como a `foundation`
 
 ## O que esta decisão não resolve
