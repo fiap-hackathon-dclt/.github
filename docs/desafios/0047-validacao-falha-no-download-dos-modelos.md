@@ -42,4 +42,4 @@ Com dois, ela procurava um `Application` do Argo CD primeiro no endereço do Kub
 
 `gh run view <id> --log-failed | grep "failed downloading schema"`. Se aparecer algo, o problema é o download, e não o arquivo, e basta `gh run rerun <id> --failed`.
 
-No passo **Cache schemas**, `Cache restored` quer dizer que a execução usou os modelos guardados. `Cache not found` só deve aparecer quando o `validate.yml` muda, ou depois de [7 dias sem uso](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching), quando o GitHub apaga o cache. A primeira validação da `main` encheu o cache em 26/12.
+No passo **Cache schemas**, `Cache restored` quer dizer que a execução usou os modelos guardados. `Cache not found` só deve aparecer quando o `validate.yml` muda, ou depois de [7 dias sem uso](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching), quando o GitHub apaga o cache. A primeira validação da `main` encheu o cache em 26/12, e a seguinte, a do [PR #35](https://github.com/fiap-hackathon-dclt/solidarytech-gitops/pull/35), já usou os modelos guardados.

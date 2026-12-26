@@ -1,6 +1,6 @@
 # 0093 — O Datadog chega ao Slack por webhook, e não pela integração nativa
 
-**Status:** aceita · **Domínio:** ITSM · Observabilidade · Segurança · **Data:** 26/12/2026 · **Fase:** 5 · **Validação:** não validada. Falta ver uma mensagem chegar, com o gráfico
+**Status:** aceita · **Domínio:** ITSM · Observabilidade · Segurança · **Data:** 26/12/2026 · **Fase:** 5 · **Validação:** em parte, em 26/12: as mensagens de teste do Datadog e do Grafana chegaram ao canal. Falta ver o gráfico como imagem ([desafio 0049](../desafios/0049-grafico-do-alerta-chega-como-link.md))
 
 > Responde como o Datadog chega ao Slack, em aberto desde a [0083](0083-pagerduty-chama-e-slack-recebe-tudo.md).
 
@@ -21,7 +21,7 @@ Aqui a conta do Datadog é um trial, trocado a cada 14 dias ([0044](0044-conta-d
 ## Por que assim
 
 - **O clique acontece uma vez só,** quando o app é criado no Slack. A troca de conta do Datadog não passa mais por lá
-- **O gráfico não decide mais.** O webhook do Datadog tem a variável [`$SNAPSHOT`](https://docs.datadoghq.com/integrations/webhooks/), com o endereço da imagem, e o Slack [mostra a imagem de um link](https://docs.slack.dev/messaging/unfurling-links-in-messages/) sem configuração. É o que diz a documentação. Em 26/12, o link de um gráfico de 24/12 abriu sem login, e falta ver a mensagem chegar
+- **O gráfico não decide mais.** O webhook do Datadog tem a variável [`$SNAPSHOT`](https://docs.datadoghq.com/integrations/webhooks/), com o endereço da imagem, e o Slack [mostra a imagem de um link](https://docs.slack.dev/messaging/unfurling-links-in-messages/) sem configuração, desde que a mensagem tenha [até cinco links](https://slack.com/help/articles/204399343-Share-links-and-set-preview-preferences). O endereço da imagem abre sem login
 
 ## Alternativas descartadas
 
