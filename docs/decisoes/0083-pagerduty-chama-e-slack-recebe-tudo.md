@@ -62,6 +62,8 @@ A conta do PagerDuty é a mesma do ToggleMaster, no plano gratuito.
 
 - **Como o Datadog chega ao Slack.** A integração nativa pede uma autorização à mão em cada conta nova, e a 0044 não deixa nada à mão no Datadog
 
+  > 26/12/2026 — respondido pela [0093](0093-datadog-chega-ao-slack-por-webhook.md): por webhook, todo no Terraform do lado do Datadog.
+
 ## Onde aprofundar
 
 - O [guia de resposta a incidentes](https://response.pagerduty.com/) do PagerDuty: papéis, severidade, comunicação e post-mortem, aberto e gratuito.

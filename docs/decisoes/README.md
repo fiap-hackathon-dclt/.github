@@ -177,6 +177,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0090](0090-dashboard-de-negocio-no-grafana.md) | A diretoria não recebe aviso de incidente: quem fala com ela é o Incident Manager, e no lugar do aviso há um dashboard de negócio | aceita |
 | [0091](0091-mttr-sai-do-registro-de-cada-incidente.md) | Cada incidente guarda quando começou, avisou, assumiu e voltou; o PagerDuty dá só os dois do meio | aceita |
 | [0092](0092-pagerduty-em-stage-propria-fora-do-destroy.md) | O histórico do PagerDuty sobrevive ao destroy da noite, e só essa stage quebra se o plano gratuito acabar | aceita |
+| [0093](0093-datadog-chega-ao-slack-por-webhook.md) | O Slack recebe os alertas por um app nosso: trocar a conta do Datadog não pede nenhum clique lá | aceita |
 
 ### Observabilidade
 
@@ -222,6 +223,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0088](0088-trafego-sintetico-sobe-para-5-por-segundo.md) | O k6 passa a 5 requisições por segundo, e cada uma das 6 rotas fica acima do mínimo que o Watchdog acompanha | aceita |
 | [0089](0089-ia-do-datadog-vigia-deploys-e-logs.md) | Dois monitores escutam o Watchdog, que em 24/12 achou sozinho uma falha real, e ninguém viu; o monitor de previsão foi testado com os dados daquele dia e descartado | aceita |
 | [0090](0090-dashboard-de-negocio-no-grafana.md) | Quanto foi arrecadado, quantas doações e para qual causa, no Grafana, com a métrica que o `analytics-service` já emitia; nada de erro ou latência nele | aceita |
+| [0093](0093-datadog-chega-ao-slack-por-webhook.md) | Datadog e Grafana mandam para o mesmo webhook do Slack; o gráfico vai como link de imagem | aceita |
 
 ### Segurança
 
@@ -405,6 +407,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0090](0090-dashboard-de-negocio-no-grafana.md) | Dashboard de negócio no Grafana, no lugar de um aviso à diretoria | 26/12 |
 | [0091](0091-mttr-sai-do-registro-de-cada-incidente.md) | O MTTR sai do registro de cada incidente, e não do PagerDuty | 26/12 |
 | [0092](0092-pagerduty-em-stage-propria-fora-do-destroy.md) | O PagerDuty mora numa stage própria, que nunca é destruída | 26/12 |
+| [0093](0093-datadog-chega-ao-slack-por-webhook.md) | O Datadog chega ao Slack por webhook, e não pela integração nativa | 26/12 |
 
 ---
 

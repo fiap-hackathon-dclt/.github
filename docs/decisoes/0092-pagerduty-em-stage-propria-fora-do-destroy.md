@@ -41,7 +41,12 @@ Aqui o histórico importa: dele saem a hora do aviso e a hora em que alguém ass
 
 - **Em quanto tempo o PagerDuty fecha um incidente esquecido.** Se o Terraform não disser nada, são [4 h](https://github.com/PagerDuty/terraform-provider-pagerduty/blob/v3.38.0/pagerduty/resource_pagerduty_service.go#L152-L156). Fica para quando o código for escrito
 - **Como a chave da integração chega ao Datadog e ao Grafana.** No ToggleMaster, as duas pontas ficavam na mesma stage. Aqui a conta do Datadog é trocada a cada 14 dias ([0044](0044-conta-do-datadog-trocavel.md)), e o Grafana mora no cluster
+
+  > 26/12/2026 — a [0040](0040-segredo-digitado-entra-pelo-github.md) já responde: o Terraform cria a integração e guarda a chave na AWS, e o Datadog e o Grafana leem de lá.
+
 - **Como o Datadog chega ao Slack,** também em aberto na 0083
+
+  > 26/12/2026 — respondido pela [0093](0093-datadog-chega-ao-slack-por-webhook.md): por webhook.
 
 ## Onde aprofundar
 
