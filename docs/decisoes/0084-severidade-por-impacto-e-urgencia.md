@@ -1,12 +1,16 @@
 # 0084 — Quatro níveis de severidade, pelo impacto e pela urgência
 
-**Status:** aceita, exceto em quando o E3 toca, superada pela [0085](0085-um-incidente-por-falha.md) · **Domínio:** ITSM · SRE · **Data:** 25/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita, exceto em quando o E3 toca, superada pela [0085](0085-um-incidente-por-falha.md), e em por onde o SEV3 avisa, superada pela [0094](0094-pagerduty-recebe-so-o-que-toca.md) · **Domínio:** ITSM · SRE · **Data:** 25/12/2026 · **Fase:** 5 · **Validação:** não validada
 
 > Responde a severidade, em aberto desde a [0060](0060-o-alerta-nasce-onde-o-dado-mora.md). Muda em parte a [0080](0080-cada-alerta-tem-um-papel-chamar-ou-informar.md): nem todo crítico toca de madrugada, e nem todo aviso só informa.
 
 > **25/12/2026, superada em parte pela [0085](0085-um-incidente-por-falha.md).**
 > - **O que caiu:** as falhas no processamento (E3) tocarem sempre que ficam críticas. Elas só tocam se o `ngo-service` não deu erro, por um monitor que herda o SEV2.
 > - **O que continua valendo:** a matriz, os prazos e o nível de cada alerta. A sonda vira duas, as duas SEV1, e as situações passam de 32 a 33.
+
+> **26/12/2026, superada em parte também pela [0094](0094-pagerduty-recebe-so-o-que-toca.md).**
+> - **O que caiu:** o SEV3 passar pelo PagerDuty (G2 e G4). Ele avisa uma vez, só no Slack.
+> - **O que continua valendo:** o nível de cada alerta, os prazos, e SEV1 e SEV2 tocarem até alguém assumir.
 
 ## Contexto
 
@@ -109,6 +113,9 @@ As siglas são as da [0074](0074-doze-monitores-por-servico-e-pelo-caminho-da-do
 - **A queda do cluster inteiro.** Só a detecção leva 10 min, e os 15 do SEV1 não cabem no budget
 - **O SEV3 no nosso ambiente.** O destroy da noite apaga o banco e a fila, então aqui ele se resolve no mesmo dia. A tabela vale para uma operação 24 horas
 - **Como o nível chega ao PagerDuty.** O monitor do Datadog tem um campo de prioridade, e uma regra do PagerDuty pode ler esse campo. Pela documentação, cabe no plano gratuito, e falta testar. Esse plano tem uma política de escalonamento só, então a ferramenta não separa os 5 dos 15 min
+
+  > 26/12/2026 — respondido pela [0094](0094-pagerduty-recebe-so-o-que-toca.md): o nível vai escrito na mensagem, sem regra no PagerDuty. Só SEV1 e SEV2 abrem incidente, e os dois tocam a cada 5 min.
+
 - **Quem é comunicado em cada nível, e o formato do post-mortem:** frente de ITSM
 
   > 26/12/2026 — a diretoria não recebe aviso: quem fala com ela é o Incident Manager ([0090](0090-dashboard-de-negocio-no-grafana.md)). O formato do post-mortem fica para depois do AIOps ([0032](0032-copiloto-de-troubleshooting-com-ia.md)).

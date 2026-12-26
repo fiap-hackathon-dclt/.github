@@ -34,6 +34,8 @@ O usuário já resolvia isso no monitoramento de infraestrutura, com uma hierarq
 
 As siglas são as da [0074](0074-doze-monitores-por-servico-e-pelo-caminho-da-doacao.md). O composto herda o SEV2 do E3, e as duas sondas são SEV1. O PagerDuty passa a receber 17 situações, das quais 9 tocam.
 
+> 26/12/2026 — pela [0094](0094-pagerduty-recebe-so-o-que-toca.md), ele recebe só as 9 que tocam.
+
 ## Por que assim
 
 - **A hierarquia já existia em dois pontos.** Com o cluster fora, os 12 monitores ficam quietos, e só a queda total toca (P4 da 0080). E a conta das doações pendentes desconta o que é culpa da fila ou do processamento (G3 da [0081](0081-sem-dado-contagem-vale-zero-e-latencia-fica-cinza.md)). Esta decisão leva a mesma regra aos dois casos que faltavam

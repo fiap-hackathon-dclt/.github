@@ -51,6 +51,8 @@ A conta do PagerDuty é a mesma do ToggleMaster, no plano gratuito.
 - **A severidade:** o que acorda alguém e o que espera a manhã
 
   > 25/12/2026 — respondido pela [0084](0084-severidade-por-impacto-e-urgencia.md): o PagerDuty recebe 16 situações, das quais 8 tocam e 8 avisam uma vez.
+  >
+  > 26/12/2026 — pela [0094](0094-pagerduty-recebe-so-o-que-toca.md), ele recebe só as que tocam, que hoje são 9.
 
 - **Os dois chamados da mesma queda.** Sem agrupamento no plano gratuito, o Datadog e a sonda abrem dois incidentes
 

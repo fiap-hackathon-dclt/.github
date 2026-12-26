@@ -169,7 +169,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | # | Decisão | Status |
 |---|---|---|
 | [0083](0083-pagerduty-chama-e-slack-recebe-tudo.md) | O PagerDuty recebe só o que chama e guarda os horários do incidente, de onde sai o MTTR; o Slack recebe tudo e, depois, o diagnóstico do AIOps | aceita, exceto em de onde sai o MTTR |
-| [0084](0084-severidade-por-impacto-e-urgencia.md) | Cada uma das 32 situações de alerta tem nível, prazo e o que vem depois: 3 são SEV1, 5 SEV2, 8 SEV3 e 16 SEV4 | aceita, exceto em quando o E3 toca |
+| [0084](0084-severidade-por-impacto-e-urgencia.md) | Cada uma das 32 situações de alerta tem nível, prazo e o que vem depois: 3 são SEV1, 5 SEV2, 8 SEV3 e 16 SEV4 | aceita, exceto em quando o E3 toca e em por onde o SEV3 avisa |
 | [0085](0085-um-incidente-por-falha.md) | O telefone toca uma vez por falha: o alerta filho fica só no Slack se o pai já falhou, e o que escapar se junta à mão no PagerDuty | aceita |
 | [0086](0086-carencia-na-sonda-e-nao-existe-mais-curto-no-dns.md) | A subida não chama ninguém: 10 min de carência na sonda do caminho, e o "não existe" do DNS dura 1 min em vez de 15 | aceita |
 | [0087](0087-o-mesmo-aviso-uma-vez-por-subida.md) | Os alertas de SLO avisam uma vez por subida, e não a cada 4 h; o que chama não se altera enquanto está disparado | aceita |
@@ -178,6 +178,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0091](0091-mttr-sai-do-registro-de-cada-incidente.md) | Cada incidente guarda quando começou, avisou, assumiu e voltou; o PagerDuty dá só os dois do meio | aceita |
 | [0092](0092-pagerduty-em-stage-propria-fora-do-destroy.md) | O histórico do PagerDuty sobrevive ao destroy da noite, e só essa stage quebra se o plano gratuito acabar | aceita |
 | [0093](0093-datadog-chega-ao-slack-por-webhook.md) | O Slack recebe os alertas por um app nosso: trocar a conta do Datadog não pede nenhum clique lá | aceita |
+| [0094](0094-pagerduty-recebe-so-o-que-toca.md) | Só SEV1 e SEV2 abrem incidente e tocam até 10 vezes; o SEV3 avisa uma vez no Slack, e a mensagem mostra o nível | aceita |
 
 ### Observabilidade
 
@@ -300,7 +301,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0080](0080-cada-alerta-tem-um-papel-chamar-ou-informar.md) | Só chamam o crítico do Datadog, a queda total e a sonda; o SLO vira notificação. Com o banco do `donation-service` fora, disparam 5 e chamam 2 | aceita, exceto no papel de 10 situações |
 | [0081](0081-sem-dado-contagem-vale-zero-e-latencia-fica-cinza.md) | Latência sem tráfego não finge que está tudo bem, e a conta da fila desconta o que falhou, para uma falha só não disparar dois monitores | aceita |
 | [0082](0082-falha-provocada-depois-do-ciclo-de-itsm.md) | Derrubar o `donation-service` por 8 min gastaria quase 5 vezes o budget do mês, e ainda não há quem chamar; três falhas sem custo de budget ficam prontas para depois | aceita |
-| [0084](0084-severidade-por-impacto-e-urgencia.md) | O prazo do SEV1 sai do error budget: 18 min de queda total por mês, menos 3 até o alerta disparar | aceita, exceto em quando o E3 toca |
+| [0084](0084-severidade-por-impacto-e-urgencia.md) | O prazo do SEV1 sai do error budget: 18 min de queda total por mês, menos 3 até o alerta disparar | aceita, exceto em quando o E3 toca e em por onde o SEV3 avisa |
 | [0085](0085-um-incidente-por-falha.md) | A sonda vira duas: a do caminho toca em 2 min, e a completa espera 15, como seguro para quando o Datadog não avisar | aceita |
 | [0088](0088-trafego-sintetico-sobe-para-5-por-segundo.md) | Os dois alertas que contam doações ganham limites novos, tirados do teto de falhas do `analytics-service`, e não da proporção do tráfego | aceita |
 | [0089](0089-ia-do-datadog-vigia-deploys-e-logs.md) | Quem antecipa o incidente é o alerta de budget: em 24/12, avisou com metade gasta, sem nenhum erro no `donation-service`. A prova da IA é uma versão com defeito que não gasta budget | aceita |
@@ -409,6 +410,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0091](0091-mttr-sai-do-registro-de-cada-incidente.md) | O MTTR sai do registro de cada incidente, e não do PagerDuty | 26/12 |
 | [0092](0092-pagerduty-em-stage-propria-fora-do-destroy.md) | O PagerDuty mora numa stage própria, que nunca é destruída | 26/12 |
 | [0093](0093-datadog-chega-ao-slack-por-webhook.md) | O Datadog chega ao Slack por webhook, e não pela integração nativa | 26/12 |
+| [0094](0094-pagerduty-recebe-so-o-que-toca.md) | O PagerDuty recebe só o que toca, e toca a cada 5 minutos | 26/12 |
 
 ---
 

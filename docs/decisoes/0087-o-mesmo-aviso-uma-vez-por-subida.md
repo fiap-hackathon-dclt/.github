@@ -68,6 +68,8 @@ Quantas mensagens esse alerta teria gerado, pelos horários em que o Grafana est
 - **O que acontece com um monitor do Datadog alterado enquanto está disparado.** Não ficou claro na documentação, e não foi testado. Por isso a K2 vale para as duas ferramentas
 - **O incidente que ninguém fecha.** Ele fecha quando o monitor avisa que voltou ao normal, e esse aviso pode não chegar. Sem dado, a latência passa de vermelho a cinza ([0081](0081-sem-dado-contagem-vale-zero-e-latencia-fica-cinza.md)), e o destroy da noite apaga o monitor com o incidente aberto. Em 26/12, ficou para um refino futuro. Se o Terraform não disser nada, o PagerDuty [fecha sozinho depois de 4 h](https://github.com/PagerDuty/terraform-provider-pagerduty/blob/v3.38.0/pagerduty/resource_pagerduty_service.go#L152-L156), pouco para um SEV3, que espera a manhã ([0084](0084-severidade-por-impacto-e-urgencia.md))
 
+  > 26/12/2026 — o SEV3 não abre mais incidente no PagerDuty ([0094](0094-pagerduty-recebe-so-o-que-toca.md)), e as 4 h ficam para SEV1 e SEV2.
+
 ## Onde aprofundar
 
 - O [agrupamento e os intervalos](https://grafana.com/docs/grafana/latest/alerting/fundamentals/notifications/group-alert-notifications/) das notificações do Grafana, com exemplos no relógio.

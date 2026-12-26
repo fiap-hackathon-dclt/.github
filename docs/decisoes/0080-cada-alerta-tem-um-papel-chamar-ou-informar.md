@@ -7,6 +7,7 @@
 > **25/12/2026, superada em parte pela [0084](0084-severidade-por-impacto-e-urgencia.md).**
 > - **O que caiu:** todo crítico chamar na hora (P2) e todo aviso só informar (P3). Com a severidade, 7 críticos avisam uma vez e esperam a manhã, e 2 avisos passam a ir para o PagerDuty: o de erro no `donation-service`, que toca, e o de envio à fila, que não toca.
 > - **O que continua valendo:** a queda total, a sonda e os outros 5 críticos tocam na hora; os 6 alertas de SLO só informam; e falta de dado não dispara nenhum dos 12 (P4). Na tabela das falhas, só muda o `analytics-service` parado, que passa a esperar a manhã.
+> - **26/12/2026:** pela [0094](0094-pagerduty-recebe-so-o-que-toca.md), o aviso de envio à fila volta a ir só para o Slack.
 
 > **25/12/2026, superada em parte também pela [0085](0085-um-incidente-por-falha.md).**
 > - **O que caiu:** as falhas no processamento (E3) chamarem sempre que ficam críticas. Elas só tocam se o `ngo-service` não deu erro. Na tabela das falhas, os dois casos com 2 chamados passam a ter 1.
