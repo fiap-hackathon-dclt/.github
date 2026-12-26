@@ -252,6 +252,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0056](0056-thanos-sem-disco-antes-do-slo.md) | Um chart de terceiro sem assinatura e com um mantenedor só entra com versão fixa, imagem por digest, sha256 registrado e revisão do que ele cria | aceita, exceto no sidecar, na perda no destroy, no disco do Receive e no chart guardado |
 | [0058](0058-chart-do-thanos-baixado-como-os-outros.md) | Riscos aceitos: uma versão regravada do chart do Thanos chegaria ao cluster; sobram a imagem por digest e a revisão do render | aceita |
 | [0069](0069-terraform-do-datadog-le-as-keys-da-aws.md) | A Application key do Datadog segue a regra da 0040: digitada no GitHub, lida da AWS. O Collector não a recebe | aceita |
+| [0093](0093-datadog-chega-ao-slack-por-webhook.md) | O endereço do webhook do Slack entra no state do Terraform, ao contrário das keys do Datadog: quem o tem só publica no canal | aceita |
 | [0071](0071-plan-do-datadog-com-a-permissao-que-ja-existe.md) | Nenhuma permissão nova para a role de plan: ela só lê as keys do Datadog com o ambiente ligado | aceita |
 | [0076](0076-so-o-cadastro-de-voluntarios-e-publicado.md) | O cadastro de voluntários fica público para os IPs liberados; a lista, com nome e e-mail, continua fechada | aceita, exceto na divisão das chamadas |
 

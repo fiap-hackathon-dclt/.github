@@ -1,6 +1,6 @@
 # 0093 — O Datadog chega ao Slack por webhook, e não pela integração nativa
 
-**Status:** aceita · **Domínio:** ITSM · Observabilidade · **Data:** 26/12/2026 · **Fase:** 5 · **Validação:** não validada. Falta ver uma mensagem chegar, com o gráfico
+**Status:** aceita · **Domínio:** ITSM · Observabilidade · Segurança · **Data:** 26/12/2026 · **Fase:** 5 · **Validação:** não validada. Falta ver uma mensagem chegar, com o gráfico
 
 > Responde como o Datadog chega ao Slack, em aberto desde a [0083](0083-pagerduty-chama-e-slack-recebe-tudo.md).
 
@@ -32,20 +32,26 @@ Aqui a conta do Datadog é um trial, trocado a cada 14 dias ([0044](0044-conta-d
 - **O texto da mensagem é nosso.** Datadog e Grafana podem seguir o mesmo molde
 - **A mensagem não tem botões.** Quem assume o incidente faz isso no PagerDuty
 - **O endereço do webhook é um segredo:** quem o tem publica no canal. Ele segue a [0040](0040-segredo-digitado-entra-pelo-github.md), do environment `production` para a AWS, e quem usa lê de lá
+
+  > 26/12/2026 — **o endereço entra no state do Terraform,** ao contrário das keys do Datadog ([0069](0069-terraform-do-datadog-le-as-keys-da-aws.md)). No provider 4.35.0, o recurso do webhook não tem um campo que fique fora do state. O que limita o risco, aceito pelo usuário: o state é cifrado, num bucket fechado; quem tem o endereço só consegue publicar no canal; e trocá-lo é apagar o webhook no Slack e criar outro.
+
 - **Cada webhook publica num canal só,** [escolhido na instalação do app](https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks/)
-- **Se o gráfico não aparecer,** a mensagem leva só o link do monitor
+- **Nem todo alerta do Datadog traz gráfico.** Nos cinco de latência p95 ele nunca vem, porque o Datadog [não gera imagem de percentil](https://docs.datadoghq.com/monitors/notify/#toggle-additional-content). Nesses, a mensagem leva só o link do monitor
+- **15 dos 17 monitores mandam mensagem.** Os dois do alerta composto ([0085](0085-um-incidente-por-falha.md)) ficam de fora: a falha que ele acusa já chega pelo monitor de falhas no processamento
 
 ## O que esta decisão não resolve
 
 - **Se dá para instalar um app no workspace.** Pode depender do admin, e só o usuário consegue ver
 
-  > 26/12/2026 — deu, sem pedir ao admin: o endereço já está no environment `production`.
+  > 26/12/2026 — deu: o app está instalado, e o endereço, no environment `production`.
 
 - **Quantos canais.** Cada um pede o seu webhook
 
   > 26/12/2026 — **um só, por enquanto,** como no ToggleMaster. Escolha do usuário: primeiro tudo funcionando, depois os refinamentos. A outra opção eram dois: um com o que vai para o PagerDuty, outro com o que só informa. Com o banco do `donation-service` fora, chegam 4 alertas e só um pede ação, e os dois canais os separariam. O dia a dia não pede isso: desde 24/12, o Datadog só gerou 2 mensagens. Mudar depois custa mais um webhook e um ajuste no código.
 
 - **O texto da mensagem.** Fica para quando o código for escrito
+
+  > 26/12/2026 — **o mesmo começo nos dois:** `[Triggered]` ou `[Recovered]` e o nome do alerta. Embaixo vem o texto que já existe em cada um: no Datadog, o que aconteceu e por onde começar; no Grafana, o resumo. No Datadog, o título leva ao monitor, e o gráfico vem no fim.
 
 ## Onde aprofundar
 
