@@ -60,6 +60,8 @@ Os nomes e as contagens foram testados num Collector local 0.166.0, a versão do
 - **Um nome errado no envio.** Nenhum monitor de latência usa `trace.Producer`, então o E2 ficaria verde. Hoje o nome está certo: foi visto na conta em 24/12. Fixá-lo no código, com o atributo `operation.name`, funcionou no teste local e fica para avaliar
 - **Se um chamado aberto fecha sozinho** quando a latência passa de vermelho a cinza: frente de ITSM
 
+  > 26/12/2026 — ficou para um refino futuro, com os dois casos descritos na [0087](0087-o-mesmo-aviso-uma-vez-por-subida.md).
+
 ## Onde aprofundar
 
 - A [falta de dados](https://docs.datadoghq.com/monitors/configuration/#no-data) nos monitores e a função [`default_zero()`](https://docs.datadoghq.com/dashboards/functions/interpolation/#default-zero), na documentação do Datadog.

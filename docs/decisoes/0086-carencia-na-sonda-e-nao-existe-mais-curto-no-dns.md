@@ -1,6 +1,6 @@
 # 0086 — A subida não chama ninguém: carência na sonda e um "não existe" mais curto no DNS
 
-**Status:** aceita · **Domínio:** ITSM · SRE · Observabilidade · **Data:** 26/12/2026 · **Fase:** 5 · **Validação:** parcial. A consulta da carência passou nos testes e, repetida sobre as leituras reais de 24, 25 e 26/12, tirou a primeira queda nos três dias. Falta uma subida com as duas mudanças no ar
+**Status:** aceita · **Domínio:** ITSM · SRE · Observabilidade · **Data:** 26/12/2026 · **Fase:** 5 · **Validação:** parcial. A consulta da carência passou nos testes e, repetida sobre as leituras reais de 24, 25 e 26/12, tirou a primeira queda nos três dias. As duas mudanças entraram no ar em 26/12: um "não existe" passou a ser guardado por 60 s, e não 900, e os 8 alertas carregaram, com o da sonda em normal. Falta a primeira subida com elas
 
 > Responde o alarme falso da subida, em aberto na [0062](0062-sete-alertas-do-slo-no-grafana.md), na [0084](0084-severidade-por-impacto-e-urgencia.md) e na [0085](0085-um-incidente-por-falha.md).
 
@@ -67,6 +67,8 @@ Cada opção foi simulada com as leituras reais dos dois dias. A simulação rep
 
 - **O efeito do DNS foi só simulado.** A prova é a primeira subida com as duas mudanças no ar
 - **Os outros dois alarmes falsos:** o alerta que fecha e reabre quando a regra muda ([0080](0080-cada-alerta-tem-um-papel-chamar-ou-informar.md)) e o chamado que passa de vermelho a cinza ([0081](0081-sem-dado-contagem-vale-zero-e-latencia-fica-cinza.md))
+
+  > 26/12/2026 — o primeiro foi respondido pela [0087](0087-o-mesmo-aviso-uma-vez-por-subida.md).
 
 ## Onde aprofundar
 

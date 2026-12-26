@@ -82,12 +82,17 @@ Só a última linha aconteceu. As outras saem da leitura das regras e do código
   > 25/12/2026 — respondido pela [0085](0085-um-incidente-por-falha.md): em vez de juntar, só um toca. O alerta filho confere o pai antes.
 
 - **A sonda dispara toda manhã na subida,** aberto na [0062](0062-sete-alertas-do-slo-no-grafana.md). Como ela chama, precisa ser tratada antes de ligar as notificações
+
+  > 26/12/2026 — respondido pela [0086](0086-carencia-na-sonda-e-nao-existe-mais-curto-no-dns.md): carência de 10 min na sonda, e o DNS esquece um "não existe" em 1 min.
+
 - **A conta do T1.** Para a tabela valer, ele precisa descontar os envios que falharam e contar também os processamentos que falharam. Senão, dispara junto com o E2 e com o E3. Fica para o código dos monitores
 
   > 25/12/2026 — respondido pela [0081](0081-sem-dado-contagem-vale-zero-e-latencia-fica-cinza.md): a conta é publicadas − recusadas pelo SQS − processadas, com ou sem sucesso.
 
 - **A tabela precisa ser conferida com uma falha provocada**
 - **Mudar um alerta disparado o fecha e reabre.** O Grafana zera o estado de toda regra alterada. Em 25/12, a entrada do rótulo fez isso com o de budget de latência: ele voltou a normal às 15h02min20 (Brasília) e disparou de novo 44 s depois. Com as notificações ligadas, seriam um "resolvido" e um chamado novo pela mesma falha. Na sonda, os 2 min de espera recomeçariam do zero. Fica para a frente de ITSM
+
+  > 26/12/2026 — respondido pela [0087](0087-o-mesmo-aviso-uma-vez-por-subida.md): o que chama não se altera enquanto está disparado. Nem sempre o fecha e reabre vira mensagem, porque o Grafana só procura mudanças a cada 5 min.
 
 ## Onde aprofundar
 

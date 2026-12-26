@@ -171,6 +171,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0084](0084-severidade-por-impacto-e-urgencia.md) | Cada uma das 32 situações de alerta tem nível, prazo e o que vem depois: 3 são SEV1, 5 SEV2, 8 SEV3 e 16 SEV4 | aceita, exceto em quando o E3 toca |
 | [0085](0085-um-incidente-por-falha.md) | O telefone toca uma vez por falha: o alerta filho fica só no Slack se o pai já falhou, e o que escapar se junta à mão no PagerDuty | aceita |
 | [0086](0086-carencia-na-sonda-e-nao-existe-mais-curto-no-dns.md) | A subida não chama ninguém: 10 min de carência na sonda do caminho, e o "não existe" do DNS dura 1 min em vez de 15 | aceita |
+| [0087](0087-o-mesmo-aviso-uma-vez-por-subida.md) | Os alertas de SLO avisam uma vez por subida, e não a cada 4 h; o que chama não se altera enquanto está disparado | aceita |
 
 ### Observabilidade
 
@@ -387,6 +388,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0084](0084-severidade-por-impacto-e-urgencia.md) | Quatro níveis de severidade, pelo impacto e pela urgência | 25/12 |
 | [0085](0085-um-incidente-por-falha.md) | Um incidente por falha: antes de tocar, o alerta filho confere o pai | 25/12 |
 | [0086](0086-carencia-na-sonda-e-nao-existe-mais-curto-no-dns.md) | A subida não chama ninguém: carência na sonda e um "não existe" mais curto no DNS | 26/12 |
+| [0087](0087-o-mesmo-aviso-uma-vez-por-subida.md) | O mesmo aviso chega uma vez por subida, e não a cada 4 horas | 26/12 |
 
 ---
 

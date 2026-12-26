@@ -44,7 +44,9 @@ Decidida em 26/12 na [ADR 0086](../decisoes/0086-carencia-na-sonda-e-nao-existe-
 - **Primeira queda:** a sonda do caminho não toca nos 10 min depois de o endereço ser pedido, porque o ambiente ainda está subindo
 - **Segunda queda:** o "não existe" passa a durar 1 min. É o TTL do registro SOA da zona, de 900 para 60 s
 
-Pendente: levar as duas ao ambiente ([gitops #32](https://github.com/fiap-hackathon-dclt/solidarytech-gitops/pull/32) e [iac #34](https://github.com/fiap-hackathon-dclt/solidarytech-iac/pull/34)) e ver a primeira subida com elas. Até lá ninguém é chamado, porque os alertas ainda não têm destino.
+As duas entraram no ar em 26/12 ([gitops #32](https://github.com/fiap-hackathon-dclt/solidarytech-gitops/pull/32) e [iac #34](https://github.com/fiap-hackathon-dclt/solidarytech-iac/pull/34)). Perguntando por um nome que não existe, o tempo de guarda caiu de 900 para 60 s.
+
+Pendente: ver a primeira subida com elas. Até lá ninguém é chamado, porque os alertas ainda não têm destino.
 
 **Lição:** no DNS, perguntar cedo demais tem custo. O "não existe" pode continuar valendo por até 15 min depois que o nome já está no ar.
 
