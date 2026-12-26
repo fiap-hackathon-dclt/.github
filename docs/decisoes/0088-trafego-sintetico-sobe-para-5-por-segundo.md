@@ -59,6 +59,9 @@ Os tempos dos alertas são contas, sem o atraso do Datadog.
 ## O que esta decisão não resolve
 
 - **O histórico do Watchdog.** Para latência e erro, ele pede 2 semanas, e a conta do Datadog é um trial de 14 dias ([0044](0044-conta-do-datadog-trocavel.md)). Para logs, bastam 24 h. Fica para a próxima decisão
+
+  > 26/12/2026 — respondido pela [0089](0089-ia-do-datadog-vigia-deploys-e-logs.md): entram os deploys com defeito e os erros nos logs. A latência e o erro fora do normal não cabem num trial.
+
 - **A janela de 10 min da 0079.** Com 42 requisições por minuto, os dois serviços menores já poderiam voltar a 5
 - **Quanto o ambiente aguenta.** A taxa é fixa. Achar o limite pede um teste de carga, na frente de rightsizing
 - **O consumo do k6 no cluster.** Os 45 MiB são da máquina local, e falta medir depois do deploy

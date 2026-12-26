@@ -172,6 +172,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0085](0085-um-incidente-por-falha.md) | O telefone toca uma vez por falha: o alerta filho fica só no Slack se o pai já falhou, e o que escapar se junta à mão no PagerDuty | aceita |
 | [0086](0086-carencia-na-sonda-e-nao-existe-mais-curto-no-dns.md) | A subida não chama ninguém: 10 min de carência na sonda do caminho, e o "não existe" do DNS dura 1 min em vez de 15 | aceita |
 | [0087](0087-o-mesmo-aviso-uma-vez-por-subida.md) | Os alertas de SLO avisam uma vez por subida, e não a cada 4 h; o que chama não se altera enquanto está disparado | aceita |
+| [0089](0089-ia-do-datadog-vigia-deploys-e-logs.md) | A IA do Datadog entra como SEV4: diz no Slack qual versão começou a falhar, e quem chama continua sendo o monitor com limite | aceita |
 
 ### Observabilidade
 
@@ -215,6 +216,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0081](0081-sem-dado-contagem-vale-zero-e-latencia-fica-cinza.md) | Um nome de métrica errado aparece em cinza na latência, em vez de deixar tudo verde para sempre; os nomes foram testados na versão do Collector do cluster | aceita |
 | [0085](0085-um-incidente-por-falha.md) | Um monitor composto do Datadog confere se o `ngo-service` deu erro antes de tocar pelas falhas na fila; entre Datadog e Grafana, cada alerta olha só o seu trecho | aceita |
 | [0088](0088-trafego-sintetico-sobe-para-5-por-segundo.md) | O k6 passa a 5 requisições por segundo, e cada uma das 6 rotas fica acima do mínimo que o Watchdog acompanha | aceita |
+| [0089](0089-ia-do-datadog-vigia-deploys-e-logs.md) | Numa conta de 14 dias, o Watchdog cobre deploy com defeito e erro nos logs; o monitor de previsão foi testado com os dados de 24/12 e descartado | aceita |
 
 ### Segurança
 
@@ -293,6 +295,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0084](0084-severidade-por-impacto-e-urgencia.md) | O prazo do SEV1 sai do error budget: 18 min de queda total por mês, menos 3 até o alerta disparar | aceita, exceto em quando o E3 toca |
 | [0085](0085-um-incidente-por-falha.md) | A sonda vira duas: a do caminho toca em 2 min, e a completa espera 15, como seguro para quando o Datadog não avisar | aceita |
 | [0088](0088-trafego-sintetico-sobe-para-5-por-segundo.md) | Os dois alertas que contam doações ganham limites novos, tirados do teto de falhas do `analytics-service`, e não da proporção do tráfego | aceita |
+| [0089](0089-ia-do-datadog-vigia-deploys-e-logs.md) | Quem antecipa o incidente é o alerta de budget: em 24/12, avisou com metade gasta, sem nenhum erro no `donation-service`. A prova da IA é uma versão com defeito que não gasta budget | aceita |
 | [0077](0077-get-donations-paginado-por-marcador.md) | A degradação que o SLO mostrou é corrigida no código; o GET continua no SLI | aceita |
 | [0068](0068-pod-espera-o-alb-antes-de-encerrar.md) | Um deploy deixa de derrubar doações: o pod antigo atende por mais 15 s enquanto o ALB para de usá-lo | aceita |
 
@@ -392,6 +395,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0086](0086-carencia-na-sonda-e-nao-existe-mais-curto-no-dns.md) | A subida não chama ninguém: carência na sonda e um "não existe" mais curto no DNS | 26/12 |
 | [0087](0087-o-mesmo-aviso-uma-vez-por-subida.md) | O mesmo aviso chega uma vez por subida, e não a cada 4 horas | 26/12 |
 | [0088](0088-trafego-sintetico-sobe-para-5-por-segundo.md) | O tráfego sintético sobe de 1 para 5 requisições por segundo | 26/12 |
+| [0089](0089-ia-do-datadog-vigia-deploys-e-logs.md) | A IA do Datadog vigia deploys e logs, e avisa sem chamar | 26/12 |
 
 ---
 

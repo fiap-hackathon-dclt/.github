@@ -35,6 +35,8 @@ Três falhas testam os alertas **sem gastar budget**. Cada uma é uma linha no `
 
 > 26/12/2026 — com o limite novo da [0088](0088-trafego-sintetico-sobe-para-5-por-segundo.md), o T1 leva ~5 min, e não de 3 a 4.
 
+> 26/12/2026 — para a IA do Datadog, a [0089](0089-ia-do-datadog-vigia-deploys-e-logs.md) pede uma falha do `volunteer-service` no código, e não na tabela. O E1 dispara do mesmo jeito, e o Watchdog tem uma versão nova para apontar. Ela precisa sair antes de o trial vencer.
+
 A primeira não perde nada, porque a fila guarda as doações. A terceira tem um custo: a doação fica salva, e quem doa recebe 201, mas ela nunca entra nos totais, porque o envio não é refeito.
 
 Os alertas de burn rate ([0062](0062-sete-alertas-do-slo-no-grafana.md)) só disparam com erro ou lentidão no próprio `donation-service`. Essa é a falha que gasta o budget.
