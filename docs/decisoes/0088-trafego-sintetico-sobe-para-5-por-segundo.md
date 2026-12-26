@@ -1,6 +1,6 @@
 # 0088 — O tráfego sintético sobe de 1 para 5 requisições por segundo
 
-**Status:** aceita · **Domínio:** Observabilidade · SRE · **Data:** 26/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita · **Domínio:** Observabilidade · SRE · **Data:** 26/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 26/12, das 11h01 às 11h11 (Brasília), o Datadog contou 1,48 e 1,43 requisição por segundo nas duas rotas do `ngo-service`, e de 0,68 a 0,72 nas outras quatro. Nenhum 5xx, p95 de até 20 ms e os 15 monitores em OK. Falta ver os limites novos do E3 e do T1 numa falha provocada ([0082](0082-falha-provocada-depois-do-ciclo-de-itsm.md))
 
 > Supera em parte a [0054](0054-trafego-sintetico-com-k6-no-fargate.md) (na T4, a taxa), a [0076](0076-so-o-cadastro-de-voluntarios-e-publicado.md) (na P3, a divisão das chamadas) e a [0078](0078-limiares-dos-doze-monitores.md) (os limites do E3 e do T1).
 
@@ -62,6 +62,8 @@ Os tempos dos alertas são contas, sem o atraso do Datadog.
 - **A janela de 10 min da 0079.** Com 42 requisições por minuto, os dois serviços menores já poderiam voltar a 5
 - **Quanto o ambiente aguenta.** A taxa é fixa. Achar o limite pede um teste de carga, na frente de rightsizing
 - **O consumo do k6 no cluster.** Os 45 MiB são da máquina local, e falta medir depois do deploy
+
+  > 26/12/2026 — medido 12 min depois de subir: 11m de CPU e 33 MiB, com limite de 250m e 128Mi. A reserva de memória, de 32Mi, ficou justa, e será revista com o pico de um dia inteiro.
 
 ## Onde aprofundar
 
