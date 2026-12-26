@@ -2,17 +2,21 @@
 
 **Status:** aceita · **Domínio:** ITSM · Observabilidade · SRE · **Data:** 26/12/2026 · **Fase:** 5 · **Validação:** não validada
 
+> **26/12/2026 — ampliada antes do código.** A primeira versão dizia que o Watchdog não tinha achado nada nesta conta. Tinha: em 24/12, percebeu sozinho a alta de erros do [desafio 0044](../desafios/0044-permissao-certa-e-acesso-negado.md).
+> - **O que mudou:** o segundo monitor da X1 cobre também erro e latência dos serviços, e não só os logs.
+> - **O que continua:** o resto. A prova da X3 serve para os dois monitores.
+
 ## Contexto
 
 O enunciado pede para ativar a IA da ferramenta de APM, "ex: *Watchdog* no Datadog", e detectar anomalias sozinha. Pede também que tudo apareça "operando na prática". E abre a frente de ITSM com uma frase maior: "Incidentes devem ser previstos antes de afetarem o doador".
 
-Um monitor comum avisa quando um número passa do limite que nós escolhemos. O Watchdog aprende o normal sozinho e aponta o que fugiu dele. Até 26/12, ele não tinha registrado nada na nossa conta.
+Um monitor comum avisa quando um número passa do limite que nós escolhemos. O Watchdog aprende o normal sozinho e aponta o que fugiu dele. Em 24/12, às 19h16 (Brasília), percebeu a alta de erros na lista de voluntários, um dia antes de existir monitor de erro para ela. Só vimos o achado dois dias depois.
 
-Nem tudo nele cabe num trial de 14 dias, que nasce vazio a cada troca ([0044](0044-conta-do-datadog-trocavel.md)):
+Cada recurso precisa de histórico, e um trial de 14 dias nasce vazio a cada troca ([0044](0044-conta-do-datadog-trocavel.md)):
 
 | Recurso | Precisa de | Cabe? |
 |---|---|---|
-| [Latência e erro fora do normal](https://docs.datadoghq.com/watchdog/alerts/) | 2 semanas de histórico | Não |
+| [Latência e erro fora do normal](https://docs.datadoghq.com/watchdog/alerts/) | 2 semanas de histórico, segundo a documentação | Sim, na prática: o achado de 24/12 veio no primeiro dia de dados |
 | [Deploy com defeito](https://docs.datadoghq.com/watchdog/faulty_deployment_detection/) | A versão em cada trace e alguns deploys anteriores | Sim. Os 4 serviços já mandam a versão |
 | [Erro novo ou em alta nos logs](https://docs.datadoghq.com/watchdog/alerts/) | 24 h de logs e pelo menos 10 min de erro | Sim. Os nossos erros já chegam marcados como erro |
 
@@ -31,14 +35,14 @@ Nem tudo nele cabe num trial de 14 dias, que nasce vazio a cada troca ([0044](00
 |---|---|
 | **Alerta de budget:** avisa com metade do budget do mês gasta ([0062](0062-sete-alertas-do-slo-no-grafana.md)) | O caso de 24/12 ([desafio 0032](../desafios/0032-get-donations-sem-paginacao.md)). Avisou às 19h15, com 50,2% gastos, sem nenhum erro 5xx no `donation-service` e com a doação ainda entre 5 e 9 ms. A correção entrou na manhã seguinte, com o gasto em 90,5% |
 | **Dois limites por monitor:** o aviso vem antes do crítico ([0078](0078-limiares-dos-doze-monitores.md)) | Os monitores no ar |
-| **Watchdog:** aponta a versão que começou a falhar | A prova da X3 |
+| **Watchdog:** percebe sozinho o que fugiu do normal, sem limite escrito por nós | O achado de 24/12, com o print guardado. Os erros já tinham começado, então é detecção, e não antecipação |
 
 O relatório diz "antecipar", e não "prever". Nada disso adivinha a falha: só pega o sinal cedo.
 
 ## Por que assim
 
-- **O Watchdog encontra, e o monitor comunica.** Sozinho, ele só registra o achado no Datadog
-- **Avisar sem chamar.** Ele ainda não provou que acerta aqui, e um alarme falso de madrugada custaria a confiança nos outros
+- **O Watchdog encontra, e o monitor comunica.** Sozinho, ele só registra o achado no Datadog. O de 24/12 ficou dois dias sem ninguém ver
+- **Avisar sem chamar.** Ele acertou uma vez aqui, e um caso é pouco. Um alarme falso de madrugada custaria a confiança nos outros
 - **O defeito fica no código.** O Watchdog compara versões, e a nossa é a tag da imagem. Mudar só uma configuração, como a tabela errada da 0082, não cria versão nova
 - **No `volunteer-service`.** Ele não tem SLO, então a falha não gasta budget, e as doações continuam
 - **O enunciado aceita o relatório.** A regra é "demonstrado no vídeo ou documentado no relatório", e a previsão não está na lista de cenas do vídeo
@@ -49,7 +53,7 @@ O relatório diz "antecipar", e não "prever". Nada disso adivinha a falha: só 
 
 **Um monitor de anomalia.** Aprende o normal de uma métrica com 3 h a 3 dias de dados. Com o tráfego constante do k6, um limite fixo faria o mesmo. É o plano B, se o Watchdog não apontar a versão com defeito.
 
-**Só deixar o Watchdog ligado.** Sem uma falha, não há o que mostrar.
+**Só deixar o Watchdog ligado.** Ele acha, mas não avisa ninguém, como em 24/12.
 
 **O Bits, a IA do Datadog que investiga alertas.** É o papel do microsserviço de AIOps ([0032](0032-copiloto-de-troubleshooting-com-ia.md)), a próxima frente.
 
@@ -62,7 +66,8 @@ O relatório diz "antecipar", e não "prever". Nada disso adivinha a falha: só 
 
 ## O que esta decisão não resolve
 
-- **Se o Watchdog vai mesmo encontrar.** A documentação pede deploys anteriores e não diz quantos. O `volunteer-service` tem 2 versões nesta conta
+- **Se o deploy com defeito vai ser marcado.** Em 24/12, o Datadog analisou por 1 hora a versão que falhou, com 43 erros em 61 chamadas, e não a marcou. A documentação dá dois motivos que servem: o erro passou em 5 min, e só havia uma versão anterior. A prova pede mais de 10 min de erro e mais deploys antes
+- **Se o segundo monitor recebe o achado.** A busca é a mesma do modelo oficial do Datadog, mas o achado de 24/12 não apareceu na busca de eventos, que é o que o monitor escuta. Só a próxima falha vai dizer
 - **Até quando dá para testar.** Os primeiros dados são de 24/12, e 14 dias dariam 07/01. Falta confirmar. Numa conta nova, os deploys anteriores começam do zero
 - **Qual defeito pôr na versão.** Ele precisa passar nos testes da esteira e falhar só em parte das chamadas
 - **A ligação do Datadog com o Slack** ([0083](0083-pagerduty-chama-e-slack-recebe-tudo.md)). Sem ela, o achado aparece só na tela
