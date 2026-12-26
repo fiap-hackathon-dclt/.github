@@ -60,3 +60,4 @@ Seções: **Sintoma · Investigação · Causa · Solução · Como verificar.**
 | [0044](0044-permissao-certa-e-acesso-negado.md) | A role já tinha a permissão, e o acesso continuou negado por 4 min 33 s | `solidarytech-iac` |
 | [0045](0045-composto-sem-estado.md) | O monitor composto nasceu sem estado, porque um dos dois nunca mediu nada | `solidarytech-iac` |
 | [0046](0046-dns-guarda-o-nao-existe.md) | O nome da API já existia, e o cluster continuou ouvindo que não | `solidarytech-iac` · `solidarytech-gitops` |
+| [0047](0047-validacao-falha-no-download-dos-modelos.md) | A validação falhou sem nada errado nos arquivos: o download dos modelos do Kubernetes falhou | `solidarytech-gitops` |
