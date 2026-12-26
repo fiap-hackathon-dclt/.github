@@ -173,6 +173,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0086](0086-carencia-na-sonda-e-nao-existe-mais-curto-no-dns.md) | A subida não chama ninguém: 10 min de carência na sonda do caminho, e o "não existe" do DNS dura 1 min em vez de 15 | aceita |
 | [0087](0087-o-mesmo-aviso-uma-vez-por-subida.md) | Os alertas de SLO avisam uma vez por subida, e não a cada 4 h; o que chama não se altera enquanto está disparado | aceita |
 | [0089](0089-ia-do-datadog-vigia-deploys-e-logs.md) | A IA do Datadog entra como SEV4: diz no Slack o que fugiu do normal ou que versão tem defeito, e quem chama continua sendo o monitor com limite | aceita |
+| [0090](0090-dashboard-de-negocio-no-grafana.md) | A diretoria não recebe aviso de incidente: quem fala com ela é o Incident Manager, e no lugar do aviso há um dashboard de negócio | aceita |
 
 ### Observabilidade
 
@@ -217,6 +218,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0085](0085-um-incidente-por-falha.md) | Um monitor composto do Datadog confere se o `ngo-service` deu erro antes de tocar pelas falhas na fila; entre Datadog e Grafana, cada alerta olha só o seu trecho | aceita |
 | [0088](0088-trafego-sintetico-sobe-para-5-por-segundo.md) | O k6 passa a 5 requisições por segundo, e cada uma das 6 rotas fica acima do mínimo que o Watchdog acompanha | aceita |
 | [0089](0089-ia-do-datadog-vigia-deploys-e-logs.md) | Dois monitores escutam o Watchdog, que em 24/12 achou sozinho uma falha real, e ninguém viu; o monitor de previsão foi testado com os dados daquele dia e descartado | aceita |
+| [0090](0090-dashboard-de-negocio-no-grafana.md) | Quanto foi arrecadado, quantas doações e para qual causa, no Grafana, com a métrica que o `analytics-service` já emitia; nada de erro ou latência nele | aceita |
 
 ### Segurança
 
@@ -396,6 +398,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0087](0087-o-mesmo-aviso-uma-vez-por-subida.md) | O mesmo aviso chega uma vez por subida, e não a cada 4 horas | 26/12 |
 | [0088](0088-trafego-sintetico-sobe-para-5-por-segundo.md) | O tráfego sintético sobe de 1 para 5 requisições por segundo | 26/12 |
 | [0089](0089-ia-do-datadog-vigia-deploys-e-logs.md) | A IA do Datadog vigia deploys e logs, e avisa sem chamar | 26/12 |
+| [0090](0090-dashboard-de-negocio-no-grafana.md) | Dashboard de negócio no Grafana, no lugar de um aviso à diretoria | 26/12 |
 
 ---
 

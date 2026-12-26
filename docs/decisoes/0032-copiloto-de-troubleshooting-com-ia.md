@@ -5,6 +5,8 @@
 > Registro de uma ideia para discutir no fim do projeto. **Nada aqui está decidido**, nem a estrutura do serviço. A ideia fica guardada com o que já se sabe e com as perguntas que faltam responder.
 >
 > 20/12/2026 — a [0067](0067-portal-de-finops-e-aiops-reutilizavel.md) registra a ideia de juntar este copiloto a um portal de FinOps, num serviço reutilizável em outros projetos. Também em aberto.
+>
+> 26/12/2026 — o post-mortem automatizado, da frente de ITSM, entrou nesta ideia, e a decisão dele espera o desenho do serviço: ver [a seção própria](#o-post-mortem-automatizado-26122026).
 
 ## Contexto
 
@@ -52,6 +54,21 @@ Ainda não são decisões; são a direção preferida até aqui.
 - **Python como linguagem.** O argumento que levou o `analytics-service` para Go ([0011](0011-consumidor-em-go-pelo-custo-de-execucao.md)) era o custo de um serviço sempre ligado. O copiloto roda só quando chega um alerta, com zero pods no resto do tempo, e o custo de execução empata. O trabalho difícil dele (prompt, contexto, avaliação do diagnóstico) anda mais rápido no ecossistema de IA do Python, e o código fica mais fácil de acompanhar. As bibliotecas necessárias existem nas duas linguagens: Claude no Bedrock, MCP, Slack com Socket Mode, GitHub e Kubernetes. Se um dia ele virar um pod sempre ligado para conversar no Slack, a vantagem de memória do Go volta, mas em valores pequenos.
 - **Talvez só diagnóstico, sem resolver.** A recomendação levantada foi diagnóstico com os próximos passos sugeridos (o que checar, qual comando rodar), executados sempre por uma pessoa. Assim o acesso ao cluster pode ficar só leitura de forma permanente.
 
+## O post-mortem automatizado (26/12/2026)
+
+A frente de ITSM precisa de um post-mortem, e a vontade é que ele seja o mais automático possível. A decisão ficou para depois deste serviço, porque o rascunho pode sair dele:
+
+| Parte do texto | Quem escreve |
+|---|---|
+| Linha do tempo e impacto | O código, com os números da telemetria |
+| Causa provável | A IA, como hipótese e com as evidências |
+| Causa confirmada, ações, dono e prazo | Uma pessoa |
+
+- **Quando o alerta abre,** o copiloto escreve o diagnóstico. **Quando fecha,** junta o contexto de novo e escreve o rascunho. O desenho do serviço precisa prever as duas coletas.
+- **Os casos antigos voltam como contexto:** no próximo alerta, ele procura um parecido. É aí que o post-mortem ajuda a baixar o MTTR.
+- **Muda um ponto das inclinações:** se o rascunho virar um PR, o acesso ao GitHub deixa de ser só leitura.
+- **Num repositório público,** só caberiam números, horários e links, nunca log.
+
 ## Alternativas em avaliação
 
 - **Construir o copiloto:** mais aprendizado, custo de centavos por incidente, um microsserviço a mais para manter.
@@ -74,6 +91,7 @@ Ainda não são decisões; são a direção preferida até aqui.
 - Qual modelo e onde o serviço roda?
 - Qual o escopo de uma primeira versão (um tipo de alerta? um serviço?)
 - Os créditos cobrem o uso? O teste proposto é uma chamada de centavos, conferindo no Billing no dia seguinte.
+- Onde guardar os post-mortems, e onde cobrar as ações que saem deles? Candidatos: um repositório com Issues, um wiki e o banco do próprio serviço.
 
 ## Onde aprofundar
 

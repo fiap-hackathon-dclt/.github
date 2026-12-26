@@ -73,6 +73,8 @@ O relatório diz "antecipar", e não "prever". Nada disso adivinha a falha: só 
 - **A ligação do Datadog com o Slack** ([0083](0083-pagerduty-chama-e-slack-recebe-tudo.md)). Sem ela, o achado aparece só na tela
 - **O post-mortem e a comunicação,** que fecham o ciclo pedido no enunciado: a próxima decisão de ITSM
 
+  > 26/12/2026 — a comunicação está na [0090](0090-dashboard-de-negocio-no-grafana.md). O post-mortem fica para depois do AIOps ([0032](0032-copiloto-de-troubleshooting-com-ia.md)).
+
 ## Onde aprofundar
 
 - [*Automatic Faulty Deployment Detection*](https://docs.datadoghq.com/watchdog/faulty_deployment_detection/), no Datadog: o que o Watchdog compara e quando ele não marca o deploy.

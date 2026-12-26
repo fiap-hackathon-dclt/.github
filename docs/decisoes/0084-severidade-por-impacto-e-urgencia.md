@@ -111,6 +111,8 @@ As siglas são as da [0074](0074-doze-monitores-por-servico-e-pelo-caminho-da-do
 - **Como o nível chega ao PagerDuty.** O monitor do Datadog tem um campo de prioridade, e uma regra do PagerDuty pode ler esse campo. Pela documentação, cabe no plano gratuito, e falta testar. Esse plano tem uma política de escalonamento só, então a ferramenta não separa os 5 dos 15 min
 - **Quem é comunicado em cada nível, e o formato do post-mortem:** frente de ITSM
 
+  > 26/12/2026 — a diretoria não recebe aviso: quem fala com ela é o Incident Manager ([0090](0090-dashboard-de-negocio-no-grafana.md)). O formato do post-mortem fica para depois do AIOps ([0032](0032-copiloto-de-troubleshooting-com-ia.md)).
+
 ## Onde aprofundar
 
 - Os [níveis de severidade](https://response.pagerduty.com/before/severity_levels/) no guia do PagerDuty: cinco níveis, com a resposta esperada em cada um.
