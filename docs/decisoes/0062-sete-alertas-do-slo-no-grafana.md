@@ -69,6 +69,8 @@ Os de ticket usam 1 e 3 dias. Os números partem de um mês de 720 h de tráfego
 
   > 25/12/2026 — confirmada em duas subidas: o tráfego sintético pergunta pelo nome antes de ele existir, e o "não existe" fica guardado por 15 min ([desafio 0046](../desafios/0046-dns-guarda-o-nao-existe.md)). O que fazer ainda será decidido
 
+  > 26/12/2026 — respondido pela [0086](0086-carencia-na-sonda-e-nao-existe-mais-curto-no-dns.md): 10 min de carência na sonda do caminho, e o "não existe" do DNS em 1 min.
+
 ## Onde aprofundar
 
 - [*Alerting on SLOs*](https://sre.google/workbook/alerting-on-slos/), do SRE Workbook: a derivação dos 14,4× e 6× e a tabela de janelas.

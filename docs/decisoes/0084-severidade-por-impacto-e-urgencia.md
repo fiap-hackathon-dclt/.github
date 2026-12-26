@@ -102,6 +102,9 @@ As siglas são as da [0074](0074-doze-monitores-por-servico-e-pelo-caminho-da-do
 ## O que esta decisão não resolve
 
 - **O alarme falso da sonda na subida do ambiente** ([0062](0062-sete-alertas-do-slo-no-grafana.md)). Com esta tabela, ele seria um SEV1. Precisa ser tratado antes de ligar as notificações
+
+  > 26/12/2026 — respondido pela [0086](0086-carencia-na-sonda-e-nao-existe-mais-curto-no-dns.md): 10 min de carência na sonda do caminho, e o "não existe" do DNS em 1 min.
+
 - **Um serviço sem nenhum pod fica verde.** Sem pod não há traces, e o E1 conta zero. O `volunteer-service` morto não dispara nada, e o `ngo-service` morto só dispara o E3. Os monitores de pods, etapa 2 da [0073](0073-golden-signals-no-datadog.md), cobririam isso
 - **A queda do cluster inteiro.** Só a detecção leva 10 min, e os 15 do SEV1 não cabem no budget
 - **O SEV3 no nosso ambiente.** O destroy da noite apaga o banco e a fila, então aqui ele se resolve no mesmo dia. A tabela vale para uma operação 24 horas

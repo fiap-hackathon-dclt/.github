@@ -70,6 +70,7 @@ As siglas são as da [0074](0074-doze-monitores-por-servico-e-pelo-caminho-da-do
 - **O `ngo-service` que não subiu nenhuma vez no dia.** Os monitores nascem com o ambiente, e a documentação avisa que um monitor precisa ter avaliado algum dado antes de reagir à [falta dele](https://docs.datadoghq.com/monitors/configuration/#no-data). O pai pode ficar sem estado, e o composto, sem tocar. Precisa de teste
   > **25/12/2026:** o pai passou a somar um zero que vem do `analytics-service`, e assim tem valor mesmo sem o `ngo-service` ([desafio 0045](../desafios/0045-composto-sem-estado.md)). O teste continua faltando.
 - **O alarme falso na subida do ambiente,** aberto na 0062. Agora ele é da sonda do caminho
+  > **26/12/2026:** respondido pela [0086](0086-carencia-na-sonda-e-nao-existe-mais-curto-no-dns.md), com uma carência de 10 min na sonda e um "não existe" de 1 min no DNS.
 
 ## Onde aprofundar
 
