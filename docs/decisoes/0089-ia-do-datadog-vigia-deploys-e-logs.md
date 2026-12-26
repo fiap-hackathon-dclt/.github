@@ -1,6 +1,6 @@
 # 0089 — A IA do Datadog vigia deploys e logs, e avisa sem chamar
 
-**Status:** aceita · **Domínio:** ITSM · Observabilidade · SRE · **Data:** 26/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita · **Domínio:** ITSM · Observabilidade · SRE · **Data:** 26/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 26/12, o [PR #36](https://github.com/fiap-hackathon-dclt/solidarytech-iac/pull/36) criou os dois monitores, e os 17 estavam em OK. Falta ver cada um disparar, na falha provocada ([0082](0082-falha-provocada-depois-do-ciclo-de-itsm.md))
 
 > **26/12/2026 — ampliada antes do código.** A primeira versão dizia que o Watchdog não tinha achado nada nesta conta. Tinha: em 24/12, percebeu sozinho a alta de erros do [desafio 0044](../desafios/0044-permissao-certa-e-acesso-negado.md).
 > - **O que mudou:** o segundo monitor da X1 cobre também erro e latência dos serviços, e não só os logs.

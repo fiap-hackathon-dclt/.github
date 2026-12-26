@@ -71,7 +71,18 @@ A rota não tem paginação nem limite de linhas. O limite de CPU não cria o pr
 - **Os marcadores inválidos** (vazio, `abc`, `0`, `-5` e `99999999999`) responderam 400.
 - **A troca não derrubou nenhuma requisição.** O ALB recebeu de 64 a 74 por minuto e não registrou nenhum 5xx nem erro de conexão, a sonda ficou em 1, e o k6 não anotou nenhuma falha. É a espera de 15 s do [desafio 0040](0040-deploy-derruba-requisicoes.md) funcionando.
 
-**O que ainda falta provar no cluster:** o p95 com a tabela cheia. Às 10h09 a rota antiga também estava rápida, porque a tabela renasce vazia a cada subida. A comparação justa é com o mesmo número de doações de 24/12, até as 6.156.
+**26/12/2026 — provado no cluster, com a tabela cheia.** Em 25/12, às 10h09, a rota antiga também estava rápida, porque a tabela renasce vazia a cada subida. A comparação justa pedia pelo menos as 6.156 doações de 24/12:
+
+| | Antes: 24/12, 19h às 20h | Depois: 26/12, 12h às 13h | Depois: 26/12, 13h às 14h |
+|---|---|---|---|
+| Doações na tabela, no fim da hora | 6.156 | 6.319 | 8.893 |
+| `GET` na hora | 178 | 2.520 | 2.449 |
+| Mediana | 85 ms | 1,6 ms | 1,5 ms |
+| p95 | 106 ms | 3,8 ms | 3,7 ms |
+| `GET` acima de 100 ms | 15,5% | nenhum | nenhum |
+| Janelas de CPU estranguladas por `GET` | 0,58 | 0 | 0 |
+
+O p95 ficou 28 vezes menor. Isso com 14 vezes mais consultas por hora, já que naquele dia o k6 passou a 5 por segundo ([0088](../decisoes/0088-trafego-sintetico-sobe-para-5-por-segundo.md)). E o tempo parou de crescer com a tabela: das 13h às 14h ela ganhou 2.574 doações, e o p95 não subiu. Os tempos e a contagem de `GET` são do Datadog; o resto é do Prometheus.
 
 No Docker, com PostgreSQL 17, o limite de `250m` do pod e 80 chamadas em 40 s por rodada:
 
@@ -104,7 +115,7 @@ Horários de Brasília.
 | 25/12, 10h11min56s | Testes, varreduras e imagem prontos. A esteira grava a tag nova no gitops | — |
 | 25/12, 10h14min16s | O Argo CD vê a tag e começa a trocar os pods, um de cada vez | — |
 | 25/12, 10h15min05s | O último pod antigo sai, 7 min 43 s depois do merge | **Recuperação** |
-| Pendente | p95 no cluster com o mesmo volume de 24/12 | Prova final |
+| 26/12, 13h | Com 6.319 doações na tabela e a correção no ar, o p95 é de 3,8 ms. Em 24/12, com 6.156, era de 106 ms | **Prova final** |
 
 **Os tempos do caso:** da detecção ao diagnóstico, 1 h 45 min. Do merge à produção, 7 min 43 s. Da detecção à recuperação, 15 h de relógio, com o ambiente desligado durante 12 delas.
 
@@ -123,9 +134,15 @@ Horários de Brasília.
 
 A latência do `GET /donations` no Prometheus (`http_server_request_duration_seconds`, rota `/donations`, método `GET`) comparada ao número de linhas da tabela `donations` ao longo dos dias. As consultas prontas estão na [parte 9 do estudo](#9-refaça-você-mesmo).
 
-Depois da correção, comparar com o mesmo número de doações: com 6.156, o p95 era de 106 ms no Datadog. As duas medidas precisam sair da mesma ferramenta.
+Depois da correção, comparar com o mesmo número de doações: com 6.156, o p95 era de 106 ms no Datadog; com 6.319, na rota corrigida, foi de 3,8 ms. As duas medidas precisam sair da mesma ferramenta e da mesma conta, que é o p95 da hora inteira:
 
-O alerta de budget não serve de prova: ele soma 30 dias e deve continuar disparado, com as requisições lentas de 24/12 ainda na conta.
+```
+p95:trace.http.server.request{service:donation-service,env:prod,resource_name:get_/donations}.rollup(3600)
+```
+
+A média dos p95 de cada intervalo engana: para a mesma hora de 24/12, ela dá 64 ms, e não 106.
+
+O alerta de budget não serve de prova: ele soma 30 dias, com as requisições lentas de 24/12 ainda na conta, e pode apagar só porque o tráfego aumentou ([0088](../decisoes/0088-trafego-sintetico-sobe-para-5-por-segundo.md)).
 
 ---
 

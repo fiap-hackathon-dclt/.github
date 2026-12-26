@@ -1,6 +1,6 @@
 # 0077 — O `GET /donations` devolve páginas de 50, por marcador
 
-**Status:** aceita · **Domínio:** Serviços · SRE · **Data:** 25/12/2026 · **Fase:** 5 · **Validação:** parcial. Em produção desde 25/12, 10h15: a página, o `Link` e o 400 conferidos pela URL pública, e nenhuma requisição perdida na troca. No Docker, com 6.156 doações, a mediana caiu de 12,2–14,7 ms para 1,6–3,1 ms. Falta o p95 no cluster com a tabela cheia
+**Status:** aceita · **Domínio:** Serviços · SRE · **Data:** 25/12/2026 · **Fase:** 5 · **Validação:** validada em 26/12. No cluster, com 6.319 doações na tabela, o p95 foi de 3,8 ms; em 24/12, com 6.156 e o código antigo, era de 106 ms. Em produção desde 25/12, 10h15: a página, o `Link` e o 400 conferidos pela URL pública, e nenhuma requisição perdida na troca
 
 ## Contexto
 
@@ -47,6 +47,9 @@ Em 24/12, ela apareceu. Com 6.156 doações, o p95 da rota chegou a 106 ms, e o 
 ## O que esta decisão não resolve
 
 - **A medida no cluster com o mesmo volume.** A tabela nasce vazia a cada subida, e o k6 levou o dia todo para chegar a 6.156 doações
+
+  > 26/12/2026 — medida: 3,8 ms com 6.319 doações e 3,7 ms com 8.893, sem nenhuma consulta acima de 100 ms. A tabela completa está no [desafio 0032](../desafios/0032-get-donations-sem-paginacao.md).
+
 - **O `GET /ngos` e a lista de voluntários,** que também devolvem tudo de uma vez
 - **O k6 nunca pede a segunda página:** uma falha nela não apareceria no tráfego sintético
 - **Uma doação em gravação pode ficar fora de um percurso.** Com duas réplicas, a de id 101 pode aparecer antes da 100. São milissegundos, no topo da lista, e recarregar resolve. A rota não serve para sincronizar outro sistema
