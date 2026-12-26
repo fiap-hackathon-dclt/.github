@@ -1,6 +1,6 @@
 # 0090 — Dashboard de negócio no Grafana, no lugar de um aviso à diretoria
 
-**Status:** aceita · **Domínio:** ITSM · Observabilidade · **Data:** 26/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 26/12, num Grafana local da mesma versão, lendo os dados do cluster, o arrecadado do dia ficou 0,2% atrás da API do `analytics-service`, menos de 1 minuto. Falta vê-lo no Grafana do cluster
+**Status:** aceita · **Domínio:** ITSM · Observabilidade · **Data:** 26/12/2026 · **Fase:** 5 · **Validação:** validada em 26/12. O dashboard abriu certo no Grafana do cluster, depois do [PR #34](https://github.com/fiap-hackathon-dclt/solidarytech-gitops/pull/34). Na prévia, com os mesmos dados, o arrecadado do dia ficou 0,2% atrás da API do `analytics-service`, menos de 1 minuto
 
 ## Contexto
 
