@@ -21,7 +21,7 @@ Aqui a conta do Datadog é um trial, trocado a cada 14 dias ([0044](0044-conta-d
 ## Por que assim
 
 - **O clique acontece uma vez só,** quando o app é criado no Slack. A troca de conta do Datadog não passa mais por lá
-- **O gráfico não decide mais.** O webhook do Datadog tem a variável [`$SNAPSHOT`](https://docs.datadoghq.com/integrations/webhooks/), com o endereço da imagem, e o Slack [mostra a imagem de um link](https://docs.slack.dev/messaging/unfurling-links-in-messages/) sem configuração. É o que diz a documentação, e falta testar
+- **O gráfico não decide mais.** O webhook do Datadog tem a variável [`$SNAPSHOT`](https://docs.datadoghq.com/integrations/webhooks/), com o endereço da imagem, e o Slack [mostra a imagem de um link](https://docs.slack.dev/messaging/unfurling-links-in-messages/) sem configuração. É o que diz a documentação. Em 26/12, o link de um gráfico de 24/12 abriu sem login, e falta ver a mensagem chegar
 
 ## Alternativas descartadas
 
@@ -38,7 +38,13 @@ Aqui a conta do Datadog é um trial, trocado a cada 14 dias ([0044](0044-conta-d
 ## O que esta decisão não resolve
 
 - **Se dá para instalar um app no workspace.** Pode depender do admin, e só o usuário consegue ver
+
+  > 26/12/2026 — deu, sem pedir ao admin: o endereço já está no environment `production`.
+
 - **Quantos canais.** Cada um pede o seu webhook
+
+  > 26/12/2026 — **um só, por enquanto,** como no ToggleMaster. Escolha do usuário: primeiro tudo funcionando, depois os refinamentos. A outra opção eram dois: um com o que vai para o PagerDuty, outro com o que só informa. Com o banco do `donation-service` fora, chegam 4 alertas e só um pede ação, e os dois canais os separariam. O dia a dia não pede isso: desde 24/12, o Datadog só gerou 2 mensagens. Mudar depois custa mais um webhook e um ajuste no código.
+
 - **O texto da mensagem.** Fica para quando o código for escrito
 
 ## Onde aprofundar
