@@ -162,18 +162,21 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0069](0069-terraform-do-datadog-le-as-keys-da-aws.md) | O stage `datadog` lê as keys com `ephemeral`: o valor não vai para o state nem para o plan | aceita |
 | [0070](0070-stage-datadog-no-apply-e-no-observability.md) | Um stage, duas esteiras: mudar um alerta não roda a cadeia da infra nem sobe o cluster | aceita, exceto na checagem do cluster |
 | [0075](0075-lista-de-voluntarios-por-indice-e-com-todas-as-paginas.md) | A tabela de voluntários ganha um índice por ONG, e a role só pode consultar esse índice | aceita |
+| [0092](0092-pagerduty-em-stage-propria-fora-do-destroy.md) | Stage `pagerduty`, com state próprio, a segunda que nunca é destruída; o plan dela não reprova PR | aceita |
 
 ### ITSM
 
 | # | Decisão | Status |
 |---|---|---|
-| [0083](0083-pagerduty-chama-e-slack-recebe-tudo.md) | O PagerDuty recebe só o que chama e guarda os horários do incidente, de onde sai o MTTR; o Slack recebe tudo e, depois, o diagnóstico do AIOps | aceita |
+| [0083](0083-pagerduty-chama-e-slack-recebe-tudo.md) | O PagerDuty recebe só o que chama e guarda os horários do incidente, de onde sai o MTTR; o Slack recebe tudo e, depois, o diagnóstico do AIOps | aceita, exceto em de onde sai o MTTR |
 | [0084](0084-severidade-por-impacto-e-urgencia.md) | Cada uma das 32 situações de alerta tem nível, prazo e o que vem depois: 3 são SEV1, 5 SEV2, 8 SEV3 e 16 SEV4 | aceita, exceto em quando o E3 toca |
 | [0085](0085-um-incidente-por-falha.md) | O telefone toca uma vez por falha: o alerta filho fica só no Slack se o pai já falhou, e o que escapar se junta à mão no PagerDuty | aceita |
 | [0086](0086-carencia-na-sonda-e-nao-existe-mais-curto-no-dns.md) | A subida não chama ninguém: 10 min de carência na sonda do caminho, e o "não existe" do DNS dura 1 min em vez de 15 | aceita |
 | [0087](0087-o-mesmo-aviso-uma-vez-por-subida.md) | Os alertas de SLO avisam uma vez por subida, e não a cada 4 h; o que chama não se altera enquanto está disparado | aceita |
 | [0089](0089-ia-do-datadog-vigia-deploys-e-logs.md) | A IA do Datadog entra como SEV4: diz no Slack o que fugiu do normal ou que versão tem defeito, e quem chama continua sendo o monitor com limite | aceita |
 | [0090](0090-dashboard-de-negocio-no-grafana.md) | A diretoria não recebe aviso de incidente: quem fala com ela é o Incident Manager, e no lugar do aviso há um dashboard de negócio | aceita |
+| [0091](0091-mttr-sai-do-registro-de-cada-incidente.md) | Cada incidente guarda quando começou, avisou, assumiu e voltou; o PagerDuty dá só os dois do meio | aceita |
+| [0092](0092-pagerduty-em-stage-propria-fora-do-destroy.md) | O histórico do PagerDuty sobrevive ao destroy da noite, e só essa stage quebra se o plano gratuito acabar | aceita |
 
 ### Observabilidade
 
@@ -298,6 +301,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0085](0085-um-incidente-por-falha.md) | A sonda vira duas: a do caminho toca em 2 min, e a completa espera 15, como seguro para quando o Datadog não avisar | aceita |
 | [0088](0088-trafego-sintetico-sobe-para-5-por-segundo.md) | Os dois alertas que contam doações ganham limites novos, tirados do teto de falhas do `analytics-service`, e não da proporção do tráfego | aceita |
 | [0089](0089-ia-do-datadog-vigia-deploys-e-logs.md) | Quem antecipa o incidente é o alerta de budget: em 24/12, avisou com metade gasta, sem nenhum erro no `donation-service`. A prova da IA é uma versão com defeito que não gasta budget | aceita |
+| [0091](0091-mttr-sai-do-registro-de-cada-incidente.md) | O MTTR é medido no serviço, e não no alerta, e mostra se o tempo foi gasto em detectar, assumir ou resolver; as horas com o ambiente desligado não contam em métrica nenhuma | aceita |
 | [0077](0077-get-donations-paginado-por-marcador.md) | A degradação que o SLO mostrou é corrigida no código; o GET continua no SLI | aceita |
 | [0068](0068-pod-espera-o-alb-antes-de-encerrar.md) | Um deploy deixa de derrubar doações: o pod antigo atende por mais 15 s enquanto o ALB para de usá-lo | aceita |
 
@@ -399,6 +403,8 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0088](0088-trafego-sintetico-sobe-para-5-por-segundo.md) | O tráfego sintético sobe de 1 para 5 requisições por segundo | 26/12 |
 | [0089](0089-ia-do-datadog-vigia-deploys-e-logs.md) | A IA do Datadog vigia deploys e logs, e avisa sem chamar | 26/12 |
 | [0090](0090-dashboard-de-negocio-no-grafana.md) | Dashboard de negócio no Grafana, no lugar de um aviso à diretoria | 26/12 |
+| [0091](0091-mttr-sai-do-registro-de-cada-incidente.md) | O MTTR sai do registro de cada incidente, e não do PagerDuty | 26/12 |
+| [0092](0092-pagerduty-em-stage-propria-fora-do-destroy.md) | O PagerDuty mora numa stage própria, que nunca é destruída | 26/12 |
 
 ---
 

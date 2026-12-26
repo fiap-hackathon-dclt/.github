@@ -1,8 +1,12 @@
 # 0083 — O PagerDuty chama e guarda o incidente, e o Slack recebe tudo
 
-**Status:** aceita · **Domínio:** ITSM · **Data:** 25/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita, exceto em de onde sai o MTTR, superada pela [0091](0091-mttr-sai-do-registro-de-cada-incidente.md) · **Domínio:** ITSM · **Data:** 25/12/2026 · **Fase:** 5 · **Validação:** não validada
 
 > Responde para onde vai cada alerta, em aberto desde a [0060](0060-o-alerta-nasce-onde-o-dado-mora.md).
+
+> **26/12/2026, superada em parte pela [0091](0091-mttr-sai-do-registro-de-cada-incidente.md).**
+> - **O que caiu:** o MTTR sair do PagerDuty. Ele passa a sair do registro de cada incidente, com o começo e a volta tirados das métricas.
+> - **O que continua valendo:** o PagerDuty chama, guarda quando avisou e quem assumiu, e o Slack recebe tudo.
 
 ## Contexto
 
@@ -53,6 +57,9 @@ A conta do PagerDuty é a mesma do ToggleMaster, no plano gratuito.
   > 25/12/2026 — respondido pela [0085](0085-um-incidente-por-falha.md): o corte vem antes do PagerDuty. O alerta filho não toca se o pai já falhou, e o que escapar se junta à mão.
 
 - **Onde o PagerDuty mora no Terraform.** No ToggleMaster, ele caía toda noite com o ambiente. Só que os incidentes de um serviço apagado [somem do relatório de atividade](https://docs.pagerduty.com/incident-management/analytics/insights/incident-activity). Falta conferir se a API ainda os devolve. Se não, o MTTR iria junto
+
+  > 26/12/2026 — respondido pela [0092](0092-pagerduty-em-stage-propria-fora-do-destroy.md): numa stage própria, que o destroy não toca.
+
 - **Como o Datadog chega ao Slack.** A integração nativa pede uma autorização à mão em cada conta nova, e a 0044 não deixa nada à mão no Datadog
 
 ## Onde aprofundar

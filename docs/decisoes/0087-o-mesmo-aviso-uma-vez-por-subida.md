@@ -62,6 +62,9 @@ Quantas mensagens esse alerta teria gerado, pelos horários em que o Grafana est
 ## O que esta decisão não resolve
 
 - **O "resolvido" do Grafana pode atrasar até 5 min.** É o intervalo em que ele [procura mudanças](https://grafana.com/docs/grafana/latest/alerting/fundamentals/notifications/group-alert-notifications/#group-interval) para avisar. Num SEV1, esse atraso entra no MTTR. Fica para a etapa do destino das notificações
+
+  > 26/12/2026 — esse atraso não entra mais no MTTR: a hora da volta sai das métricas, e não do alerta ([0091](0091-mttr-sai-do-registro-de-cada-incidente.md)).
+
 - **O que acontece com um monitor do Datadog alterado enquanto está disparado.** Não ficou claro na documentação, e não foi testado. Por isso a K2 vale para as duas ferramentas
 - **O incidente que ninguém fecha.** Ele fecha quando o monitor avisa que voltou ao normal, e esse aviso pode não chegar. Sem dado, a latência passa de vermelho a cinza ([0081](0081-sem-dado-contagem-vale-zero-e-latencia-fica-cinza.md)), e o destroy da noite apaga o monitor com o incidente aberto. Em 26/12, ficou para um refino futuro. Se o Terraform não disser nada, o PagerDuty [fecha sozinho depois de 4 h](https://github.com/PagerDuty/terraform-provider-pagerduty/blob/v3.38.0/pagerduty/resource_pagerduty_service.go#L152-L156), pouco para um SEV3, que espera a manhã ([0084](0084-severidade-por-impacto-e-urgencia.md))
 
