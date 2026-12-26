@@ -49,5 +49,5 @@ Deu certo em 25/12: 2 min 30 s depois do apply, o E3 tinha um grupo avaliado, e 
 
 ## Como verificar
 
-- **O E3:** o composto fica em OK poucos minutos depois do apply, sem precisar de nenhuma falha
+- **O E3:** o composto fica em OK poucos minutos depois do apply, sem precisar de nenhuma falha. Confirmado na subida de 26/12: às 08:43, 15 min depois do apply, os 15 monitores estavam em OK
 - **O pai:** o ambiente sobe com o `ngo-service` parado, e o composto dispara. Falta fazer, no teste de falha provocada

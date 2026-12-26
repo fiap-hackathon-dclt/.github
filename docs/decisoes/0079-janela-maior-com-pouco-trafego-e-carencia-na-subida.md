@@ -1,6 +1,6 @@
 # 0079 — Janela de 10 minutos onde há pouco tráfego, e carência de 5 minutos na subida
 
-**Status:** aceita · **Domínio:** SRE · Observabilidade · **Data:** 25/12/2026 · **Fase:** 5 · **Validação:** parcial. No ar desde 25/12. Às 14h28 (Brasília), a janela de 10 min tinha cerca de 60 requests em cada um dos dois serviços, bem acima dos 20. Falta ver a carência de 5 min na próxima subida do ambiente
+**Status:** aceita · **Domínio:** SRE · Observabilidade · **Data:** 25/12/2026 · **Fase:** 5 · **Validação:** parcial. No ar desde 25/12. Às 14h28 (Brasília), a janela de 10 min tinha cerca de 60 requests em cada um dos dois serviços, bem acima dos 20. Em 26/12, na primeira subida com os monitores, nenhum disparou. A carência de 5 min ainda não foi posta à prova: sem erros e com p95 de até 18 ms, não havia o que segurar
 
 > Responde a pergunta do volume mínimo, em aberto na [0078](0078-limiares-dos-doze-monitores.md), e supera a janela dela em dois serviços.
 
@@ -55,6 +55,9 @@ Os limiares da 0078 não mudam.
 
 - **Se a carência vale na nossa subida.** O Datadog a aplica a um grupo "que não foi visto nas últimas 24 horas". O ambiente fica desligado umas 12 h, mas o monitor é recriado a cada manhã, e a documentação não diz qual dos dois conta. Confere-se na primeira subida com os monitores no ar. Se não valer, sobra um aviso falso raro na subida
 - **O L2 na subida.** Ele também é um p95, e a primeira doação processada é mais lenta. O limite de 1 s dá folga, mas isso não foi medido
+
+  > 26/12/2026 — medido: nos primeiros 10 min da subida, o p95 de cada minuto ficou entre 29 e 36 ms.
+
 - **Vários alertas para a mesma falha,** aberto desde a [0074](0074-doze-monitores-por-servico-e-pelo-caminho-da-doacao.md)
 
   > 25/12/2026 — respondido pela [0080](0080-cada-alerta-tem-um-papel-chamar-ou-informar.md): o crítico chama, e o aviso só informa.

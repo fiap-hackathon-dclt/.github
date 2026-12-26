@@ -4,26 +4,28 @@
 
 ## Sintoma
 
-Na subida do ambiente, a sonda do `donation-service` falha em dois momentos. O segundo vem depois de ela já ter funcionado, por 4 min 30 s num dia e por 8 min 30 s no outro. Horários de Brasília:
+Na subida do ambiente, a sonda do `donation-service` falha em dois momentos. O segundo vem depois de ela já ter funcionado, por 4 min a 8 min 30 s, conforme o dia. Horários de Brasília:
 
 | Dia | Nome criado no Route 53 | Primeira queda | Segunda queda | Disparos do alerta |
 |---|---|---|---|---|
 | 24/12 | 08:29:23 | 08:28:30 a 08:31:30 | 08:36:30 a 08:41:00 | 2 |
 | 25/12 | 09:37:53 | 09:36:00 a 09:39:30 | 09:48:30 a 09:49:30 | 1 |
+| 26/12 | 08:31:15 | 08:29:30 a 08:33:00 | 08:37:30 a 08:42:30 | 2 |
 
-Nos três disparos, o serviço não tinha nenhum defeito. Pela tabela da [ADR 0084](../decisoes/0084-severidade-por-impacto-e-urgencia.md), cada um seria um SEV1 e chamaria alguém à toa.
+Nos cinco disparos, o serviço não tinha nenhum defeito. Em 26/12, das 08:38 às 08:42, no meio da segunda queda, o `donation-service` atendeu 49 requests sem nenhum erro. Pela tabela da [ADR 0084](../decisoes/0084-severidade-por-impacto-e-urgencia.md), cada disparo seria um SEV1 e chamaria alguém à toa.
 
 ## Investigação
 
-1. **Onde a sonda parou.** Nas 28 leituras com falha, o nome não resolveu (`probe_ip_protocol` em 0), e ela nem tentou abrir a conexão. O ALB, o certificado e o serviço ficaram de fora
+1. **Onde a sonda parou.** Nas 47 leituras com falha dos três dias, o nome não resolveu (`probe_ip_protocol` em 0), e ela nem tentou abrir a conexão. O ALB, o certificado e o serviço ficaram de fora
 2. **Um engano no caminho.** No começo, o DNS foi descartado, porque o tempo da consulta vinha preenchido, de 3 a 38 ms. Essa métrica diz quanto a consulta demorou, e não se ela deu certo
 3. **Quem perguntou primeiro.** Foi o tráfego sintético, que sobe antes de o nome existir. Em 25/12, o log dele traz `lookup api.solidarytech.vitaolabs.com.br: no such host` desde as 09:34:28
-4. **Quanto tempo a resposta dura.** Somando 15 min à primeira pergunta, chega-se ao fim da segunda queda, nos dois dias:
+4. **Quanto tempo a resposta dura.** Somando 15 min à primeira pergunta, chega-se ao fim da segunda queda, nos três dias. Em 26/12, a conta foi feita antes de a queda acabar, e acertou:
 
 | Dia | Primeira pergunta | Mais 15 min | Última falha | Primeiro acerto |
 |---|---|---|---|---|
 | 24/12 | 08:26:04, início do contêiner | 08:41:04 | 08:41:00 | 08:41:30 |
 | 25/12 | 09:34:28, pelo log | 09:49:28 | 09:49:30 | 09:50:00 |
+| 26/12 | 08:27:57, pelo log | 08:42:57 | 08:42:30 | 08:43:00 |
 
 Em 20/12, a sonda foi instalada 2 h depois da subida, e as 906 leituras do dia deram certo.
 
@@ -42,7 +44,7 @@ Decidida em 26/12 na [ADR 0086](../decisoes/0086-carencia-na-sonda-e-nao-existe-
 - **Primeira queda:** a sonda do caminho não toca nos 10 min depois de o endereço ser pedido, porque o ambiente ainda está subindo
 - **Segunda queda:** o "não existe" passa a durar 1 min. É o TTL do registro SOA da zona, de 900 para 60 s
 
-Pendente: levar as duas ao ambiente e ver a primeira subida com elas. Até lá ninguém é chamado, porque os alertas ainda não têm destino.
+Pendente: levar as duas ao ambiente ([gitops #32](https://github.com/fiap-hackathon-dclt/solidarytech-gitops/pull/32) e [iac #34](https://github.com/fiap-hackathon-dclt/solidarytech-iac/pull/34)) e ver a primeira subida com elas. Até lá ninguém é chamado, porque os alertas ainda não têm destino.
 
 **Lição:** no DNS, perguntar cedo demais tem custo. O "não existe" pode continuar valendo por até 15 min depois que o nome já está no ar.
 
