@@ -1,8 +1,12 @@
 # 0078 — Os limiares dos doze monitores: agir na hora é com o Datadog, analisar é com o SLO
 
-**Status:** aceita, exceto na janela de dois serviços, superada pela [0079](0079-janela-maior-com-pouco-trafego-e-carencia-na-subida.md) · **Domínio:** SRE · Observabilidade · **Data:** 25/12/2026 · **Fase:** 5 · **Validação:** parcial. No ar desde 25/12, em OK com o tráfego normal ([0074](0074-doze-monitores-por-servico-e-pelo-caminho-da-doacao.md)). Falta ver um aviso e um crítico numa falha provocada
+**Status:** aceita, exceto na janela de dois serviços, superada pela [0079](0079-janela-maior-com-pouco-trafego-e-carencia-na-subida.md), e nos limites do E3 e do T1, superados pela [0088](0088-trafego-sintetico-sobe-para-5-por-segundo.md) · **Domínio:** SRE · Observabilidade · **Data:** 25/12/2026 · **Fase:** 5 · **Validação:** parcial. No ar desde 25/12, em OK com o tráfego normal ([0074](0074-doze-monitores-por-servico-e-pelo-caminho-da-doacao.md)). Falta ver um aviso e um crítico numa falha provocada
 
 > Responde a primeira pergunta em aberto da [0074](0074-doze-monitores-por-servico-e-pelo-caminho-da-doacao.md): a partir de quanto cada monitor avisa.
+
+> **26/12/2026, superada em parte pela [0088](0088-trafego-sintetico-sobe-para-5-por-segundo.md).**
+> - **O que caiu:** os limites do E3 (5 e 20) e do T1 (10 e 20), que contam doações e foram escolhidos para 9 por minuto. Com 42, passam a 25 e 80, e a 50 e 150.
+> - **O que continua valendo:** o E2 e todos os limites em porcentagem ou em tempo.
 
 > **25/12/2026, superada em parte pela [0079](0079-janela-maior-com-pouco-trafego-e-carencia-na-subida.md).**
 > - **O que caiu:** a janela de 5 min no E1 e no L1 do `analytics-service` e do `volunteer-service`. Passa a ser de 10 min.

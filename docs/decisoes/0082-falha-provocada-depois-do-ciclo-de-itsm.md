@@ -33,6 +33,8 @@ Três falhas testam os alertas **sem gastar budget**. Cada uma é uma linha no `
 | `volunteer-service` com a tabela errada | `AWS_DYNAMODB_TABLE` | E1, taxa de erro do serviço | 2 a 3 min |
 | `donation-service` com a fila errada | `AWS_SQS_URL` | E2, doação que não chegou à fila | ~2 min |
 
+> 26/12/2026 — com o limite novo da [0088](0088-trafego-sintetico-sobe-para-5-por-segundo.md), o T1 leva ~5 min, e não de 3 a 4.
+
 A primeira não perde nada, porque a fila guarda as doações. A terceira tem um custo: a doação fica salva, e quem doa recebe 201, mas ela nunca entra nos totais, porque o envio não é refeito.
 
 Os alertas de burn rate ([0062](0062-sete-alertas-do-slo-no-grafana.md)) só disparam com erro ou lentidão no próprio `donation-service`. Essa é a falha que gasta o budget.

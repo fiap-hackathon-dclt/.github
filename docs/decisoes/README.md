@@ -99,7 +99,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0063](0063-health-check-pelo-blackbox-numa-rota-de-dependencias.md) | O Blackbox exporter com Application própria e um `Probe`; a rota de dependências é publicada pelo ingress do serviço | aceita |
 | [0066](0066-dashboard-sre-com-cinco-paineis-por-slo.md) | O primeiro dashboard próprio: um JSON num ConfigMap lido pelo sidecar. Uma mudança feita na tela some no próximo sync | aceita |
 | [0068](0068-pod-espera-o-alb-antes-de-encerrar.md) | O chart base ganha `preStop` de 15 s e prazo de 45 s para encerrar: vale para os quatro serviços, sem mexer no código deles | aceita |
-| [0076](0076-so-o-cadastro-de-voluntarios-e-publicado.md) | O chart base deixa escolher o tipo de caminho do Ingress: o `volunteer-service` publica só `/volunteers`, exato | aceita |
+| [0076](0076-so-o-cadastro-de-voluntarios-e-publicado.md) | O chart base deixa escolher o tipo de caminho do Ingress: o `volunteer-service` publica só `/volunteers`, exato | aceita, exceto na divisão das chamadas |
 
 ### Documentação
 
@@ -156,7 +156,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0051](0051-exposicao-com-dominio-e-allowlist.md) | A zona do subdomínio e o certificado no `foundation`, que nunca é destruído; a delegação é o passo manual | aceita, exceto na delegação do subdomínio, na lista de IPs e no cadastro de voluntários |
 | [0052](0052-dns-do-dominio-na-cloudflare.md) | O DNS do `vitaolabs.com.br` passa para a Cloudflare, que delega `solidarytech` ao Route 53 por 4 registros NS: a Hostinger não aceita NS em subdomínio | aceita |
 | [0053](0053-allowlist-em-prefix-list-liberada-por-script.md) | A prefix list da allowlist no `foundation`, com as entradas fora do Terraform; o destroy a esvazia | aceita |
-| [0054](0054-trafego-sintetico-com-k6-no-fargate.md) | O gerador de tráfego no Fargate (ARM64), no stage `infra`: nasce no apply, morre no destroy, e grava o IP do NAT na allowlist | aceita, exceto no Fargate, no script, no liga e desliga e na proporção das chamadas |
+| [0054](0054-trafego-sintetico-com-k6-no-fargate.md) | O gerador de tráfego no Fargate (ARM64), no stage `infra`: nasce no apply, morre no destroy, e grava o IP do NAT na allowlist | aceita, exceto no Fargate, no script, no liga e desliga, na taxa e na proporção das chamadas |
 | [0057](0057-thanos-receive-com-disco-e-desligamento-antes-do-destroy.md) | O driver EBS CSI volta a ser ligado no `infra`, e a esteira de destroy ganha um passo: desligar o Receive e apagar o PVC antes de derrubar o cluster | aceita |
 | [0065](0065-stage-datadog-e-monitor-de-queda-total.md) | Stage `datadog`, com state próprio: os monitores nascem com o ambiente e caem antes dele | aceita, exceto em de onde o Terraform lê as keys |
 | [0069](0069-terraform-do-datadog-le-as-keys-da-aws.md) | O stage `datadog` lê as keys com `ephemeral`: o valor não vai para o state nem para o plan | aceita |
@@ -195,7 +195,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0050](0050-prometheus-em-duas-zonas-com-thanos.md) | O SLO de 30 dias é medido de verdade, e a perda de um disco ou de uma zona não apaga o histórico | aceita, exceto no disco, na ordem e no sidecar |
 | [0056](0056-thanos-sem-disco-antes-do-slo.md) | O Thanos vem antes do SLO e sem disco: o histórico de dias fica no S3, e cada destroy perde até ~3 h, o bloco ainda aberto | aceita, exceto no sidecar, na perda no destroy, no disco do Receive e no chart guardado |
 | [0057](0057-thanos-receive-com-disco-e-desligamento-antes-do-destroy.md) | O Receive no lugar do sidecar: os dados saem do Prometheus em segundos, e o destroy deixa de perder o bloco aberto | aceita |
-| [0054](0054-trafego-sintetico-com-k6-no-fargate.md) | Tráfego sintético a 1 req/s, com taxa fixa, pelo mesmo caminho de um usuário: sem ele, o SLO não teria o que medir | aceita, exceto no Fargate, no script, no liga e desliga e na proporção das chamadas |
+| [0054](0054-trafego-sintetico-com-k6-no-fargate.md) | Tráfego sintético a 1 req/s, com taxa fixa, pelo mesmo caminho de um usuário: sem ele, o SLO não teria o que medir | aceita, exceto no Fargate, no script, no liga e desliga, na taxa e na proporção das chamadas |
 | [0055](0055-trafego-sintetico-com-k6-num-pod-no-cluster.md) | O gerador é um pod no cluster chamando a URL pública: passa pelas mesmas peças que a task do Fargate, sem um segundo orquestrador | aceita |
 | [0059](0059-slis-e-slos-do-donation-service.md) | Os SLIs vêm do mesmo histograma HTTP do OTel, contados por requisição; um 502 gerado pelo ALB fica fora deles | aceita |
 | [0060](0060-o-alerta-nasce-onde-o-dado-mora.md) | As duas pilhas com papéis separados: o Prometheus mede o acordo, o Datadog detecta e responde; o alerta nasce onde o dado mora | aceita |
@@ -208,12 +208,13 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0073](0073-golden-signals-no-datadog.md) | O Datadog passa a receber também as métricas dos pods, pelo Collector, e as do RDS e do SQS, pela integração com a AWS | aceita |
 | [0074](0074-doze-monitores-por-servico-e-pelo-caminho-da-doacao.md) | Os monitores usam o que os traces já trazem: requisições, envio à fila e processamento | aceita |
 | [0066](0066-dashboard-sre-com-cinco-paineis-por-slo.md) | O dashboard lê só as séries gravadas, então mostra a mesma conta que os alertas usam | aceita |
-| [0076](0076-so-o-cadastro-de-voluntarios-e-publicado.md) | O k6 passa a cadastrar voluntários em 10% das chamadas, e o `volunteer-service` ganha tráfego para medir | aceita |
-| [0078](0078-limiares-dos-doze-monitores.md) | Os 12 monitores olham 5 minutos e têm dois degraus, aviso e crítico, com os mesmos valores nos 4 serviços | aceita, exceto na janela de dois serviços |
+| [0076](0076-so-o-cadastro-de-voluntarios-e-publicado.md) | O k6 passa a cadastrar voluntários em 10% das chamadas, e o `volunteer-service` ganha tráfego para medir | aceita, exceto na divisão das chamadas |
+| [0078](0078-limiares-dos-doze-monitores.md) | Os 12 monitores olham 5 minutos e têm dois degraus, aviso e crítico, com os mesmos valores nos 4 serviços | aceita, exceto na janela de dois serviços e nos limites da fila |
 | [0079](0079-janela-maior-com-pouco-trafego-e-carencia-na-subida.md) | Os dois serviços com menos tráfego usam janela de 10 minutos, e um serviço que acabou de subir tem 5 minutos de carência | aceita |
 | [0080](0080-cada-alerta-tem-um-papel-chamar-ou-informar.md) | No Datadog, o papel é o nível do monitor: crítico chama, aviso informa. No Grafana, é um rótulo em cada alerta | aceita, exceto no papel de 10 situações |
 | [0081](0081-sem-dado-contagem-vale-zero-e-latencia-fica-cinza.md) | Um nome de métrica errado aparece em cinza na latência, em vez de deixar tudo verde para sempre; os nomes foram testados na versão do Collector do cluster | aceita |
 | [0085](0085-um-incidente-por-falha.md) | Um monitor composto do Datadog confere se o `ngo-service` deu erro antes de tocar pelas falhas na fila; entre Datadog e Grafana, cada alerta olha só o seu trecho | aceita |
+| [0088](0088-trafego-sintetico-sobe-para-5-por-segundo.md) | O k6 passa a 5 requisições por segundo, e cada uma das 6 rotas fica acima do mínimo que o Watchdog acompanha | aceita |
 
 ### Segurança
 
@@ -238,12 +239,12 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0042](0042-environment-production-e-o-que-muda-producao.md) | Os segredos digitados como secrets do environment, legíveis só por jobs da `main` | aceita |
 | [0051](0051-exposicao-com-dominio-e-allowlist.md) | Nada exposto a quem não está na lista de IPs; liberar um IP é um workflow versionado, sem credencial da AWS | aceita, exceto na delegação do subdomínio, na lista de IPs e no cadastro de voluntários |
 | [0053](0053-allowlist-em-prefix-list-liberada-por-script.md) | Os IPs liberados ficam só na AWS, nunca no Git nem em log público; liberar é um script com credencial da AWS, e o destroy limpa a lista | aceita |
-| [0054](0054-trafego-sintetico-com-k6-no-fargate.md) | O gerador sai pelo NAT, e só o IP do NAT do dia entra na allowlist, gravado e removido pelo Terraform | aceita, exceto no Fargate, no script, no liga e desliga e na proporção das chamadas |
+| [0054](0054-trafego-sintetico-com-k6-no-fargate.md) | O gerador sai pelo NAT, e só o IP do NAT do dia entra na allowlist, gravado e removido pelo Terraform | aceita, exceto no Fargate, no script, no liga e desliga, na taxa e na proporção das chamadas |
 | [0056](0056-thanos-sem-disco-antes-do-slo.md) | Um chart de terceiro sem assinatura e com um mantenedor só entra com versão fixa, imagem por digest, sha256 registrado e revisão do que ele cria | aceita, exceto no sidecar, na perda no destroy, no disco do Receive e no chart guardado |
 | [0058](0058-chart-do-thanos-baixado-como-os-outros.md) | Riscos aceitos: uma versão regravada do chart do Thanos chegaria ao cluster; sobram a imagem por digest e a revisão do render | aceita |
 | [0069](0069-terraform-do-datadog-le-as-keys-da-aws.md) | A Application key do Datadog segue a regra da 0040: digitada no GitHub, lida da AWS. O Collector não a recebe | aceita |
 | [0071](0071-plan-do-datadog-com-a-permissao-que-ja-existe.md) | Nenhuma permissão nova para a role de plan: ela só lê as keys do Datadog com o ambiente ligado | aceita |
-| [0076](0076-so-o-cadastro-de-voluntarios-e-publicado.md) | O cadastro de voluntários fica público para os IPs liberados; a lista, com nome e e-mail, continua fechada | aceita |
+| [0076](0076-so-o-cadastro-de-voluntarios-e-publicado.md) | O cadastro de voluntários fica público para os IPs liberados; a lista, com nome e e-mail, continua fechada | aceita, exceto na divisão das chamadas |
 
 ### Serviços
 
@@ -284,13 +285,14 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0072](0072-monitor-de-queda-total-avisa-pela-falta-de-dados.md) | A queda total vira aviso pela falta de dados, sem alarme falso quando o ambiente sobe | aceita |
 | [0073](0073-golden-signals-no-datadog.md) | Latência, tráfego, erros e saturação viram monitores para os 4 serviços e a fila das doações, em três etapas | aceita |
 | [0074](0074-doze-monitores-por-servico-e-pelo-caminho-da-doacao.md) | Doze monitores: p95 e erro por serviço, mais 4 no caminho da fila, onde uma doação se perde com o SLO em 100% | aceita |
-| [0078](0078-limiares-dos-doze-monitores.md) | Erro em 5% e 10%, p95 em 250 e 500 ms: o Datadog é para agir na hora, e o SLO, para analisar e melhorar | aceita, exceto na janela de dois serviços |
+| [0078](0078-limiares-dos-doze-monitores.md) | Erro em 5% e 10%, p95 em 250 e 500 ms: o Datadog é para agir na hora, e o SLO, para analisar e melhorar | aceita, exceto na janela de dois serviços e nos limites da fila |
 | [0079](0079-janela-maior-com-pouco-trafego-e-carencia-na-subida.md) | Um request sozinho nunca dispara um alerta: janela maior onde há pouco tráfego, em vez de 12 monitores a mais | aceita |
 | [0080](0080-cada-alerta-tem-um-papel-chamar-ou-informar.md) | Só chamam o crítico do Datadog, a queda total e a sonda; o SLO vira notificação. Com o banco do `donation-service` fora, disparam 5 e chamam 2 | aceita, exceto no papel de 10 situações |
 | [0081](0081-sem-dado-contagem-vale-zero-e-latencia-fica-cinza.md) | Latência sem tráfego não finge que está tudo bem, e a conta da fila desconta o que falhou, para uma falha só não disparar dois monitores | aceita |
 | [0082](0082-falha-provocada-depois-do-ciclo-de-itsm.md) | Derrubar o `donation-service` por 8 min gastaria quase 5 vezes o budget do mês, e ainda não há quem chamar; três falhas sem custo de budget ficam prontas para depois | aceita |
 | [0084](0084-severidade-por-impacto-e-urgencia.md) | O prazo do SEV1 sai do error budget: 18 min de queda total por mês, menos 3 até o alerta disparar | aceita, exceto em quando o E3 toca |
 | [0085](0085-um-incidente-por-falha.md) | A sonda vira duas: a do caminho toca em 2 min, e a completa espera 15, como seguro para quando o Datadog não avisar | aceita |
+| [0088](0088-trafego-sintetico-sobe-para-5-por-segundo.md) | Os dois alertas que contam doações ganham limites novos, tirados do teto de falhas do `analytics-service`, e não da proporção do tráfego | aceita |
 | [0077](0077-get-donations-paginado-por-marcador.md) | A degradação que o SLO mostrou é corrigida no código; o GET continua no SLI | aceita |
 | [0068](0068-pod-espera-o-alb-antes-de-encerrar.md) | Um deploy deixa de derrubar doações: o pod antigo atende por mais 15 s enquanto o ALB para de usá-lo | aceita |
 
@@ -389,6 +391,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0085](0085-um-incidente-por-falha.md) | Um incidente por falha: antes de tocar, o alerta filho confere o pai | 25/12 |
 | [0086](0086-carencia-na-sonda-e-nao-existe-mais-curto-no-dns.md) | A subida não chama ninguém: carência na sonda e um "não existe" mais curto no DNS | 26/12 |
 | [0087](0087-o-mesmo-aviso-uma-vez-por-subida.md) | O mesmo aviso chega uma vez por subida, e não a cada 4 horas | 26/12 |
+| [0088](0088-trafego-sintetico-sobe-para-5-por-segundo.md) | O tráfego sintético sobe de 1 para 5 requisições por segundo | 26/12 |
 
 ---
 

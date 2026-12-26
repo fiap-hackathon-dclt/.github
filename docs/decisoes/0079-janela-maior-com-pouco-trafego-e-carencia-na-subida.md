@@ -44,6 +44,8 @@ Os limiares da 0078 não mudam.
 
 **Aumentar o tráfego do k6 nos dois serviços menores.** Também resolveria, e o SRE Workbook sugere tráfego artificial para serviços com pouco uso. Mas mudaria o volume que serve de base às medições já feitas.
 
+> 26/12/2026 — feito pela [0088](0088-trafego-sintetico-sobe-para-5-por-segundo.md), por outro motivo: a IA do Datadog só acompanha uma rota a partir de 0,5 requisição por segundo. A janela de 10 min continua.
+
 ## Consequências
 
 - **Detecção um pouco mais lenta nos dois serviços menores:** numa queda total, o E1 crítico precisa de ~1 min de erros, em vez de ~30 s
