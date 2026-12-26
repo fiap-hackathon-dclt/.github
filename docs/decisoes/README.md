@@ -179,6 +179,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0092](0092-pagerduty-em-stage-propria-fora-do-destroy.md) | O histórico do PagerDuty sobrevive ao destroy da noite, e só essa stage quebra se o plano gratuito acabar | aceita |
 | [0093](0093-datadog-chega-ao-slack-por-webhook.md) | O Slack recebe os alertas por um app nosso: trocar a conta do Datadog não pede nenhum clique lá | aceita |
 | [0094](0094-pagerduty-recebe-so-o-que-toca.md) | Só SEV1 e SEV2 abrem incidente e tocam até 10 vezes; o SEV3 avisa uma vez no Slack, e a mensagem mostra o nível | aceita |
+| [0095](0095-datadog-abre-e-fecha-incidente-por-webhook.md) | Dois webhooks, um que abre e outro que fecha, no lugar da integração nativa: o texto do incidente é nosso | aceita |
 
 ### Observabilidade
 
@@ -254,6 +255,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0058](0058-chart-do-thanos-baixado-como-os-outros.md) | Riscos aceitos: uma versão regravada do chart do Thanos chegaria ao cluster; sobram a imagem por digest e a revisão do render | aceita |
 | [0069](0069-terraform-do-datadog-le-as-keys-da-aws.md) | A Application key do Datadog segue a regra da 0040: digitada no GitHub, lida da AWS. O Collector não a recebe | aceita |
 | [0093](0093-datadog-chega-ao-slack-por-webhook.md) | O endereço do webhook do Slack entra no state do Terraform, ao contrário das keys do Datadog: quem o tem só publica no canal | aceita |
+| [0095](0095-datadog-abre-e-fecha-incidente-por-webhook.md) | O token que pode tudo na conta do PagerDuty não vai para o Datadog nem para o state: lá fica só a chave que abre e fecha incidentes | aceita |
 | [0071](0071-plan-do-datadog-com-a-permissao-que-ja-existe.md) | Nenhuma permissão nova para a role de plan: ela só lê as keys do Datadog com o ambiente ligado | aceita |
 | [0076](0076-so-o-cadastro-de-voluntarios-e-publicado.md) | O cadastro de voluntários fica público para os IPs liberados; a lista, com nome e e-mail, continua fechada | aceita, exceto na divisão das chamadas |
 
@@ -411,6 +413,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0092](0092-pagerduty-em-stage-propria-fora-do-destroy.md) | O PagerDuty mora numa stage própria, que nunca é destruída | 26/12 |
 | [0093](0093-datadog-chega-ao-slack-por-webhook.md) | O Datadog chega ao Slack por webhook, e não pela integração nativa | 26/12 |
 | [0094](0094-pagerduty-recebe-so-o-que-toca.md) | O PagerDuty recebe só o que toca, e toca a cada 5 minutos | 26/12 |
+| [0095](0095-datadog-abre-e-fecha-incidente-por-webhook.md) | O Datadog abre e fecha o incidente no PagerDuty por webhook | 26/12 |
 
 ---
 

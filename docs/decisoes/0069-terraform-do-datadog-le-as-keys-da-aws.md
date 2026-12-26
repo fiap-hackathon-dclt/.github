@@ -26,7 +26,7 @@ O `terraform-apply.yml` da `reusable-workflows` também não declara essas keys.
 
 **Um `data source` comum no lugar do `ephemeral`.** O valor das keys ficaria gravado no state.
 
-> 26/12/2026 — para as keys, nada muda. O endereço do webhook do Slack entra no state, porque o recurso dele não aceita `ephemeral` ([0093](0093-datadog-chega-ao-slack-por-webhook.md)).
+> 26/12/2026 — para as keys, nada muda. O endereço do webhook do Slack entra no state, porque o recurso dele não aceita `ephemeral` ([0093](0093-datadog-chega-ao-slack-por-webhook.md)). A chave da integração do PagerDuty entra pelo mesmo motivo ([0095](0095-datadog-abre-e-fecha-incidente-por-webhook.md)).
 
 ## Consequências
 

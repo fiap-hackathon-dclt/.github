@@ -40,6 +40,9 @@ Há também o SEV3, como uma lista de voluntários lenta. Pela 0084, ele iria pa
 ## O que esta decisão não resolve
 
 - **Onde fica o token do PagerDuty.** O Terraform precisa dele para criar o serviço e para ligar o Datadog à conta
+
+  > 26/12/2026 — respondido pela [0095](0095-datadog-abre-e-fecha-incidente-por-webhook.md): só na stage `pagerduty`. O Datadog não recebe o token, e abre e fecha o incidente por webhook, com a chave da integração.
+
 - **Por onde o celular toca:** aplicativo, SMS ou ligação. É uma [escolha no perfil](https://docs.pagerduty.com/account-admin/user-profile/notification-rules) de quem está de plantão, e não passa pelo Terraform
 - **Como o nível entra na mensagem.** Fica para quando o código for escrito
 
