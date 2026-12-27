@@ -1,6 +1,6 @@
 # 0100 — O alerta acorda a IA por SNS, SQS e KEDA
 
-**Status:** aceita · **Domínio:** AIOps · Observabilidade · **Data:** 27/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 27/12, às 12h12, uma mensagem de teste publicada no tópico chegou à fila em cerca de 3 s. Às 14h37, outra mensagem percorreu o caminho todo: o KEDA criou o pod, os fatos chegaram ao Slack em 70 s e o pod terminou. Falta ver o Grafana e o Datadog publicarem
+**Status:** aceita · **Domínio:** AIOps · Observabilidade · **Data:** 27/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 27/12, às 12h12, uma mensagem de teste publicada no tópico chegou à fila em cerca de 3 s. Às 14h37, outra mensagem percorreu o caminho todo: o KEDA criou o pod, os fatos chegaram ao Slack em 70 s e o pod terminou. Às 15h42, o Grafana do cluster publicou um alerta de teste, e os fatos chegaram em 57 s. Falta ver um alerta real passar pela rota e o Datadog publicar
 
 ## Contexto
 
@@ -47,9 +47,13 @@ Datadog ─┘                              └─→ termina e desliga
 - **O Datadog ganha uma integração com a AWS, que hoje não existe.** É uma permissão para uma conta de fora, limitada a publicar neste tópico
 - **A volta ao normal também pode chegar na fila.** O serviço precisa reconhecê-la e não analisar
 
+  > 27/12/2026 — o Grafana não a manda para o tópico ([PR #40](https://github.com/fiap-hackathon-dclt/solidarytech-gitops/pull/40)): ela segue só para o Slack. O serviço continua sabendo ignorá-la, porque o Datadog ainda vai entrar.
+
 ## O que esta decisão não resolve
 
 - **Se os dois envios funcionam.** Nenhum foi testado
+
+  > 27/12/2026 — o do Grafana funciona ([PR #40](https://github.com/fiap-hackathon-dclt/solidarytech-gitops/pull/40)), com uma role própria e sem chave guardada. O teste foi pelo botão da tela, que fala direto com o destino e manda um alerta de exemplo, sem severidade nem serviço. A rota dos SEV1 e SEV2 foi testada fora do cluster, com os arquivos do PR: as duas sondas chegaram com os seis campos preenchidos. O do Datadog ainda falta.
 - **Se o serviço é um ScaledJob ou um ScaledObject.** A 0020 escolheu o ScaledJob para o importador de relatórios, um caso parecido
 
   > 27/12/2026 — `ScaledJob`, um pod por mensagem ([PR #39](https://github.com/fiap-hackathon-dclt/solidarytech-gitops/pull/39)). O serviço trabalha e sai, e um `Deployment` o subiria de novo, sem parar. São até 8 pods juntos, um por alerta grave que existe hoje, e 8 min no máximo para cada um, menos que os 10 min em que a fila esconde a mensagem. O KEDA conta só a mensagem que ninguém pegou: no padrão, um pod que morresse no meio faria nascer pods inúteis até ela reaparecer.
