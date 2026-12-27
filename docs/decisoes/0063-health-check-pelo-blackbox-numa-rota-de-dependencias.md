@@ -54,6 +54,9 @@ O artigo da AWS sobre health checks separa a verificação **rasa** (o processo 
 ## O que esta decisão não resolve
 
 - A sonda dos outros serviços
+
+  > 27/12/2026 — respondido pela [0097](0097-uma-sonda-de-health-por-microsservico.md): uma sonda no `/health` de cada um dos quatro, por dentro do cluster, sem alerta.
+
 - O que a rota testa além do banco, como a fila SQS
 
   > 20/12/2026 — respondido na etapa do código. A rota é **`/donations/health`** e testa **só o banco**, com limite de 2 s.

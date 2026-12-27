@@ -227,6 +227,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0090](0090-dashboard-de-negocio-no-grafana.md) | Quanto foi arrecadado, quantas doações e para qual causa, no Grafana, com a métrica que o `analytics-service` já emitia; nada de erro ou latência nele | aceita |
 | [0093](0093-datadog-chega-ao-slack-por-webhook.md) | Datadog e Grafana mandam para o mesmo webhook do Slack; o gráfico vai como link de imagem | aceita |
 | [0096](0096-dashboard-do-blackbox-com-um-row-por-endereco.md) | As sondas ganham uma tela: um seletor de endereço, um row para cada um, e o tempo separado em DNS, conexão, TLS, espera e transferência | aceita |
+| [0097](0097-uma-sonda-de-health-por-microsservico.md) | Mais quatro sondas, no `/health` de cada serviço, por dentro do cluster; as da URL pública continuam as únicas com alerta | aceita |
 
 ### Segurança
 
@@ -311,6 +312,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0091](0091-mttr-sai-do-registro-de-cada-incidente.md) | O MTTR é medido no serviço, e não no alerta, e mostra se o tempo foi gasto em detectar, assumir ou resolver; as horas com o ambiente desligado não contam em métrica nenhuma | aceita |
 | [0077](0077-get-donations-paginado-por-marcador.md) | A degradação que o SLO mostrou é corrigida no código; o GET continua no SLI | aceita |
 | [0068](0068-pod-espera-o-alb-antes-de-encerrar.md) | Um deploy deixa de derrubar doações: o pod antigo atende por mais 15 s enquanto o ALB para de usá-lo | aceita |
+| [0097](0097-uma-sonda-de-health-por-microsservico.md) | As sondas de dentro e as de fora, juntas, separam a queda de um serviço, da entrada e do cluster | aceita |
 
 ---
 
@@ -416,6 +418,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0094](0094-pagerduty-recebe-so-o-que-toca.md) | O PagerDuty recebe só o que toca, e toca a cada 5 minutos | 26/12 |
 | [0095](0095-datadog-abre-e-fecha-incidente-por-webhook.md) | O Datadog abre e fecha o incidente no PagerDuty por webhook | 26/12 |
 | [0096](0096-dashboard-do-blackbox-com-um-row-por-endereco.md) | Dashboard do Blackbox, com um row por endereço testado | 27/12 |
+| [0097](0097-uma-sonda-de-health-por-microsservico.md) | Uma sonda de health por microsserviço, por dentro do cluster | 27/12 |
 
 ---
 

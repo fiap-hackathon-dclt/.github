@@ -45,6 +45,9 @@ O usuário pediu um dashboard a partir de um que já existe no Grafana Labs, com
 ## O que esta decisão não resolve
 
 - **Quais outros endereços testar,** e se a falha deles deve chamar alguém
+
+  > 27/12/2026 — respondido pela [0097](0097-uma-sonda-de-health-por-microsservico.md): o `/health` dos quatro microsserviços, por dentro do cluster, e nenhum chama ninguém. O dashboard passou de dois para seis rows.
+
 - **Por que o DNS demora nesses picos.** Não foi investigado
 
 ## Onde aprofundar
