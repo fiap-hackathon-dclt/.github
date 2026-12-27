@@ -57,6 +57,9 @@ Os alertas de burn rate ([0062](0062-sete-alertas-do-slo-no-grafana.md)) só dis
 ## O que esta decisão não resolve
 
 - **Se a falha vem antes ou depois do microsserviço de AIOps** ([0032](0032-copiloto-de-troubleshooting-com-ia.md)). Repetir a mesma falha sem ele e com ele mediria quanto ele reduz o tempo de recuperação
+
+  > 27/12/2026 — vem depois. O usuário pôs o serviço de AIOps na frente, e é nas falhas provocadas que a IA será avaliada ([0098](0098-auxiliar-de-diagnostico-com-ia-para-sev1-e-sev2.md)). Só SEV1 e SEV2 a acordam. Das três falhas da tabela, só a do `donation-service` com a fila errada chega a SEV2. As outras duas são SEV3 e testam só o alerta.
+
 - **Como provocar o erro no `donation-service`:** pelo Git ou pelo AWS FIS, que cobra US$ 0,10 por minuto de ação. Uma configuração de banco errada não serve. Pela leitura do código, o pod novo não sobe, e os antigos seguem atendendo
 
 ## Onde aprofundar

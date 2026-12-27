@@ -1,0 +1,91 @@
+# 0099 — A investigação tem perguntas fixas e, depois, a IA livre
+
+**Status:** aceita · **Domínio:** AIOps · Observabilidade · **Data:** 27/12/2026 · **Fase:** 5 · **Validação:** não validada
+
+## Contexto
+
+A [0098](0098-auxiliar-de-diagnostico-com-ia-para-sev1-e-sev2.md) criou o auxiliar. Falta dizer como ele investiga, o que pode ler e o que entrega.
+
+A [0032](0032-copiloto-de-troubleshooting-com-ia.md) preferia um fluxo fixo, com uma pergunta só ao modelo. O usuário imaginou mais: uma IA que consulta o que precisar para ligar o problema à causa.
+
+## Decisão
+
+**1. As perguntas de sempre, pelo código, sem gastar tokens:**
+- Qual alerta disparou, e desde quando?
+- O que mudou na última hora: deploy, Terraform ou AWS?
+- Quais erros apareceram nos logs?
+- Em que ponto o trace quebra?
+- Como estão os pods e os serviços vizinhos?
+
+**2. A investigação livre.** A IA recebe esse resumo, levanta hipóteses e consulta o que precisar para confirmar ou descartar cada uma.
+
+**O que ele lê:**
+
+| Fonte | Para quê |
+|---|---|
+| **Prometheus e Thanos** | Tráfego, erro, latência e CPU |
+| **Loki** | Os logs das últimas 24 h |
+| **Cluster** | Pods, reinícios e eventos, sem acesso aos Secrets |
+| **GitHub** | Deploys, Terraform, ADRs e desafios. Os repositórios são públicos, e não precisa de senha |
+| **AWS** | O que mudou na conta, e o estado do banco e da fila |
+| **Datadog, opcional** | Os traces, que só existem lá |
+
+**Os limites:**
+
+| Limite | Valor | Quando chega nele |
+|---|---|---|
+| Consultas livres | 15 por análise | Entrega o que achou até ali |
+| Tempo | 5 min por análise | Entrega o que achou até ali |
+| O mesmo alerta | 1 vez por hora | Não analisa de novo. Um alerta diferente sempre é analisado |
+
+**A mensagem no Slack,** no formato aprovado, com os números do [desafio 0032](../desafios/0032-get-donations-sem-paginacao.md):
+
+> **Diagnóstico: `donation-service`, lentidão no `GET /donations`**
+>
+> **Hipótese** (confiança alta): a rota devolve a tabela inteira, e a tabela cresceu o dia todo.
+>
+> **Evidências:** às 9h, 232 doações e 8 ms (p95). Às 19h, 5.596 doações e 106 ms. O `POST` ficou entre 5 e 9 ms.
+>
+> **O que fazer:** devolver a lista em páginas. Aumentar a CPU só alivia.
+>
+> **O que não consegui ver:** nada relevante ficou de fora.
+>
+> *Quem confirma o diagnóstico é o analista.*
+
+**As três regras da mensagem:** toda hipótese vem com evidência, ela pode dizer "não sei", e ela diz o que não conseguiu consultar.
+
+## Por que assim
+
+O caso do `volunteer-service` em 24/12 ([desafio 0044](../desafios/0044-permissao-certa-e-acesso-negado.md)) mostra o papel de cada passo:
+
+- **Só o primeiro passo diria "foi o deploy",** e talvez sugerisse um rollback sem necessidade. Os erros começaram junto com ele
+- **O segundo acharia a permissão na AWS,** trocada 34 s depois do deploy. Era só esperar
+- **Só o segundo passo** começaria cada análise do zero, mais cara e menos previsível
+
+## Alternativas descartadas
+
+**Só o fluxo fixo, como na 0032.** Previsível e barato, mas não vai atrás de uma pista que ninguém previu.
+
+**Só a IA livre.** Gastaria tokens para descobrir o que o código já sabe perguntar.
+
+**O Grafana como fonte.** Ele mostra dados que já vêm do Prometheus, do Thanos e do Loki.
+
+**O PagerDuty como fonte.** Ele diz quem foi chamado, e isso não ajuda a achar a causa.
+
+## Consequências
+
+- **Sem o Datadog, a análise sai sem os traces,** e a mensagem avisa. O nosso cluster não guarda nenhum
+- **Um texto malicioso num log pode enganar a IA** (0032). O estrago fica limitado: ela só lê, não vê os Secrets, e a hipótese passa por uma pessoa
+- **Os limites são um ponto de partida,** e não uma medição. Ficam como configuração
+- **As fontes entram aos poucos:** primeiro as do cluster, depois o GitHub e a AWS, e o Datadog por último
+
+## O que esta decisão não resolve
+
+- **Como ler o Datadog:** pela API ou pelo MCP Server, a preferência da 0032
+- **As permissões exatas de leitura** no cluster e na AWS
+- **As instruções que o modelo recebe**
+
+## Onde aprofundar
+
+- [*Building effective agents*](https://www.anthropic.com/engineering/building-effective-agents), da Anthropic: a diferença entre um fluxo fixo e um agente, e quando cada um vale a pena.
+- [*LLM01: Prompt Injection*](https://genai.owasp.org/llmrisk/llm01-prompt-injection/), da OWASP: como um texto lido pelo modelo vira instrução.

@@ -47,6 +47,18 @@ Quando uma pergunta de *O que esta decisão não resolve* é respondida, o texto
 
 As tabelas são escritas à mão: a descrição de cada linha diz por que aquela decisão importa **naquele domínio**, e isso não sai do título.
 
+### AIOps
+
+| # | Decisão | Status |
+|---|---|---|
+| [0032](0032-copiloto-de-troubleshooting-com-ia.md) | A ideia que deu origem ao auxiliar. O post-mortem automatizado e a IA que age sozinha continuam em aberto | proposta, exceto no diagnóstico |
+| [0067](0067-portal-de-finops-e-aiops-reutilizavel.md) | O portal que junta AIOps e FinOps, reutilizável em outros projetos | proposta |
+| [0098](0098-auxiliar-de-diagnostico-com-ia-para-sev1-e-sev2.md) | A IA auxilia, e o diagnóstico final é do analista; só lê, só SEV1 e SEV2 a acordam, e não há teto por dia | aceita |
+| [0099](0099-perguntas-fixas-e-depois-a-ia-livre.md) | Primeiro as perguntas de sempre, pelo código e sem tokens; depois a IA consulta o que precisar, até 15 vezes e em 5 min | aceita |
+| [0100](0100-o-alerta-acorda-a-ia-por-sns-sqs-e-keda.md) | Grafana e Datadog publicam no SNS, a fila guarda, e o KEDA liga o serviço, que desliga ao terminar | aceita |
+| [0101](0101-openai-com-o-modelo-luna.md) | OpenAI com o Luna, a partir de US$ 5 de crédito; o modelo é configuração, e o Sol é o próximo a tentar | aceita |
+| [0102](0102-a-ia-grava-cada-passo-e-o-portal-vem-depois.md) | Uma tabela é a memória do serviço e guarda cada passo; o portal vem em fatias, sobre esses dados | aceita |
+
 ### CI/CD
 
 | # | Decisão | Status |
@@ -137,6 +149,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0056](0056-thanos-sem-disco-antes-do-slo.md) | Sem EBS: um disco não guardaria nada entre os destroys e deixaria volumes pagos; o histórico no S3 sai por ~US$ 0,30/mês (medido, com as duas réplicas), contra ~US$ 248 no Managed Prometheus | aceita, exceto no sidecar, na perda no destroy, no disco do Receive e no chart guardado |
 | [0057](0057-thanos-receive-com-disco-e-desligamento-antes-do-destroy.md) | Um disco gp3 de ~10 GiB no Receive, ~US$ 0,30/mês, apagado no destroy para não ficar órfão e pago | aceita |
 | [0067](0067-portal-de-finops-e-aiops-reutilizavel.md) | Ideia em aberto: um portal fino de FinOps e AIOps, reutilizável, para depois do obrigatório. Traz o alerta de que a recomendação nativa da AWS pode vir vazia num ambiente recriado todo dia | proposta |
+| [0101](0101-openai-com-o-modelo-luna.md) | ~US$ 0,01 por análise, contra ~US$ 0,25 num modelo maior; o gasto é gravado a cada uma, com aviso aos US$ 4 dos US$ 5 | aceita |
 
 ### IaC
 
@@ -180,6 +193,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0093](0093-datadog-chega-ao-slack-por-webhook.md) | O Slack recebe os alertas por um app nosso: trocar a conta do Datadog não pede nenhum clique lá | aceita |
 | [0094](0094-pagerduty-recebe-so-o-que-toca.md) | Só SEV1 e SEV2 abrem incidente e tocam até 10 vezes; o SEV3 avisa uma vez no Slack, e a mensagem mostra o nível | aceita |
 | [0095](0095-datadog-abre-e-fecha-incidente-por-webhook.md) | Três webhooks, dois que abrem, um por nível, e um que fecha, no lugar da integração nativa: o texto do incidente é nosso | aceita |
+| [0098](0098-auxiliar-de-diagnostico-com-ia-para-sev1-e-sev2.md) | Tocou o celular, a IA investiga: uma hipótese chega ao Slack depois do aviso, e o SEV3 fica sem diagnóstico | aceita |
 
 ### Observabilidade
 
@@ -191,7 +205,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0015](0015-processamento-filho-do-trace-da-doacao.md) | O processamento de cada mensagem é filho do trace da doação, com link: uma linha do tempo só no APM | aceita |
 | [0017](0017-analytics-se-declara-doente-quando-o-laco-para.md) | O `/health` responde 503 se o laço parar; logs em JSON | aceita |
 | [0010](0010-consumidor-soma-arrecadacao-por-causa.md) | A métrica de arrecadação leva só o rótulo de causa, para não multiplicar séries cobradas no APM | aceita |
-| [0032](0032-copiloto-de-troubleshooting-com-ia.md) | Ideia em aberto: um copiloto de troubleshooting com a IA da AWS, além do Watchdog do Datadog | proposta |
+| [0032](0032-copiloto-de-troubleshooting-com-ia.md) | A ideia de um copiloto de troubleshooting com a IA da AWS, além do Watchdog do Datadog | proposta, exceto no diagnóstico |
 | [0038](0038-observabilidade-collector-no-meio-pilha-no-gitops.md) | A pilha do ToggleMaster com o Collector no meio: os serviços conhecem um endereço só, e a plataforma entra antes do código | aceita, exceto no disco do Prometheus |
 | [0041](0041-workflow-proprio-para-a-observabilidade.md) | As contas das ferramentas de observabilidade têm workflow próprio: na troca de trial, gravar a key e remontar a conta é um clique | aceita |
 | [0044](0044-conta-do-datadog-trocavel.md) | A plataforma sobe sem conta; uma conta nova se remonta sozinha, pelo Collector e pelo Terraform | aceita, exceto na esteira e no nome do stage do Datadog |
@@ -228,6 +242,8 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0093](0093-datadog-chega-ao-slack-por-webhook.md) | Datadog e Grafana mandam para o mesmo webhook do Slack; o gráfico vai como link de imagem | aceita |
 | [0096](0096-dashboard-do-blackbox-com-um-row-por-endereco.md) | As sondas ganham uma tela: um seletor de endereço, um row para cada um, e o tempo separado em DNS, conexão, TLS, espera e transferência | aceita |
 | [0097](0097-uma-sonda-de-health-por-microsservico.md) | Mais quatro sondas, no `/health` de cada serviço, por dentro do cluster; as da URL pública continuam as únicas com alerta | aceita |
+| [0099](0099-perguntas-fixas-e-depois-a-ia-livre.md) | O que a IA lê: Prometheus, Thanos, Loki, cluster, GitHub e AWS; o Datadog é opcional, e é o único com os traces | aceita |
+| [0100](0100-o-alerta-acorda-a-ia-por-sns-sqs-e-keda.md) | Os alertas graves ganham um segundo destino, sem mexer no Slack nem no PagerDuty; o Datadog passa a publicar na AWS | aceita |
 
 ### Segurança
 
@@ -260,6 +276,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0095](0095-datadog-abre-e-fecha-incidente-por-webhook.md) | O token que pode tudo na conta do PagerDuty não vai para o Datadog nem para o state: lá fica só a chave que abre e fecha incidentes | aceita |
 | [0071](0071-plan-do-datadog-com-a-permissao-que-ja-existe.md) | Nenhuma permissão nova para a role de plan: ela só lê as keys do Datadog com o ambiente ligado | aceita |
 | [0076](0076-so-o-cadastro-de-voluntarios-e-publicado.md) | O cadastro de voluntários fica público para os IPs liberados; a lista, com nome e e-mail, continua fechada | aceita, exceto na divisão das chamadas |
+| [0101](0101-openai-com-o-modelo-luna.md) | Os dados do incidente saem da AWS: senhas e dados pessoais são mascarados antes, e a chave fica no Secrets Manager | aceita |
 
 ### Serviços
 
@@ -284,6 +301,8 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0063](0063-health-check-pelo-blackbox-numa-rota-de-dependencias.md) | O `donation-service` ganha uma rota que testa o banco, só para a sonda; o `/health` raso continua na liveness, na readiness e no ALB | aceita |
 | [0075](0075-lista-de-voluntarios-por-indice-e-com-todas-as-paginas.md) | A lista de voluntários de uma ONG vem completa: `Query` num índice, lendo todas as páginas | aceita |
 | [0077](0077-get-donations-paginado-por-marcador.md) | O `GET /donations` devolve 50 doações por vez e aponta a próxima página no cabeçalho `Link`; marcador inválido responde 400 | aceita |
+| [0098](0098-auxiliar-de-diagnostico-com-ia-para-sev1-e-sev2.md) | Um microsserviço novo, em Python, que fica desligado até um alerta grave chegar | aceita |
+| [0102](0102-a-ia-grava-cada-passo-e-o-portal-vem-depois.md) | Uma tabela no `foundation`, com prazo por linha: passos em 30 dias, conclusão em 1 ano, controle em 2 dias | aceita |
 
 ### SRE
 
@@ -419,6 +438,11 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0095](0095-datadog-abre-e-fecha-incidente-por-webhook.md) | O Datadog abre e fecha o incidente no PagerDuty por webhook | 26/12 |
 | [0096](0096-dashboard-do-blackbox-com-um-row-por-endereco.md) | Dashboard do Blackbox, com um row por endereço testado | 27/12 |
 | [0097](0097-uma-sonda-de-health-por-microsservico.md) | Uma sonda de health por microsserviço, por dentro do cluster | 27/12 |
+| [0098](0098-auxiliar-de-diagnostico-com-ia-para-sev1-e-sev2.md) | Um auxiliar de diagnóstico com IA, só para SEV1 e SEV2 | 27/12 |
+| [0099](0099-perguntas-fixas-e-depois-a-ia-livre.md) | A investigação tem perguntas fixas e, depois, a IA livre | 27/12 |
+| [0100](0100-o-alerta-acorda-a-ia-por-sns-sqs-e-keda.md) | O alerta acorda a IA por SNS, SQS e KEDA | 27/12 |
+| [0101](0101-openai-com-o-modelo-luna.md) | A IA é a da OpenAI, com o modelo Luna | 27/12 |
+| [0102](0102-a-ia-grava-cada-passo-e-o-portal-vem-depois.md) | A IA grava cada passo no DynamoDB, e o portal vem depois | 27/12 |
 
 ---
 

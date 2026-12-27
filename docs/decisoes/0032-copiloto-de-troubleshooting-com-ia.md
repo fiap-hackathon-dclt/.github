@@ -1,12 +1,18 @@
 # 0032 — Um copiloto de troubleshooting com a IA da AWS (ideia em aberto)
 
-**Status:** proposta · **Domínio:** Observabilidade · AIOps · **Data:** 02/12/2026 · **Fase:** 5
+**Status:** proposta, exceto no diagnóstico, decidido da [0098](0098-auxiliar-de-diagnostico-com-ia-para-sev1-e-sev2.md) à [0102](0102-a-ia-grava-cada-passo-e-o-portal-vem-depois.md) · **Domínio:** Observabilidade · AIOps · **Data:** 02/12/2026 · **Fase:** 5
 
 > Registro de uma ideia para discutir no fim do projeto. **Nada aqui está decidido**, nem a estrutura do serviço. A ideia fica guardada com o que já se sabe e com as perguntas que faltam responder.
 >
 > 20/12/2026 — a [0067](0067-portal-de-finops-e-aiops-reutilizavel.md) registra a ideia de juntar este copiloto a um portal de FinOps, num serviço reutilizável em outros projetos. Também em aberto.
 >
 > 26/12/2026 — o post-mortem automatizado, da frente de ITSM, entrou nesta ideia, e a decisão dele espera o desenho do serviço: ver [a seção própria](#o-post-mortem-automatizado-26122026).
+>
+> 27/12/2026 — o diagnóstico foi decidido:
+>
+> - **O que mudou em relação a esta ideia:** a IA é a da OpenAI, com crédito próprio, e não a da AWS ([0101](0101-openai-com-o-modelo-luna.md)). O fluxo fixo ganhou um segundo passo, em que a IA consulta sozinha ([0099](0099-perguntas-fixas-e-depois-a-ia-livre.md)). O alerta chega por SNS e SQS, e não pelo EventBridge ([0100](0100-o-alerta-acorda-a-ia-por-sns-sqs-e-keda.md)).
+> - **O que foi confirmado:** só leitura, só diagnóstico, Python e zero pods fora de alerta.
+> - **O que continua em aberto:** o post-mortem e onde guardá-lo, conversar com o bot no Slack e deixar a IA agir.
 
 ## Contexto
 

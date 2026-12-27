@@ -3,6 +3,8 @@
 **Status:** proposta · **Domínio:** FinOps · AIOps · **Data:** 20/12/2026 · **Fase:** 5
 
 > Registro de uma ideia para discutir **depois do obrigatório**. **Nada aqui está decidido.** A ideia fica guardada com o que já se sabe e com as perguntas que faltam responder.
+>
+> 27/12/2026 — a parte de AIOps começou, em separado do portal ([0098](0098-auxiliar-de-diagnostico-com-ia-para-sev1-e-sev2.md)), e o portal ficou em fatias ([0102](0102-a-ia-grava-cada-passo-e-o-portal-vem-depois.md)). A primeira só grava os passos da IA. A parte de FinOps continua em aberto, para depois da entrega.
 
 ## Contexto
 

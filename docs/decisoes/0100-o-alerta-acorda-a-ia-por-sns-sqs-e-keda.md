@@ -1,0 +1,58 @@
+# 0100 — O alerta acorda a IA por SNS, SQS e KEDA
+
+**Status:** aceita · **Domínio:** AIOps · Observabilidade · **Data:** 27/12/2026 · **Fase:** 5 · **Validação:** não validada
+
+## Contexto
+
+O auxiliar ([0098](0098-auxiliar-de-diagnostico-com-ia-para-sev1-e-sev2.md)) fica desligado enquanto não há incidente. O usuário pediu o KEDA, para não gastar infraestrutura à toa. Mas, desligado, o serviço não tem como receber um alerta: alguém precisa guardar a mensagem até ele subir.
+
+O KEDA já está no cluster, com permissão para ler o tamanho das filas ([0020](0020-keda-na-plataforma.md)). Os alertas graves nascem em dois lugares: dois no Grafana, dentro do cluster, e seis no Datadog, fora dele.
+
+## Decisão
+
+```
+Grafana ─┐
+         ├─→ SNS ─→ fila SQS ─→ KEDA ─→ liga o serviço ─→ hipótese no Slack
+Datadog ─┘                              └─→ termina e desliga
+```
+
+- **O Grafana e o Datadog publicam no mesmo tópico SNS,** com a integração que os dois produtos já oferecem
+- **Só SEV1 e SEV2 são publicados.** O filtro fica na origem: um SEV3 nem acorda o serviço
+- **O serviço roda no nosso cluster**
+- **O Slack e o PagerDuty continuam como estão.** O aviso não depende desta fila: ele chega primeiro, e o diagnóstico depois
+- **O Grafana entra primeiro, e o Datadog logo depois,** os dois na primeira versão
+
+## Por que assim
+
+- **Nenhum código nosso entre o alerta e a fila,** e nada novo ligado o tempo todo
+- **Nenhum endereço aberto na internet.** O Datadog publica pela AWS, sem passar pela nossa allowlist
+- **Uma falha no meio não perde o alerta.** A mensagem volta para a fila, e o serviço tenta de novo
+- **O Grafana primeiro** prova o caminho com só duas sondas, sem depender de uma integração nova
+
+## Alternativas descartadas
+
+**Um receptor nosso, sempre ligado.** Um pod pequeno receberia o webhook e poria na fila. É mais código para manter, e os IPs do Datadog teriam de entrar na allowlist.
+
+**O Amazon EventBridge,** a ideia da [0032](0032-copiloto-de-troubleshooting-com-ia.md). O Datadog publica nele, mas ele não aparece entre os [destinos do Grafana](https://grafana.com/docs/grafana/latest/alerting/fundamentals/notifications/contact-points/). Seriam dois caminhos.
+
+**Uma Lambda, fora do cluster.** Funcionaria mesmo com o cluster fora do ar. O usuário preferiu manter tudo no cluster neste projeto e rever isso quando o serviço virar produto.
+
+## Consequências
+
+- **O diagnóstico não é imediato.** O KEDA olha a fila [a cada 30 s](https://keda.sh/docs/latest/reference/scaledjob-spec/), por padrão, e depois vem a subida do pod
+- **O Grafana ganha uma permissão na AWS,** só para publicar neste tópico
+- **O Datadog ganha uma integração com a AWS, que hoje não existe.** É uma permissão para uma conta de fora, limitada a publicar neste tópico
+- **A volta ao normal também pode chegar na fila.** O serviço precisa reconhecê-la e não analisar
+
+## O que esta decisão não resolve
+
+- **Se os dois envios funcionam.** Nenhum foi testado
+- **Se o serviço é um ScaledJob ou um ScaledObject.** A 0020 escolheu o ScaledJob para o importador de relatórios, um caso parecido
+- **Onde a fila é criada,** e para onde vai a mensagem que falhar várias vezes
+- **A troca do período de teste do Datadog,** que deve pedir a integração refeita na conta nova
+
+## Onde aprofundar
+
+- [*Configure Amazon SNS*](https://grafana.com/docs/grafana/latest/alerting/configure-notifications/manage-contact-points/integrations/configure-amazon-sns/), no Grafana: a permissão de publicar e o uso sem chave fixa.
+- [*Amazon SNS*](https://docs.datadoghq.com/integrations/amazon-sns/), no Datadog: como um monitor publica num tópico.
+- [*Scaling Jobs*](https://keda.sh/docs/latest/concepts/scaling-jobs/), no KEDA: um Job por mensagem, que termina sozinho.
