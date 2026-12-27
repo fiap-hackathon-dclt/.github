@@ -1,6 +1,6 @@
 # 0092 — O PagerDuty mora numa stage própria, que nunca é destruída
 
-**Status:** aceita · **Domínio:** IaC · ITSM · **Data:** 26/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita · **Domínio:** IaC · ITSM · **Data:** 26/12/2026 · **Fase:** 5 · **Validação:** parcial. A stage foi criada em 26/12, às 20h49, pelo `IaC — Observability`. Falta ver se ela sobrevive ao destroy da noite
 
 > Responde onde o PagerDuty mora no Terraform, em aberto desde a [0083](0083-pagerduty-chama-e-slack-recebe-tudo.md).
 

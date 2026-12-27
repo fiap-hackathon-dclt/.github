@@ -179,7 +179,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0092](0092-pagerduty-em-stage-propria-fora-do-destroy.md) | O histórico do PagerDuty sobrevive ao destroy da noite, e só essa stage quebra se o plano gratuito acabar | aceita |
 | [0093](0093-datadog-chega-ao-slack-por-webhook.md) | O Slack recebe os alertas por um app nosso: trocar a conta do Datadog não pede nenhum clique lá | aceita |
 | [0094](0094-pagerduty-recebe-so-o-que-toca.md) | Só SEV1 e SEV2 abrem incidente e tocam até 10 vezes; o SEV3 avisa uma vez no Slack, e a mensagem mostra o nível | aceita |
-| [0095](0095-datadog-abre-e-fecha-incidente-por-webhook.md) | Dois webhooks, um que abre e outro que fecha, no lugar da integração nativa: o texto do incidente é nosso | aceita |
+| [0095](0095-datadog-abre-e-fecha-incidente-por-webhook.md) | Três webhooks, dois que abrem, um por nível, e um que fecha, no lugar da integração nativa: o texto do incidente é nosso | aceita |
 
 ### Observabilidade
 

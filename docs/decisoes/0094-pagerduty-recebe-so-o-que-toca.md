@@ -46,6 +46,8 @@ Há também o SEV3, como uma lista de voluntários lenta. Pela 0084, ele iria pa
 - **Por onde o celular toca:** aplicativo, SMS ou ligação. É uma [escolha no perfil](https://docs.pagerduty.com/account-admin/user-profile/notification-rules) de quem está de plantão, e não passa pelo Terraform
 - **Como o nível entra na mensagem.** Fica para quando o código for escrito
 
+  > 26/12/2026 — no Datadog, é a primeira palavra do texto e do título do incidente: `SEV1 · Mais de 10% das respostas…`. No Grafana, fica para o PR dele.
+
 ## Onde aprofundar
 
 - [*Escalation Policies*](https://docs.pagerduty.com/incident-management/schedules/escalation-policies), na ajuda do PagerDuty: a política se repete até nove vezes, e com a primeira são dez.

@@ -18,6 +18,9 @@ Aqui, as keys do Datadog ficam fora do state do Terraform ([0069](0069-terraform
 ## Decisão
 
 - **O Datadog chama o PagerDuty por webhook, só com a chave da integração.** São dois: um abre o incidente, e o outro fecha
+
+  > 26/12/2026 — **são três.** O que abre virou dois, um por nível, para o título do incidente começar com SEV1 ou SEV2. Cada monitor sabe qual chamar por uma tabela de níveis no Terraform, copiada da [0084](0084-severidade-por-impacto-e-urgencia.md).
+
 - **O token da conta é usado só pelo Terraform, na stage `pagerduty`** ([0092](0092-pagerduty-em-stage-propria-fora-do-destroy.md)). Ele é digitado no environment `production`, vai para a AWS ([0040](0040-segredo-digitado-entra-pelo-github.md)) e é lido de lá sem passar pelo state, como na 0069
 
 ## Por que assim
@@ -36,9 +39,15 @@ Aqui, as keys do Datadog ficam fora do state do Terraform ([0069](0069-terraform
 
 - **São dois webhooks porque cada pedido tem de dizer se [abre ou fecha](https://docs.pagerduty.com/developer/send-alert-event).** O Datadog só informa que o alerta disparou ou voltou, com outras palavras, e não converte uma coisa na outra
 - **Um código do alerta liga a abertura ao fechamento.** O Datadog [o repete do disparo até a volta](https://docs.datadoghq.com/integrations/webhooks/), e é por ele que o PagerDuty sabe qual incidente fechar
+
+  > 26/12/2026 — **um SEV2 que piora para SEV1 continua no mesmo incidente.** O título não muda, e quem já assumiu não é chamado de novo. O nível novo aparece no Slack.
+
 - **O texto do incidente é nosso,** e o nível do alerta (0094) pode ir no título
+
+  > 26/12/2026 — vai no título. O gráfico fica só no Slack: a queda total não tem um, e o PagerDuty recusa pedido com imagem vazia (erro 400).
+
 - **A chave da integração entra no state,** como o endereço do webhook do Slack e pelo mesmo motivo (0093). Se ela vazar, basta apagar a integração e criar outra
-- **Um pedido recusado não se repete.** O Datadog [só tenta de novo](https://docs.datadoghq.com/integrations/webhooks/) quando a resposta é um erro 5xx. Com a chave errada, o celular não toca, e só o Slack avisa. Por isso o teste vem antes de contar com ele
+- **Se a chave estiver errada, nada acusa o erro.** O PagerDuty responde 202, de pedido aceito, até a uma chave que não existe (testado em 26/12), e o Datadog [só tenta de novo](https://docs.datadoghq.com/integrations/webhooks/) quando a resposta é um erro 5xx. O celular não toca, e só o Slack avisa. Por isso o teste vem antes de contar com ele
 
 ## O que esta decisão não resolve
 
