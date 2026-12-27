@@ -226,6 +226,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0089](0089-ia-do-datadog-vigia-deploys-e-logs.md) | Dois monitores escutam o Watchdog, que em 24/12 achou sozinho uma falha real, e ninguém viu; o monitor de previsão foi testado com os dados daquele dia e descartado | aceita |
 | [0090](0090-dashboard-de-negocio-no-grafana.md) | Quanto foi arrecadado, quantas doações e para qual causa, no Grafana, com a métrica que o `analytics-service` já emitia; nada de erro ou latência nele | aceita |
 | [0093](0093-datadog-chega-ao-slack-por-webhook.md) | Datadog e Grafana mandam para o mesmo webhook do Slack; o gráfico vai como link de imagem | aceita |
+| [0096](0096-dashboard-do-blackbox-com-um-row-por-endereco.md) | As sondas ganham uma tela: um seletor de endereço, um row para cada um, e o tempo separado em DNS, conexão, TLS, espera e transferência | aceita |
 
 ### Segurança
 
@@ -414,6 +415,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0093](0093-datadog-chega-ao-slack-por-webhook.md) | O Datadog chega ao Slack por webhook, e não pela integração nativa | 26/12 |
 | [0094](0094-pagerduty-recebe-so-o-que-toca.md) | O PagerDuty recebe só o que toca, e toca a cada 5 minutos | 26/12 |
 | [0095](0095-datadog-abre-e-fecha-incidente-por-webhook.md) | O Datadog abre e fecha o incidente no PagerDuty por webhook | 26/12 |
+| [0096](0096-dashboard-do-blackbox-com-um-row-por-endereco.md) | Dashboard do Blackbox, com um row por endereço testado | 27/12 |
 
 ---
 
