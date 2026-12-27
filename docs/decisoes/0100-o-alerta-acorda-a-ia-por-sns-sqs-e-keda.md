@@ -1,6 +1,6 @@
 # 0100 — O alerta acorda a IA por SNS, SQS e KEDA
 
-**Status:** aceita · **Domínio:** AIOps · Observabilidade · **Data:** 27/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 27/12, às 12h12, uma mensagem de teste publicada no tópico chegou à fila em cerca de 3 s. Falta ver o Grafana e o Datadog publicarem, e o KEDA ligar o serviço
+**Status:** aceita · **Domínio:** AIOps · Observabilidade · **Data:** 27/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 27/12, às 12h12, uma mensagem de teste publicada no tópico chegou à fila em cerca de 3 s. Às 14h37, outra mensagem percorreu o caminho todo: o KEDA criou o pod, os fatos chegaram ao Slack em 70 s e o pod terminou. Falta ver o Grafana e o Datadog publicarem
 
 ## Contexto
 
@@ -40,6 +40,9 @@ Datadog ─┘                              └─→ termina e desliga
 ## Consequências
 
 - **O diagnóstico não é imediato.** O KEDA olha a fila [a cada 30 s](https://keda.sh/docs/latest/reference/scaledjob-spec/), por padrão, e depois vem a subida do pod
+
+  > 27/12/2026 — medido: 59 s até o KEDA criar o pod e mais 11 s até o Slack. Na consulta feita 29 s depois do envio, o KEDA ainda viu a fila vazia: a contagem do SQS é aproximada e [pode atrasar](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_GetQueueAttributes.html). Conte com cerca de 1 min, e não 30 s.
+
 - **O Grafana ganha uma permissão na AWS,** só para publicar neste tópico
 - **O Datadog ganha uma integração com a AWS, que hoje não existe.** É uma permissão para uma conta de fora, limitada a publicar neste tópico
 - **A volta ao normal também pode chegar na fila.** O serviço precisa reconhecê-la e não analisar
@@ -48,6 +51,9 @@ Datadog ─┘                              └─→ termina e desliga
 
 - **Se os dois envios funcionam.** Nenhum foi testado
 - **Se o serviço é um ScaledJob ou um ScaledObject.** A 0020 escolheu o ScaledJob para o importador de relatórios, um caso parecido
+
+  > 27/12/2026 — `ScaledJob`, um pod por mensagem ([PR #39](https://github.com/fiap-hackathon-dclt/solidarytech-gitops/pull/39)). O serviço trabalha e sai, e um `Deployment` o subiria de novo, sem parar. São até 8 pods juntos, um por alerta grave que existe hoje, e 8 min no máximo para cada um, menos que os 10 min em que a fila esconde a mensagem. O KEDA conta só a mensagem que ninguém pegou: no padrão, um pod que morresse no meio faria nascer pods inúteis até ela reaparecer.
+
 - **Onde a fila é criada,** e para onde vai a mensagem que falhar várias vezes
 
   > 27/12/2026 — no `infra`, com o tópico, porque os dois só servem com o cluster no ar ([PR #44](https://github.com/fiap-hackathon-dclt/solidarytech-iac/pull/44)). Depois de 3 tentativas, a mensagem vai para uma fila separada. E um alerta parado há mais de 1 h é descartado.

@@ -4,6 +4,10 @@
 
 > **14/12/2026, superada em parte pela [0051](0051-exposicao-com-dominio-e-allowlist.md).** Caiu: a G3, só `ClusterIP` com acesso por port-forward; o `donation`, o `ngo` e o `analytics` passam a ser expostos por um ALB, só para IPs liberados, e o Ingress volta ao chart base. Continua valendo: o resto, e o `volunteer` só como `ClusterIP`.
 
+> **27/12/2026, o KEDA entra no chart base ([PR #39](https://github.com/fiap-hackathon-dclt/solidarytech-gitops/pull/39)).** O `aiops-service` ([0100](0100-o-alerta-acorda-a-ia-por-sns-sqs-e-keda.md)) roda como Job, e não como `Deployment`. O chart ganhou dois templates, o `ScaledJob` e a leitura da API do Kubernetes, desligados por padrão, e uma chave no `Deployment` e no `Service`.
+>
+> **Um chart só para ele foi descartado.** O usuário preferiu mais um template no molde, como já é com as outras peças. O receio era mexer no que está em produção, e a comparação o afastou: os quatro serviços geram os mesmos objetos de antes. Um chart próprio repetiria cerca de 60 linhas.
+
 ## Contexto
 
 A stage `addons` ([0031](0031-stage-addons.md)) deixou o Argo CD com a *root application* apontando para `applications/` do `solidarytech-gitops`, pasta que ainda não existia. O CD do `reusable-workflows` (`cd.yml`), copiado do ToggleMaster, grava a tag nova em `apps/<serviço>/values-prod.yaml`, e nenhum CI o chama ainda.

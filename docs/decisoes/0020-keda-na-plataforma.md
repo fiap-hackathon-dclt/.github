@@ -1,6 +1,11 @@
 # 0020 — KEDA na plataforma, começando pelo importador do DefectDojo
 
-**Status:** aceita · **Domínio:** IaC · FinOps · **Validação:** não validada · **Data:** 28/11/2026 · **Fase:** 5
+**Status:** aceita · **Domínio:** IaC · FinOps · **Validação:** parcial. Em 27/12, o KEDA leu uma fila com o papel dele e criou um Job para o `aiops-service` ([0100](0100-o-alerta-acorda-a-ia-por-sns-sqs-e-keda.md)). Falta o importador do DefectDojo · **Data:** 28/11/2026 · **Fase:** 5
+
+> **27/12/2026.** Dois pontos mudaram no primeiro uso real ([PR #39](https://github.com/fiap-hackathon-dclt/solidarytech-gitops/pull/39)):
+>
+> - **O primeiro a usar foi o `aiops-service`,** e não o importador do DefectDojo, que continua previsto
+> - **O `identityOwner: operator` não foi usado.** Ele [está em fim de vida](https://keda.sh/docs/2.21/scalers/aws-sqs/) e sai na versão 3 do KEDA. No lugar, um `TriggerAuthentication` com o provedor `aws`. O efeito é o mesmo: quem lê a fila é o operador, com o papel dele
 
 ## Contexto
 
