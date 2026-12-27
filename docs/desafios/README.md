@@ -64,3 +64,4 @@ Seções: **Sintoma · Investigação · Causa · Solução · Como verificar.**
 | [0048](0048-p95-estimado-por-faixas.md) | O p95 do Thanos saiu quase o dobro do real, porque entre 100 e 250 ms há uma faixa só | `solidarytech-microservices` · `solidarytech-gitops` |
 | [0049](0049-grafico-do-alerta-chega-como-link.md) | O gráfico do alerta chega ao Slack como link. O excesso de links era a suspeita, e não bastou tirá-los | `solidarytech-iac` |
 | [0050](0050-policy-da-fila-espera-o-topico-existir.md) | O plan não sabia se criava a policy da fila, porque ela citava um tópico que ainda não existia | `solidarytech-iac` |
+| [0051](0051-senha-do-banco-no-texto-do-erro.md) | Com a `DATABASE_URL` mal escrita, o `ngo-service` escrevia a senha do banco no log | `solidarytech-microservices` |
