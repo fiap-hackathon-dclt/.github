@@ -20,6 +20,8 @@ A [0032](0032-copiloto-de-troubleshooting-com-ia.md) preferia um fluxo fixo, com
 **2. A investigação livre.** A IA recebe esse resumo, levanta hipóteses e consulta o que precisar para confirmar ou descartar cada uma.
 
 > 27/12/2026 — o que ela pode pedir. **Nas métricas, escreve a consulta que quiser:** o Thanos tem 2.729 métricas, só 15 são das nossas aplicações, e um cardápio pronto só responderia o que nós previmos. **Nos logs e no cluster, só preenche campos,** como serviço, período e palavra, e o código monta a consulta. Nos três casos o código corta a resposta grande e avisa a IA: uma consulta ampla às métricas do namespace devolveu 872 KB, mais que uma análise inteira. Foram descartadas a opção só com consultas prontas e a toda livre.
+>
+> A consulta de métricas tem uma trava, aprovada no mesmo dia: precisa dizer o nome da métrica ou filtrar pelo namespace dos serviços. Sem isso, uma consulta como `{__name__=~".+"}` abriria todas as séries do cluster no meio de um incidente.
 
 **O que ele lê:**
 

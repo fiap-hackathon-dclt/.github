@@ -36,6 +36,9 @@ fontes → tira senha e token → IA analisa o resto → mensagem → tira e-mai
 ## Por que assim
 
 - **Limitar o acesso protege mais do que mascarar.** O que o serviço não consegue ler não vaza. A máscara é a rede de segurança para o que escapar no texto de um erro
+
+> 27/12/2026 — a máscara de segredos foi rediscutida e **fica, como segunda proteção.** O usuário apontou que a causa está na aplicação que escreve o segredo no log, e não na falta de máscara. A causa foi corrigida no `ngo-service` ([desafio 0051](../desafios/0051-senha-do-banco-no-texto-do-erro.md)). A máscara cobre o próximo descuido e os textos que não são nossos, como os eventos do Kubernetes. Mascarar no Collector, o que limparia também o Loki e o Datadog, fica para o refinamento: o suporte a logs ainda é *alpha*.
+
 - **A senha sai antes, porque o valor dela nunca é a pista.** Basta a IA saber que a senha foi recusada
 - **O e-mail sai só no fim, porque ele pode ser a pista.** Um cadastro que falha por um e-mail mal escrito só se explica vendo o e-mail
 - **O nome de role e o IP interno ficam.** Foi o nome da role que explicou o erro do `volunteer-service` em 24/12 ([desafio 0044](../desafios/0044-permissao-certa-e-acesso-negado.md))
