@@ -1,6 +1,8 @@
 # 0101 — A IA é a da OpenAI, com o modelo Luna
 
-**Status:** aceita · **Domínio:** AIOps · FinOps · Segurança · **Data:** 27/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita, exceto na máscara dos dados pessoais, superada pela [0103](0103-os-guardrails-da-ia-ficam-no-codigo.md) · **Domínio:** AIOps · FinOps · Segurança · **Data:** 27/12/2026 · **Fase:** 5 · **Validação:** não validada
+
+> **27/12/2026, superada em parte pela [0103](0103-os-guardrails-da-ia-ficam-no-codigo.md).** Caiu: mascarar os dados pessoais antes de saírem da AWS. O usuário observou que a IA pode precisar deles para analisar, e o e-mail passa a ser tirado só na saída, da mensagem e da tabela. Continua valendo: senha, token e chave nunca saem da AWS, e todo o resto.
 
 ## Contexto
 

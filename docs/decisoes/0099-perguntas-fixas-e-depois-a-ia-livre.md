@@ -19,6 +19,8 @@ A [0032](0032-copiloto-de-troubleshooting-com-ia.md) preferia um fluxo fixo, com
 
 **2. A investigação livre.** A IA recebe esse resumo, levanta hipóteses e consulta o que precisar para confirmar ou descartar cada uma.
 
+> 27/12/2026 — o que ela pode pedir. **Nas métricas, escreve a consulta que quiser:** o Thanos tem 2.729 métricas, só 15 são das nossas aplicações, e um cardápio pronto só responderia o que nós previmos. **Nos logs e no cluster, só preenche campos,** como serviço, período e palavra, e o código monta a consulta. Nos três casos o código corta a resposta grande e avisa a IA: uma consulta ampla às métricas do namespace devolveu 872 KB, mais que uma análise inteira. Foram descartadas a opção só com consultas prontas e a toda livre.
+
 **O que ele lê:**
 
 | Fonte | Para quê |
@@ -51,6 +53,8 @@ A [0032](0032-copiloto-de-troubleshooting-com-ia.md) preferia um fluxo fixo, com
 > **O que não consegui ver:** nada relevante ficou de fora.
 >
 > *Quem confirma o diagnóstico é o analista.*
+
+> 27/12/2026 — **uma mensagem só,** com a hipótese em cima e os fatos embaixo, em vez de uma para cada passo. Sem a IA, por falta de chave ou com a OpenAI fora, ela sai só com os fatos e diz o motivo.
 
 **As três regras da mensagem:** toda hipótese vem com evidência, ela pode dizer "não sei", e ela diz o que não conseguiu consultar.
 

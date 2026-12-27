@@ -56,8 +56,9 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0098](0098-auxiliar-de-diagnostico-com-ia-para-sev1-e-sev2.md) | A IA auxilia, e o diagnóstico final é do analista; só lê, só SEV1 e SEV2 a acordam, e não há teto por dia | aceita |
 | [0099](0099-perguntas-fixas-e-depois-a-ia-livre.md) | Primeiro as perguntas de sempre, pelo código e sem tokens; depois a IA consulta o que precisar, até 15 vezes e em 5 min | aceita |
 | [0100](0100-o-alerta-acorda-a-ia-por-sns-sqs-e-keda.md) | Grafana e Datadog publicam no SNS, a fila guarda, e o KEDA liga o serviço, que desliga ao terminar | aceita |
-| [0101](0101-openai-com-o-modelo-luna.md) | OpenAI com o Luna, a partir de US$ 5 de crédito; o modelo é configuração, e o Sol é o próximo a tentar | aceita |
+| [0101](0101-openai-com-o-modelo-luna.md) | OpenAI com o Luna, a partir de US$ 5 de crédito; o modelo é configuração, e o Sol é o próximo a tentar | aceita, exceto na máscara |
 | [0102](0102-a-ia-grava-cada-passo-e-o-portal-vem-depois.md) | Uma tabela é a memória do serviço e guarda cada passo; o portal vem em fatias, sobre esses dados | aceita |
+| [0103](0103-os-guardrails-da-ia-ficam-no-codigo.md) | A IA não acessa nada: ela pede, e o nosso código consulta, dentro de limites | aceita |
 
 ### CI/CD
 
@@ -149,7 +150,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0056](0056-thanos-sem-disco-antes-do-slo.md) | Sem EBS: um disco não guardaria nada entre os destroys e deixaria volumes pagos; o histórico no S3 sai por ~US$ 0,30/mês (medido, com as duas réplicas), contra ~US$ 248 no Managed Prometheus | aceita, exceto no sidecar, na perda no destroy, no disco do Receive e no chart guardado |
 | [0057](0057-thanos-receive-com-disco-e-desligamento-antes-do-destroy.md) | Um disco gp3 de ~10 GiB no Receive, ~US$ 0,30/mês, apagado no destroy para não ficar órfão e pago | aceita |
 | [0067](0067-portal-de-finops-e-aiops-reutilizavel.md) | Ideia em aberto: um portal fino de FinOps e AIOps, reutilizável, para depois do obrigatório. Traz o alerta de que a recomendação nativa da AWS pode vir vazia num ambiente recriado todo dia | proposta |
-| [0101](0101-openai-com-o-modelo-luna.md) | ~US$ 0,01 por análise, contra ~US$ 0,25 num modelo maior; o gasto é gravado a cada uma, com aviso aos US$ 4 dos US$ 5 | aceita |
+| [0101](0101-openai-com-o-modelo-luna.md) | ~US$ 0,01 por análise, contra ~US$ 0,25 num modelo maior; o gasto é gravado a cada uma, com aviso aos US$ 4 dos US$ 5 | aceita, exceto na máscara |
 
 ### IaC
 
@@ -276,7 +277,8 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0095](0095-datadog-abre-e-fecha-incidente-por-webhook.md) | O token que pode tudo na conta do PagerDuty não vai para o Datadog nem para o state: lá fica só a chave que abre e fecha incidentes | aceita |
 | [0071](0071-plan-do-datadog-com-a-permissao-que-ja-existe.md) | Nenhuma permissão nova para a role de plan: ela só lê as keys do Datadog com o ambiente ligado | aceita |
 | [0076](0076-so-o-cadastro-de-voluntarios-e-publicado.md) | O cadastro de voluntários fica público para os IPs liberados; a lista, com nome e e-mail, continua fechada | aceita, exceto na divisão das chamadas |
-| [0101](0101-openai-com-o-modelo-luna.md) | Os dados do incidente saem da AWS: senhas e dados pessoais são mascarados antes, e a chave fica no Secrets Manager | aceita |
+| [0101](0101-openai-com-o-modelo-luna.md) | Os dados do incidente saem da AWS: senhas são mascaradas antes, e a chave fica no Secrets Manager | aceita, exceto na máscara |
+| [0103](0103-os-guardrails-da-ia-ficam-no-codigo.md) | O que precisa valer sempre é garantido por permissão ou por código: a senha sai antes da IA, o e-mail sai antes do Slack, e a instrução não conta como trava | aceita |
 
 ### Serviços
 
@@ -443,6 +445,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0100](0100-o-alerta-acorda-a-ia-por-sns-sqs-e-keda.md) | O alerta acorda a IA por SNS, SQS e KEDA | 27/12 |
 | [0101](0101-openai-com-o-modelo-luna.md) | A IA é a da OpenAI, com o modelo Luna | 27/12 |
 | [0102](0102-a-ia-grava-cada-passo-e-o-portal-vem-depois.md) | A IA grava cada passo no DynamoDB, e o portal vem depois | 27/12 |
+| [0103](0103-os-guardrails-da-ia-ficam-no-codigo.md) | Os guardrails da IA ficam no código, e não só na instrução | 27/12 |
 
 ---
 
