@@ -19,6 +19,8 @@ A mensagem do Grafana, mandada em seguida, chegou como esperado.
 
 ## Causa
 
+> 27/12/2026 — **não confirmada.** Com menos links, o gráfico continuou como link. O que está abaixo era a suspeita.
+
 O Datadog acrescenta a consulta e cinco links ao texto de todo monitor. Somados ao título e ao gráfico, eles passam do limite do Slack, que então não abre nenhum.
 
 A página do Slack fala de mensagens em geral, e não de webhook. A prova é a mensagem seguinte, com menos links.
@@ -32,7 +34,9 @@ No [PR #39](https://github.com/fiap-hackathon-dclt/solidarytech-iac/pull/39):
 
 **O preço:** a mensagem perde o atalho para os logs. O título continua levando ao monitor.
 
-**Pendente:** mandar o teste de novo e ver a imagem no canal.
+**Não bastou.** No teste de 27/12, às 8h39, a mensagem chegou com cinco links, dentro do limite, e o gráfico continuou como link. O excesso de links não era a causa, ou não era a única. O endereço está bom: abre sem login e devolve um PNG de 9 KB.
+
+**Fica para o refinamento,** por escolha do usuário em 27/12: o link basta por enquanto. Para retomar, o próximo teste é mandar o gráfico num campo de imagem da mensagem, em vez de esperar que o Slack abra o link.
 
 ## Como verificar
 

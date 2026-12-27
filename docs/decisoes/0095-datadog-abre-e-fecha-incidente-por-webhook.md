@@ -1,6 +1,6 @@
 # 0095 — O Datadog abre e fecha o incidente no PagerDuty por webhook
 
-**Status:** aceita · **Domínio:** ITSM · Segurança · **Data:** 26/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita · **Domínio:** ITSM · Segurança · **Data:** 26/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 27/12, às 8h39, um alerta de teste do Datadog abriu o incidente e tocou no aplicativo do celular. Falta ver o incidente fechar sozinho
 
 > Responde onde fica o token do PagerDuty, em aberto desde a [0094](0094-pagerduty-recebe-so-o-que-toca.md).
 

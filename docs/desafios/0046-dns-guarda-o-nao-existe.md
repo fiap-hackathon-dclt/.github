@@ -46,7 +46,7 @@ Decidida em 26/12 na [ADR 0086](../decisoes/0086-carencia-na-sonda-e-nao-existe-
 
 As duas entraram no ar em 26/12 ([gitops #32](https://github.com/fiap-hackathon-dclt/solidarytech-gitops/pull/32) e [iac #34](https://github.com/fiap-hackathon-dclt/solidarytech-iac/pull/34)). Perguntando por um nome que não existe, o tempo de guarda caiu de 900 para 60 s.
 
-Pendente: ver a primeira subida com elas. Até lá ninguém é chamado, porque os alertas ainda não têm destino.
+Na subida de 27/12, a primeira com elas, o caminho falhou das 8h31 às 8h33 e não caiu de novo. Nenhum alerta disparou.
 
 **Lição:** no DNS, perguntar cedo demais tem custo. O "não existe" pode continuar valendo por até 15 min depois que o nome já está no ar.
 

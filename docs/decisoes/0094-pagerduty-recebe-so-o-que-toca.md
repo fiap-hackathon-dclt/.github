@@ -46,7 +46,7 @@ Há também o SEV3, como uma lista de voluntários lenta. Pela 0084, ele iria pa
 - **Por onde o celular toca:** aplicativo, SMS ou ligação. É uma [escolha no perfil](https://docs.pagerduty.com/account-admin/user-profile/notification-rules) de quem está de plantão, e não passa pelo Terraform
 - **Como o nível entra na mensagem.** Fica para quando o código for escrito
 
-  > 26/12/2026 — no Datadog, é a primeira palavra do texto e do título do incidente: `SEV1 · Mais de 10% das respostas…`. No Grafana, fica para o PR dele.
+  > 26/12/2026 — no Datadog, é a primeira palavra do texto e do título do incidente: `SEV1 · Mais de 10% das respostas…`. No Grafana, vale o mesmo desde 27/12 ([gitops #36](https://github.com/fiap-hackathon-dclt/solidarytech-gitops/pull/36)).
 
 ## Onde aprofundar
 

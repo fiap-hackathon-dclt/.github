@@ -1,6 +1,6 @@
 # 0086 — A subida não chama ninguém: carência na sonda e um "não existe" mais curto no DNS
 
-**Status:** aceita · **Domínio:** ITSM · SRE · Observabilidade · **Data:** 26/12/2026 · **Fase:** 5 · **Validação:** parcial. A consulta da carência passou nos testes e, repetida sobre as leituras reais de 24, 25 e 26/12, tirou a primeira queda nos três dias. As duas mudanças entraram no ar em 26/12: um "não existe" passou a ser guardado por 60 s, e não 900, e os 8 alertas carregaram, com o da sonda em normal. Falta a primeira subida com elas
+**Status:** aceita · **Domínio:** ITSM · SRE · Observabilidade · **Data:** 26/12/2026 · **Fase:** 5 · **Validação:** validada em 27/12, na primeira subida com as duas mudanças. O caminho falhou das 8h31 às 8h33, a carência segurou, e nenhum alerta disparou. A segunda queda não veio. Antes disso, a consulta da carência passou nos testes e, repetida sobre as leituras reais de 24, 25 e 26/12, tirou a primeira queda nos três dias. As duas mudanças entraram no ar em 26/12: um "não existe" passou a ser guardado por 60 s, e não 900, e os 8 alertas carregaram, com o da sonda em normal
 
 > Responde o alarme falso da subida, em aberto na [0062](0062-sete-alertas-do-slo-no-grafana.md), na [0084](0084-severidade-por-impacto-e-urgencia.md) e na [0085](0085-um-incidente-por-falha.md).
 
