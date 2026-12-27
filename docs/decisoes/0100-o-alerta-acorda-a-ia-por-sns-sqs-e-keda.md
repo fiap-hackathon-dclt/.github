@@ -1,6 +1,6 @@
 # 0100 — O alerta acorda a IA por SNS, SQS e KEDA
 
-**Status:** aceita · **Domínio:** AIOps · Observabilidade · **Data:** 27/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita · **Domínio:** AIOps · Observabilidade · **Data:** 27/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 27/12, às 12h12, uma mensagem de teste publicada no tópico chegou à fila em cerca de 3 s. Falta ver o Grafana e o Datadog publicarem, e o KEDA ligar o serviço
 
 ## Contexto
 
@@ -49,6 +49,9 @@ Datadog ─┘                              └─→ termina e desliga
 - **Se os dois envios funcionam.** Nenhum foi testado
 - **Se o serviço é um ScaledJob ou um ScaledObject.** A 0020 escolheu o ScaledJob para o importador de relatórios, um caso parecido
 - **Onde a fila é criada,** e para onde vai a mensagem que falhar várias vezes
+
+  > 27/12/2026 — no `infra`, com o tópico, porque os dois só servem com o cluster no ar ([PR #44](https://github.com/fiap-hackathon-dclt/solidarytech-iac/pull/44)). Depois de 3 tentativas, a mensagem vai para uma fila separada. E um alerta parado há mais de 1 h é descartado.
+
 - **A troca do período de teste do Datadog,** que deve pedir a integração refeita na conta nova
 
 ## Onde aprofundar

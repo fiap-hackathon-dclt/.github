@@ -63,3 +63,4 @@ Seções: **Sintoma · Investigação · Causa · Solução · Como verificar.**
 | [0047](0047-validacao-falha-no-download-dos-modelos.md) | A validação falhou sem nada errado nos arquivos: o download dos modelos do Kubernetes falhou | `solidarytech-gitops` |
 | [0048](0048-p95-estimado-por-faixas.md) | O p95 do Thanos saiu quase o dobro do real, porque entre 100 e 250 ms há uma faixa só | `solidarytech-microservices` · `solidarytech-gitops` |
 | [0049](0049-grafico-do-alerta-chega-como-link.md) | O gráfico do alerta chega ao Slack como link. O excesso de links era a suspeita, e não bastou tirá-los | `solidarytech-iac` |
+| [0050](0050-policy-da-fila-espera-o-topico-existir.md) | O plan não sabia se criava a policy da fila, porque ela citava um tópico que ainda não existia | `solidarytech-iac` |
