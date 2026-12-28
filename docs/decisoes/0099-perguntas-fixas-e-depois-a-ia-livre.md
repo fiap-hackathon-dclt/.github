@@ -1,6 +1,6 @@
 # 0099 — A investigação tem perguntas fixas e, depois, a IA livre
 
-**Status:** aceita · **Domínio:** AIOps · Observabilidade · **Data:** 27/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 28/12, com um alerta falso e o serviço saudável, a IA fez 11 consultas em 25 s e respondeu que não achou a causa. As evidências que citou batem com os dados gravados. Os traces e o GitHub já entraram. Falta uma falha real, e falta a AWS
+**Status:** aceita · **Domínio:** AIOps · Observabilidade · **Data:** 27/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 28/12, com um alerta falso e o serviço saudável, a IA fez 11 consultas em 25 s e respondeu que não achou a causa. As evidências que citou batem com os dados gravados. Os traces, o GitHub e a AWS já entraram. No mesmo dia, em dois alertas falsos, ela avaliou certo os três PRs que recebeu. Falta uma falha real
 
 ## Contexto
 
@@ -44,6 +44,14 @@ A [0032](0032-copiloto-de-troubleshooting-com-ia.md) preferia um fluxo fixo, com
 > - **As ADRs e os desafios ficam de fora por enquanto.** Com eles, a falha provocada mediria se a IA acha a resposta escrita, e não se ela investiga.
 >
 > No alerta de teste das 13h04, a mensagem trouxe as quatro mudanças da última hora. A IA abriu duas delas e concluiu certo que só mexiam no próprio `aiops-service`. Ela também errou uma unidade ([desafio 0053](../desafios/0053-ia-troca-total-por-minuto.md)).
+>
+> 28/12/2026 — a pedido do usuário, **toda análise avalia os PRs recentes** ([microservices#31](https://github.com/fiap-hackathon-dclt/solidarytech-microservices/pull/31)), porque mudança é o que mais causa problema. Até aqui, abrir um PR era escolha da IA: em três alertas de teste, ela abriu 2 de 4, 1 de 2 e nenhum de 3.
+>
+> - **O código abre os PRs antes de chamar a IA:** até 3 desde 1 h antes do alerta, com os do serviço do alerta primeiro, e o da versão que está no ar, mesmo antiga. Ligar uma opção hoje pode acordar um defeito de dias atrás.
+> - **Ela dá um parecer de cada um:** causa, sem relação ou não dá para dizer. Se esquecer algum, o código cobra uma vez, e o que faltar sai como "não analisado".
+> - **O custo:** cada análise passa de 4 para até 8 pedidos ao GitHub, e gastou cerca de US$ 0,003 nos dois testes.
+>
+> Foram descartadas a opção de só pedir na instrução, que ela pode não seguir, e a de recusar o diagnóstico até ela abrir todos, que gastaria tempo no meio de um incidente.
 
 **Os limites:**
 
@@ -79,6 +87,8 @@ A [0032](0032-copiloto-de-troubleshooting-com-ia.md) preferia um fluxo fixo, com
 > - **As evidências só saem com uma hipótese.** Ficam sempre na tabela, por 1 ano.
 >
 > No alerta de teste das 14h, a IA consultou a sonda, respondeu "Parece alarme falso", e a mensagem saiu com 952 letras. No teste das 13h04, no formato antigo, foram 2.139. O Datadog não respondeu a uma das perguntas em 10 s, e a análise seguiu e avisou.
+>
+> 28/12/2026 — a pedido do usuário, **a recomendação vem em duas partes** ([microservices#31](https://github.com/fiap-hackathon-dclt/solidarytech-microservices/pull/31)): "Agora", o que fazer para a falha parar, como reverter um PR, e "Depois, com calma", o trecho a corrigir. Nenhuma saiu ainda, porque os dois testes foram com alerta falso. A prova é a falha provocada ([0108](0108-falha-escondida-numa-funcionalidade-com-flag.md)).
 
 **As três regras da mensagem:** toda hipótese vem com evidência, ela pode dizer "não sei", e ela diz o que não conseguiu consultar.
 

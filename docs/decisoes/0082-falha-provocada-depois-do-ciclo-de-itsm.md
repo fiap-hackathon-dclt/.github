@@ -62,6 +62,8 @@ Os alertas de burn rate ([0062](0062-sete-alertas-do-slo-no-grafana.md)) só dis
 
 - **Como provocar o erro no `donation-service`:** pelo Git ou pelo AWS FIS, que cobra US$ 0,10 por minuto de ação. Uma configuração de banco errada não serve. Pela leitura do código, o pod novo não sobe, e os antigos seguem atendendo
 
+  > 28/12/2026 — pelo Git, com um defeito de propósito numa funcionalidade nova, que se liga e desliga por PR ([0108](0108-falha-escondida-numa-funcionalidade-com-flag.md)). O AWS FIS ficou de fora.
+
 ## Onde aprofundar
 
 - [*The Global Chubby Planned Outage*](https://sre.google/sre-book/service-level-objectives/), no livro de SRE do Google: por que eles derrubam um serviço de propósito quando sobra budget.

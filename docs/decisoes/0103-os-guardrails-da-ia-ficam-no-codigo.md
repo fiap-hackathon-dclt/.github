@@ -36,6 +36,10 @@ fontes → tira senha e token → IA analisa o resto → mensagem → tira e-mai
 > 28/12/2026 — a recomendação de solução ([0099](0099-perguntas-fixas-e-depois-a-ia-livre.md)) ganhou uma trava no código. Ela só sai com confiança alta ou média, com algo a confirmar antes e **sem comando nem link:** a correção vai por PR. No mesmo dia, um alerta falso com o serviço saudável terminou sem hipótese e sem recomendação.
 >
 > A trava não segura uma má ideia escrita em português, como "apague a fila". E em "Confirme antes" e "O que conferir", não mexer em nada é só instrução. Falta ver uma recomendação sair, o que pede uma falha real.
+>
+> 28/12/2026 — com a recomendação em duas partes ([0099](0099-perguntas-fixas-e-depois-a-ia-livre.md)), a IA pode sugerir reverter um PR, e a trava cresceu. O código joga fora a recomendação inteira se ela citar um PR que não estava nos fatos ou mandar reverter um que ela mesma não apontou como causa. O nome e o link do PR são escritos pelo código. Quem reverte é sempre uma pessoa.
+
+> 28/12/2026 — **a máscara do e-mail escondia o que não era e-mail.** Ela estragava o registro dos PRs na tabela e trocava versões, como `cd.yml@v3.0.0`, por `[e-mail]`. Corrigido no mesmo dia ([desafio 0054](../desafios/0054-mascara-do-email-quebra-o-registro.md)). Risco aceito: um e-mail cortado bem no meio de um domínio que começa com `v` e número, como `maria@v8`, apareceria.
 
 > 28/12/2026 — na AWS, a role vai alcançar mais do que a fila e a tabela: também lê o histórico de mudanças da conta, as medidas do CloudWatch e o estado dos dois bancos ([0107](0107-a-ia-le-a-aws-pela-role-do-pod.md)).
 

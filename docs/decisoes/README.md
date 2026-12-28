@@ -63,6 +63,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0105](0105-a-ia-le-os-traces-pela-api-do-datadog.md) | Uma pergunta fixa e uma consulta livre sobre os traces, pela API, e não pelo MCP Server | aceita, exceto em como a chave chega ao serviço |
 | [0106](0106-datadog-ao-lado-da-addons.md) | A chave dos traces chega na mesma lista do Slack e da OpenAI; sem ela, a IA não sobe | aceita |
 | [0107](0107-a-ia-le-a-aws-pela-role-do-pod.md) | O que mudou na conta e como estão os bancos e as filas: três perguntas fixas e duas consultas livres | aceita |
+| [0108](0108-falha-escondida-numa-funcionalidade-com-flag.md) | A prova da IA: achar o PR que trouxe o defeito e o que o ligou, recomendar o revert e, com calma, a correção | aceita |
 
 ### CI/CD
 
@@ -348,6 +349,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0077](0077-get-donations-paginado-por-marcador.md) | A degradação que o SLO mostrou é corrigida no código; o GET continua no SLI | aceita |
 | [0068](0068-pod-espera-o-alb-antes-de-encerrar.md) | Um deploy deixa de derrubar doações: o pod antigo atende por mais 15 s enquanto o ALB para de usá-lo | aceita |
 | [0097](0097-uma-sonda-de-health-por-microsservico.md) | As sondas de dentro e as de fora, juntas, separam a queda de um serviço, da entrada e do cluster | aceita |
+| [0108](0108-falha-escondida-numa-funcionalidade-com-flag.md) | Uma trava de doação repetida com quatro defeitos, desligada por padrão: o erro sobe sozinho e passa pelo SEV2 antes do SEV1 | aceita |
 
 ---
 
@@ -464,6 +466,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0105](0105-a-ia-le-os-traces-pela-api-do-datadog.md) | A IA lê os traces pela API do Datadog, com uma chave que só lê | 28/12 |
 | [0106](0106-datadog-ao-lado-da-addons.md) | A stage `datadog` roda ao lado da `addons` | 28/12 |
 | [0107](0107-a-ia-le-a-aws-pela-role-do-pod.md) | A IA lê a AWS pela role do pod, com três permissões de leitura | 28/12 |
+| [0108](0108-falha-escondida-numa-funcionalidade-com-flag.md) | A falha provocada é um defeito escondido numa funcionalidade, com liga e desliga | 28/12 |
 
 ---
 
