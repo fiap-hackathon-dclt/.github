@@ -54,7 +54,7 @@ Um banco ou uma fila só entra na mensagem quando passa do limite:
 ## Consequências
 
 - **Cada análise fica cerca de 3 s mais lenta.** O custo no CloudWatch é de cerca de US$ 0,0001
-- **Quem tomasse o pod leria o histórico de mudanças da conta,** dos últimos 90 dias. É o preço do alcance que a AWS não deixa limitar
+- **Quem tomasse o pod leria o histórico da conta,** dos últimos 90 dias. Ele traz mais do que mudanças: também leituras, nomes de usuário e IPs, inclusive os liberados na allowlist. A máscara não protege nesse caso, porque o invasor falaria direto com a AWS. É o preço do alcance que a AWS não deixa limitar. A permissão não dá escrita, e as senhas vêm escondidas nos registros que olhamos
 - **Na subida do ambiente, a lista cresce.** Na de 28/12 foram 250 mudanças, que saem agrupadas em 24 linhas para a IA
 
 ## O que esta decisão não resolve
