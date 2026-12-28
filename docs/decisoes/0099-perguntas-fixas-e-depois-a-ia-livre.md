@@ -92,6 +92,9 @@ O caso do `volunteer-service` em 24/12 ([desafio 0044](../desafios/0044-permissa
 ## O que esta decisão não resolve
 
 - **Como ler o Datadog:** pela API ou pelo MCP Server, a preferência da 0032
+
+  > 28/12/2026 — pela API, com uma chave que só lê traces ([0105](0105-a-ia-le-os-traces-pela-api-do-datadog.md)).
+
 - **As permissões exatas de leitura** no cluster e na AWS
 - **As instruções que o modelo recebe**
 

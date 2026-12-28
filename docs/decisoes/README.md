@@ -60,6 +60,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0102](0102-a-ia-grava-cada-passo-e-o-portal-vem-depois.md) | Uma tabela é a memória do serviço e guarda cada passo; o portal vem em fatias, sobre esses dados | aceita |
 | [0103](0103-os-guardrails-da-ia-ficam-no-codigo.md) | A IA não acessa nada: ela pede, e o nosso código consulta, dentro de limites | aceita |
 | [0104](0104-datadog-acorda-a-ia-por-um-workflow.md) | O Datadog publica no tópico por um workflow de um passo, e não pela integração pronta | aceita |
+| [0105](0105-a-ia-le-os-traces-pela-api-do-datadog.md) | Uma pergunta fixa e uma consulta livre sobre os traces, pela API, e não pelo MCP Server | aceita |
 
 ### CI/CD
 
@@ -179,6 +180,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0075](0075-lista-de-voluntarios-por-indice-e-com-todas-as-paginas.md) | A tabela de voluntários ganha um índice por ONG, e a role só pode consultar esse índice | aceita |
 | [0092](0092-pagerduty-em-stage-propria-fora-do-destroy.md) | Stage `pagerduty`, com state próprio, a segunda que nunca é destruída; o plan dela não reprova PR | aceita |
 | [0104](0104-datadog-acorda-a-ia-por-um-workflow.md) | A conexão, a role e o workflow ficam na stage `datadog`; a cada conta nova, um passo manual libera a Application key | aceita |
+| [0105](0105-a-ia-le-os-traces-pela-api-do-datadog.md) | O Terraform cria a chave de leitura na stage `datadog`, e o valor fica no state | aceita |
 
 ### ITSM
 
@@ -248,6 +250,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0099](0099-perguntas-fixas-e-depois-a-ia-livre.md) | O que a IA lê: Prometheus, Thanos, Loki, cluster, GitHub e AWS; o Datadog é opcional, e é o único com os traces | aceita |
 | [0100](0100-o-alerta-acorda-a-ia-por-sns-sqs-e-keda.md) | Os alertas graves ganham um segundo destino, sem mexer no Slack nem no PagerDuty; o Datadog passa a publicar na AWS | aceita, exceto em como o Datadog publica |
 | [0104](0104-datadog-acorda-a-ia-por-um-workflow.md) | Os seis monitores graves chamam um workflow, que manda a mesma mensagem do Grafana | aceita |
+| [0105](0105-a-ia-le-os-traces-pela-api-do-datadog.md) | O trace mostra a etapa que demorou ou falhou, inclusive na fila e no DynamoDB, que as métricas não cobrem | aceita |
 
 ### Segurança
 
@@ -283,6 +286,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0101](0101-openai-com-o-modelo-luna.md) | Os dados do incidente saem da AWS: senhas são mascaradas antes, e a chave fica no Secrets Manager | aceita, exceto na máscara |
 | [0103](0103-os-guardrails-da-ia-ficam-no-codigo.md) | O que precisa valer sempre é garantido por permissão ou por código: a senha sai antes da IA, o e-mail sai antes do Slack, e a instrução não conta como trava | aceita |
 | [0104](0104-datadog-acorda-a-ia-por-um-workflow.md) | O Datadog entra na nossa AWS por uma role, sem chave guardada nele, e só publica num tópico | aceita |
+| [0105](0105-a-ia-le-os-traces-pela-api-do-datadog.md) | O serviço recebe uma chave do Datadog que só lê traces, e o nosso código tira o IP de quem chamou | aceita |
 
 ### Serviços
 
@@ -451,6 +455,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0102](0102-a-ia-grava-cada-passo-e-o-portal-vem-depois.md) | A IA grava cada passo no DynamoDB, e o portal vem depois | 27/12 |
 | [0103](0103-os-guardrails-da-ia-ficam-no-codigo.md) | Os guardrails da IA ficam no código, e não só na instrução | 27/12 |
 | [0104](0104-datadog-acorda-a-ia-por-um-workflow.md) | O Datadog acorda a IA por um workflow | 28/12 |
+| [0105](0105-a-ia-le-os-traces-pela-api-do-datadog.md) | A IA lê os traces pela API do Datadog, com uma chave que só lê | 28/12 |
 
 ---
 
