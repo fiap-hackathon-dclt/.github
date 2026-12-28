@@ -187,6 +187,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0105](0105-a-ia-le-os-traces-pela-api-do-datadog.md) | O Terraform cria a chave de leitura na stage `datadog`, e o valor fica no state | aceita, exceto em como a chave chega ao serviço |
 | [0106](0106-datadog-ao-lado-da-addons.md) | No apply, a `datadog` espera só a `infra`: a chave que ela cria tem de existir antes de o Argo CD pedir | aceita |
 | [0107](0107-a-ia-le-a-aws-pela-role-do-pod.md) | A role do `aiops-service`, na stage `infra`, ganha três ações de leitura | aceita |
+| [0109](0109-dashboard-de-incidente-no-datadog.md) | O primeiro dashboard do Datadog entra na stage `datadog` como o JSON exportado da tela, e não em HCL | aceita |
 
 ### ITSM
 
@@ -257,6 +258,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0100](0100-o-alerta-acorda-a-ia-por-sns-sqs-e-keda.md) | Os alertas graves ganham um segundo destino, sem mexer no Slack nem no PagerDuty; o Datadog passa a publicar na AWS | aceita, exceto em como o Datadog publica |
 | [0104](0104-datadog-acorda-a-ia-por-um-workflow.md) | Os seis monitores graves chamam um workflow, que manda a mesma mensagem do Grafana | aceita |
 | [0105](0105-a-ia-le-os-traces-pela-api-do-datadog.md) | O trace mostra a etapa que demorou ou falhou, inclusive na fila e no DynamoDB, que as métricas não cobrem | aceita, exceto em como a chave chega ao serviço |
+| [0109](0109-dashboard-de-incidente-no-datadog.md) | Uma tela para acompanhar um incidente no `donation-service`: quebrou, desde quando, onde, por quê e se espalhou; SLO e budget continuam no Grafana | aceita |
 
 ### Segurança
 
@@ -467,6 +469,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0106](0106-datadog-ao-lado-da-addons.md) | A stage `datadog` roda ao lado da `addons` | 28/12 |
 | [0107](0107-a-ia-le-a-aws-pela-role-do-pod.md) | A IA lê a AWS pela role do pod, com três permissões de leitura | 28/12 |
 | [0108](0108-falha-escondida-numa-funcionalidade-com-flag.md) | A falha provocada é um defeito escondido numa funcionalidade, com liga e desliga | 28/12 |
+| [0109](0109-dashboard-de-incidente-no-datadog.md) | Um dashboard de incidente no Datadog, como JSON exportado | 28/12 |
 
 ---
 
