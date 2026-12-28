@@ -53,6 +53,9 @@ Na `v1.0.0` do `reusable-workflows`, primeira tag de uma série nova nesta organ
 - O CD de cada serviço, que depende do GitOps
 - Os workflows de Terraform
 - Um ruleset com checks obrigatórios, que precisa conviver com o filtro de caminho
+
+> 28/12/2026 — respondido em parte. A `main` do `solidarytech-microservices` agora **só recebe mudança por PR,** e ninguém pode apagá-la nem reescrever o histórico: até aqui, um envio direto que passasse nos testes ia para produção. **Os testes não são obrigatórios para o merge.** Num PR que não toca em nenhum serviço, o filtro de caminho impede o teste de rodar, e o GitHub esperaria por ele para sempre. Quem segura um teste vermelho é a esteira: ela roda de novo na `main` e não publica a imagem. Uma checagem única, que rode em todo PR, fica para o refinamento.
+
 - Guardar em cache a base de vulnerabilidades do Trivy entre execuções
 
 ## Onde aprofundar
