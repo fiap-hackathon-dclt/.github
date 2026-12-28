@@ -1,6 +1,6 @@
 # 0099 — A investigação tem perguntas fixas e, depois, a IA livre
 
-**Status:** aceita · **Domínio:** AIOps · Observabilidade · **Data:** 27/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita · **Domínio:** AIOps · Observabilidade · **Data:** 27/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 28/12, com um alerta falso e o serviço saudável, a IA fez 11 consultas em 25 s e respondeu que não achou a causa. As evidências que citou batem com os dados gravados. Falta uma falha real, e faltam as fontes GitHub, AWS e Datadog
 
 ## Contexto
 
@@ -22,6 +22,8 @@ A [0032](0032-copiloto-de-troubleshooting-com-ia.md) preferia um fluxo fixo, com
 > 27/12/2026 — o que ela pode pedir. **Nas métricas, escreve a consulta que quiser:** o Thanos tem 2.729 métricas, só 15 são das nossas aplicações, e um cardápio pronto só responderia o que nós previmos. **Nos logs e no cluster, só preenche campos,** como serviço, período e palavra, e o código monta a consulta. Nos três casos o código corta a resposta grande e avisa a IA: uma consulta ampla às métricas do namespace devolveu 872 KB, mais que uma análise inteira. Foram descartadas a opção só com consultas prontas e a toda livre.
 >
 > A consulta de métricas tem uma trava, aprovada no mesmo dia: precisa dizer o nome da métrica ou filtrar pelo namespace dos serviços. Sem isso, uma consulta como `{__name__=~".+"}` abriria todas as séries do cluster no meio de um incidente.
+>
+> 28/12/2026 — nos logs, o período tem começo **e fim** desde a primeira versão no ar. A busca devolve só as linhas mais novas: sem escolher o fim, a IA nunca veria o começo de um problema longo.
 
 **O que ele lê:**
 

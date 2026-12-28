@@ -1,6 +1,6 @@
 # 0102 — A IA grava cada passo no DynamoDB, e o portal vem depois
 
-**Status:** aceita · **Domínio:** AIOps · Serviços · **Data:** 27/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita · **Domínio:** AIOps · Serviços · **Data:** 27/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 28/12, os 17 passos, a conclusão e o gasto da primeira análise com a IA foram lidos da tabela. O portal ainda não existe
 
 ## Contexto
 

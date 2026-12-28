@@ -1,6 +1,6 @@
 # 0103 — Os guardrails da IA ficam no código, e não só na instrução
 
-**Status:** aceita · **Domínio:** Segurança · AIOps · **Data:** 27/12/2026 · **Fase:** 5 · **Validação:** parcial. As permissões foram conferidas no cluster em 27/12: a conta do serviço lista deployments, pods e eventos, e não lista Secrets nem ConfigMaps. O que vem com a IA ainda não foi escrito
+**Status:** aceita · **Domínio:** Segurança · AIOps · **Data:** 27/12/2026 · **Fase:** 5 · **Validação:** parcial. As permissões foram conferidas no cluster em 27/12: a conta do serviço lista deployments, pods e eventos, e não lista Secrets nem ConfigMaps. Em 28/12, a primeira análise com a OpenAI ficou dentro dos limites: 11 das 15 consultas e 25 s dos 5 min. Falta ver no cluster um limite ser atingido e a máscara agir: até aqui, só nos testes
 
 > Substitui, na [0101](0101-openai-com-o-modelo-luna.md), a regra de mascarar os dados pessoais antes de saírem da AWS. E junta num lugar só os cuidados que estavam espalhados da [0098](0098-auxiliar-de-diagnostico-com-ia-para-sev1-e-sev2.md) à [0102](0102-a-ia-grava-cada-passo-e-o-portal-vem-depois.md).
 
@@ -23,15 +23,15 @@ fontes → tira senha e token → IA analisa o resto → mensagem → tira e-mai
 | Só lê o cluster: lista deployments, pods e eventos, só no namespace dos serviços. Não alcança os Secrets | Permissão do Kubernetes | No ar |
 | Na AWS, só alcança a própria fila e a própria tabela | Role da AWS | No ar |
 | O pod roda sem root, sem privilégios e sem gravar no disco | Chart base | No ar |
-| O endereço do Slack e a chave da OpenAI ficam no Secrets Manager, fora do Git e dos logs | External Secrets e código | Slack no ar; a chave, com a IA |
-| A IA não acessa nada: ela pede uma consulta, e o nosso código a faz | Código | Com a IA |
-| Até 15 consultas e 5 min por análise | Código | Com a IA |
-| Senha, token e chave viram `[segredo]` antes de sair da AWS | Código | Com a IA |
-| E-mail vira `[e-mail]` antes do Slack e da tabela | Código | Com a IA |
-| A conversa não fica guardada na OpenAI para consulta (`store: false`) | Código | Com a IA |
-| O prejuízo máximo é o crédito de US$ 5, sem recarga automática, com aviso aos US$ 4 | Conta da OpenAI e código | Com a IA |
-| Texto de log é dado, e não ordem | Instrução | Com a IA |
-| Hipótese com evidência, e o direito de dizer "não sei" | Instrução, e o analista confere | Com a IA |
+| O endereço do Slack e a chave da OpenAI ficam no Secrets Manager, fora do Git e dos logs | External Secrets e código | No ar |
+| A IA não acessa nada: ela pede uma consulta, e o nosso código a faz | Código | No ar |
+| Até 15 consultas e 5 min por análise | Código | No ar |
+| Senha, token e chave viram `[segredo]` antes de sair da AWS | Código | No ar |
+| E-mail vira `[e-mail]` antes do Slack e da tabela | Código | No ar |
+| A conversa não fica guardada na OpenAI para consulta (`store: false`) | Código | No ar |
+| O prejuízo máximo é o crédito de US$ 5, sem recarga automática, com aviso aos US$ 4 | Conta da OpenAI e código | O aviso, no ar; a recarga se confere na conta da OpenAI |
+| Texto de log é dado, e não ordem | Instrução | No ar |
+| Hipótese com evidência, e o direito de dizer "não sei" | Instrução, e o analista confere | No ar |
 
 ## Por que assim
 
