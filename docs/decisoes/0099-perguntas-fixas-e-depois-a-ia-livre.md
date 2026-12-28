@@ -87,6 +87,8 @@ O caso do `volunteer-service` em 24/12 ([desafio 0044](../desafios/0044-permissa
 - **Os limites são um ponto de partida,** e não uma medição. Ficam como configuração
 - **As fontes entram aos poucos:** primeiro as do cluster, depois o GitHub e a AWS, e o Datadog por último
 
+  > 28/12/2026 — a ordem mudou: o Datadog passa na frente do GitHub e da AWS.
+
 ## O que esta decisão não resolve
 
 - **Como ler o Datadog:** pela API ou pelo MCP Server, a preferência da 0032

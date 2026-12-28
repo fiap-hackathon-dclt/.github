@@ -55,10 +55,11 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0067](0067-portal-de-finops-e-aiops-reutilizavel.md) | O portal que junta AIOps e FinOps, reutilizável em outros projetos | proposta |
 | [0098](0098-auxiliar-de-diagnostico-com-ia-para-sev1-e-sev2.md) | A IA auxilia, e o diagnóstico final é do analista; só lê, só SEV1 e SEV2 a acordam, e não há teto por dia | aceita |
 | [0099](0099-perguntas-fixas-e-depois-a-ia-livre.md) | Primeiro as perguntas de sempre, pelo código e sem tokens; depois a IA consulta o que precisar, até 15 vezes e em 5 min | aceita |
-| [0100](0100-o-alerta-acorda-a-ia-por-sns-sqs-e-keda.md) | Grafana e Datadog publicam no SNS, a fila guarda, e o KEDA liga o serviço, que desliga ao terminar | aceita |
+| [0100](0100-o-alerta-acorda-a-ia-por-sns-sqs-e-keda.md) | Grafana e Datadog publicam no SNS, a fila guarda, e o KEDA liga o serviço, que desliga ao terminar | aceita, exceto em como o Datadog publica |
 | [0101](0101-openai-com-o-modelo-luna.md) | OpenAI com o Luna, a partir de US$ 5 de crédito; o modelo é configuração, e o Sol é o próximo a tentar | aceita, exceto na máscara |
 | [0102](0102-a-ia-grava-cada-passo-e-o-portal-vem-depois.md) | Uma tabela é a memória do serviço e guarda cada passo; o portal vem em fatias, sobre esses dados | aceita |
 | [0103](0103-os-guardrails-da-ia-ficam-no-codigo.md) | A IA não acessa nada: ela pede, e o nosso código consulta, dentro de limites | aceita |
+| [0104](0104-datadog-acorda-a-ia-por-um-workflow.md) | O Datadog publica no tópico por um workflow de um passo, e não pela integração pronta | aceita |
 
 ### CI/CD
 
@@ -177,6 +178,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0070](0070-stage-datadog-no-apply-e-no-observability.md) | Um stage, duas esteiras: mudar um alerta não roda a cadeia da infra nem sobe o cluster | aceita, exceto na checagem do cluster |
 | [0075](0075-lista-de-voluntarios-por-indice-e-com-todas-as-paginas.md) | A tabela de voluntários ganha um índice por ONG, e a role só pode consultar esse índice | aceita |
 | [0092](0092-pagerduty-em-stage-propria-fora-do-destroy.md) | Stage `pagerduty`, com state próprio, a segunda que nunca é destruída; o plan dela não reprova PR | aceita |
+| [0104](0104-datadog-acorda-a-ia-por-um-workflow.md) | A conexão, a role e o workflow ficam na stage `datadog`; a cada conta nova, um passo manual libera a Application key | aceita |
 
 ### ITSM
 
@@ -244,7 +246,8 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0096](0096-dashboard-do-blackbox-com-um-row-por-endereco.md) | As sondas ganham uma tela: um seletor de endereço, um row para cada um, e o tempo separado em DNS, conexão, TLS, espera e transferência | aceita |
 | [0097](0097-uma-sonda-de-health-por-microsservico.md) | Mais quatro sondas, no `/health` de cada serviço, por dentro do cluster; as da URL pública continuam as únicas com alerta | aceita |
 | [0099](0099-perguntas-fixas-e-depois-a-ia-livre.md) | O que a IA lê: Prometheus, Thanos, Loki, cluster, GitHub e AWS; o Datadog é opcional, e é o único com os traces | aceita |
-| [0100](0100-o-alerta-acorda-a-ia-por-sns-sqs-e-keda.md) | Os alertas graves ganham um segundo destino, sem mexer no Slack nem no PagerDuty; o Datadog passa a publicar na AWS | aceita |
+| [0100](0100-o-alerta-acorda-a-ia-por-sns-sqs-e-keda.md) | Os alertas graves ganham um segundo destino, sem mexer no Slack nem no PagerDuty; o Datadog passa a publicar na AWS | aceita, exceto em como o Datadog publica |
+| [0104](0104-datadog-acorda-a-ia-por-um-workflow.md) | Os seis monitores graves chamam um workflow, que manda a mesma mensagem do Grafana | aceita |
 
 ### Segurança
 
@@ -279,6 +282,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0076](0076-so-o-cadastro-de-voluntarios-e-publicado.md) | O cadastro de voluntários fica público para os IPs liberados; a lista, com nome e e-mail, continua fechada | aceita, exceto na divisão das chamadas |
 | [0101](0101-openai-com-o-modelo-luna.md) | Os dados do incidente saem da AWS: senhas são mascaradas antes, e a chave fica no Secrets Manager | aceita, exceto na máscara |
 | [0103](0103-os-guardrails-da-ia-ficam-no-codigo.md) | O que precisa valer sempre é garantido por permissão ou por código: a senha sai antes da IA, o e-mail sai antes do Slack, e a instrução não conta como trava | aceita |
+| [0104](0104-datadog-acorda-a-ia-por-um-workflow.md) | O Datadog entra na nossa AWS por uma role, sem chave guardada nele, e só publica num tópico | aceita |
 
 ### Serviços
 
@@ -446,6 +450,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0101](0101-openai-com-o-modelo-luna.md) | A IA é a da OpenAI, com o modelo Luna | 27/12 |
 | [0102](0102-a-ia-grava-cada-passo-e-o-portal-vem-depois.md) | A IA grava cada passo no DynamoDB, e o portal vem depois | 27/12 |
 | [0103](0103-os-guardrails-da-ia-ficam-no-codigo.md) | Os guardrails da IA ficam no código, e não só na instrução | 27/12 |
+| [0104](0104-datadog-acorda-a-ia-por-um-workflow.md) | O Datadog acorda a IA por um workflow | 28/12 |
 
 ---
 
