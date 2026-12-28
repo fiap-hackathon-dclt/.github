@@ -30,10 +30,12 @@ Os números que ela citou são os que o Thanos devolveu. Divididos por 5, dão 6
 
 ## Solução
 
-Uma linha nas instruções: `increase` dá o total do período, e para falar em "por minuto" a consulta é `60 * rate(...)`, a mesma dos fatos. **Em 28/12, ainda não está no ar:** entra junto com a leitura da AWS.
+Uma linha nas instruções: `increase` dá o total do período, e para falar em "por minuto" a consulta é `60 * rate(...)`, a mesma dos fatos. Está no ar desde 28/12, 13h56 ([microservices#29](https://github.com/fiap-hackathon-dclt/solidarytech-microservices/pull/29)).
 
 O código não confere a unidade de um texto livre. O que protege quem lê é a mensagem: os fatos vêm do código, logo abaixo da hipótese.
 
 ## Como verificar
 
 Num alerta de teste, compare o volume que a IA cita com a linha de fatos do mesmo serviço. Os dois têm de ser próximos.
+
+No alerta de teste das 14h, a IA usou `rate` e citou 0,7296 `POST` por segundo, "≈44/min". Com os 49 `GET` por minuto da mesma consulta, dá 93, o número dos fatos.

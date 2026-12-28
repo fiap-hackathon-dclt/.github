@@ -70,6 +70,15 @@ A [0032](0032-copiloto-de-troubleshooting-com-ia.md) preferia um fluxo fixo, com
 > 27/12/2026 — **uma mensagem só,** com a hipótese em cima e os fatos embaixo, em vez de uma para cada passo. Sem a IA, por falta de chave ou com a OpenAI fora, ela sai só com os fatos e diz o motivo.
 >
 > 28/12/2026 — a pedido do usuário, a IA passa a **recomendar uma solução,** deixando claro que não é certeza ([microservices#27](https://github.com/fiap-hackathon-dclt/solidarytech-microservices/pull/27)). "O que fazer" deu lugar a duas linhas: "Confirme antes" e "Recomendação da IA, não é certeza", que diz como resolver e qual é o risco. Sem confiança alta ou média, sai só "O que conferir". As travas estão na [0103](0103-os-guardrails-da-ia-ficam-no-codigo.md).
+>
+> 28/12/2026 — a pedido do usuário, **o detalhe só sai quando interessa** ([microservices#29](https://github.com/fiap-hackathon-dclt/solidarytech-microservices/pull/29)). Num alarme falso, a lista de deploys e os avisos do cluster só poluíam.
+>
+> - **A IA ganhou a resposta "alarme falso",** separada de "não achei a causa". Antes, as duas eram a mesma, e a mensagem resumiria também uma falha real que ela não explicou.
+> - **São duas travas para resumir:** a IA diz que é alarme falso, e o código não vê erro, lentidão, queda de tráfego, pod com problema nem Terraform que falhou. Sem as métricas, nada é resumido.
+> - **Os assuntos seguem separados,** um por linha. Juntar tudo numa linha "Verificado" foi descartado pelo usuário, porque embola do mesmo jeito.
+> - **As evidências só saem com uma hipótese.** Ficam sempre na tabela, por 1 ano.
+>
+> No alerta de teste das 14h, a IA consultou a sonda, respondeu "Parece alarme falso", e a mensagem saiu com 952 letras. No teste das 13h04, no formato antigo, foram 2.139. O Datadog não respondeu a uma das perguntas em 10 s, e a análise seguiu e avisou.
 
 **As três regras da mensagem:** toda hipótese vem com evidência, ela pode dizer "não sei", e ela diz o que não conseguiu consultar.
 
