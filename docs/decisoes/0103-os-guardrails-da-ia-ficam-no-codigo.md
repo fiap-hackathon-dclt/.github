@@ -33,6 +33,10 @@ fontes → tira senha e token → IA analisa o resto → mensagem → tira e-mai
 | Texto de log é dado, e não ordem | Instrução | No ar |
 | Hipótese com evidência, e o direito de dizer "não sei" | Instrução, e o analista confere | No ar |
 
+> 28/12/2026 — a recomendação de solução ([0099](0099-perguntas-fixas-e-depois-a-ia-livre.md)) ganhou uma trava no código. Ela só sai com confiança alta ou média, com algo a confirmar antes e **sem comando nem link:** a correção vai por PR. No mesmo dia, um alerta falso com o serviço saudável terminou sem hipótese e sem recomendação.
+>
+> A trava não segura uma má ideia escrita em português, como "apague a fila". E em "Confirme antes" e "O que conferir", não mexer em nada é só instrução. Falta ver uma recomendação sair, o que pede uma falha real.
+
 ## Por que assim
 
 - **Limitar o acesso protege mais do que mascarar.** O que o serviço não consegue ler não vaza. A máscara é a rede de segurança para o que escapar no texto de um erro

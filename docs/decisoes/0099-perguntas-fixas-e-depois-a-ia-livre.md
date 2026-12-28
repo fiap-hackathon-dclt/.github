@@ -59,6 +59,8 @@ A [0032](0032-copiloto-de-troubleshooting-com-ia.md) preferia um fluxo fixo, com
 > *Quem confirma o diagnóstico é o analista.*
 
 > 27/12/2026 — **uma mensagem só,** com a hipótese em cima e os fatos embaixo, em vez de uma para cada passo. Sem a IA, por falta de chave ou com a OpenAI fora, ela sai só com os fatos e diz o motivo.
+>
+> 28/12/2026 — a pedido do usuário, a IA passa a **recomendar uma solução,** deixando claro que não é certeza ([microservices#27](https://github.com/fiap-hackathon-dclt/solidarytech-microservices/pull/27)). "O que fazer" deu lugar a duas linhas: "Confirme antes" e "Recomendação da IA, não é certeza", que diz como resolver e qual é o risco. Sem confiança alta ou média, sai só "O que conferir". As travas estão na [0103](0103-os-guardrails-da-ia-ficam-no-codigo.md).
 
 **As três regras da mensagem:** toda hipótese vem com evidência, ela pode dizer "não sei", e ela diz o que não conseguiu consultar.
 
