@@ -1,6 +1,6 @@
 # 0105 — A IA lê os traces pela API do Datadog, com uma chave que só lê
 
-**Status:** aceita, exceto em como a chave chega ao serviço, superada pela [0106](0106-datadog-ao-lado-da-addons.md) · **Domínio:** AIOps · Observabilidade · Segurança · IaC · **Data:** 28/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 28/12, às 8h45, a conta de teste aceitou o Terraform criar a chave. Falta a IA ler os traces
+**Status:** aceita, exceto em como a chave chega ao serviço, superada pela [0106](0106-datadog-ao-lado-da-addons.md) · **Domínio:** AIOps · Observabilidade · Segurança · IaC · **Data:** 28/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 28/12, às 11h39, num alerta de teste, a IA leu os traces quatro vezes de dentro do cluster, e os números que citou batem com os do Datadog. Falta ver uma falha real
 
 > Responde como ler o Datadog, em aberto desde a [0099](0099-perguntas-fixas-e-depois-a-ia-livre.md).
 
@@ -30,6 +30,8 @@ Os traces só existem no Datadog.
 - **O Terraform cria uma chave que só lê traces,** na stage `datadog`, e a guarda no Secrets Manager. Ela nasce e morre com o ambiente
 - **A chave é opcional para o serviço, e fica num segredo separado.** Sem ela, a análise sai sem os traces e avisa
 
+> 28/12/2026 — acrescentado ao montar ([PR #26](https://github.com/fiap-hackathon-dclt/solidarytech-microservices/pull/26)): a mensagem do Slack também mostra as etapas com falha, mais lentas ou que sumiram. Vem da pergunta fixa, e por isso sai mesmo com a IA fora.
+
 ## Por que assim
 
 - **O nosso código escolhe os campos.** O trace bruto traz o IP e a localização de quem chamou, e isso não pode chegar à OpenAI
@@ -57,6 +59,8 @@ Os traces só existem no Datadog.
   > 28/12/2026 — aceita ([PR #47](https://github.com/fiap-hackathon-dclt/solidarytech-iac/pull/47)).
 
 - **Se a análise melhora de verdade.** Só uma falha real mostra ([0082](0082-falha-provocada-depois-do-ciclo-de-itsm.md))
+
+  > 28/12/2026 — um primeiro sinal, no alerta de teste com a API saudável. A IA achou a etapa mais lenta, a consulta ao PostgreSQL no `ngo-service`, com 75,5 ms de um processamento de 118,6 ms. Viu que uma hora antes já era assim, e respondeu com confiança baixa. A análise levou 23 s e custou US$ 0,003.
 
 ## Onde aprofundar
 
