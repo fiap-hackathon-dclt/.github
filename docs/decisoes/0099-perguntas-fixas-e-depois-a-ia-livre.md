@@ -116,6 +116,9 @@ O caso do `volunteer-service` em 24/12 ([desafio 0044](../desafios/0044-permissa
   > 28/12/2026 — pela API, com uma chave que só lê traces ([0105](0105-a-ia-le-os-traces-pela-api-do-datadog.md)).
 
 - **As permissões exatas de leitura** no cluster e na AWS
+
+  > 28/12/2026 — na AWS, são três, só de leitura ([0107](0107-a-ia-le-a-aws-pela-role-do-pod.md)). No cluster, estão na [0103](0103-os-guardrails-da-ia-ficam-no-codigo.md).
+
 - **As instruções que o modelo recebe**
 
 ## Onde aprofundar

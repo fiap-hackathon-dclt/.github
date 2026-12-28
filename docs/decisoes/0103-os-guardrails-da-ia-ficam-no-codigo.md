@@ -37,6 +37,8 @@ fontes → tira senha e token → IA analisa o resto → mensagem → tira e-mai
 >
 > A trava não segura uma má ideia escrita em português, como "apague a fila". E em "Confirme antes" e "O que conferir", não mexer em nada é só instrução. Falta ver uma recomendação sair, o que pede uma falha real.
 
+> 28/12/2026 — na AWS, a role vai alcançar mais do que a fila e a tabela: também lê o histórico de mudanças da conta, as medidas do CloudWatch e o estado dos dois bancos ([0107](0107-a-ia-le-a-aws-pela-role-do-pod.md)).
+
 ## Por que assim
 
 - **Limitar o acesso protege mais do que mascarar.** O que o serviço não consegue ler não vaza. A máscara é a rede de segurança para o que escapar no texto de um erro

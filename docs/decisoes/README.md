@@ -62,6 +62,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0104](0104-datadog-acorda-a-ia-por-um-workflow.md) | O Datadog publica no tópico por um workflow de um passo, e não pela integração pronta | aceita |
 | [0105](0105-a-ia-le-os-traces-pela-api-do-datadog.md) | Uma pergunta fixa e uma consulta livre sobre os traces, pela API, e não pelo MCP Server | aceita, exceto em como a chave chega ao serviço |
 | [0106](0106-datadog-ao-lado-da-addons.md) | A chave dos traces chega na mesma lista do Slack e da OpenAI; sem ela, a IA não sobe | aceita |
+| [0107](0107-a-ia-le-a-aws-pela-role-do-pod.md) | O que mudou na conta e como estão os bancos e as filas: três perguntas fixas e duas consultas livres | aceita |
 
 ### CI/CD
 
@@ -184,6 +185,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0104](0104-datadog-acorda-a-ia-por-um-workflow.md) | A conexão, a role e o workflow ficam na stage `datadog`; a cada conta nova, um passo manual libera a Application key | aceita |
 | [0105](0105-a-ia-le-os-traces-pela-api-do-datadog.md) | O Terraform cria a chave de leitura na stage `datadog`, e o valor fica no state | aceita, exceto em como a chave chega ao serviço |
 | [0106](0106-datadog-ao-lado-da-addons.md) | No apply, a `datadog` espera só a `infra`: a chave que ela cria tem de existir antes de o Argo CD pedir | aceita |
+| [0107](0107-a-ia-le-a-aws-pela-role-do-pod.md) | A role do `aiops-service`, na stage `infra`, ganha três ações de leitura | aceita |
 
 ### ITSM
 
@@ -290,6 +292,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0103](0103-os-guardrails-da-ia-ficam-no-codigo.md) | O que precisa valer sempre é garantido por permissão ou por código: a senha sai antes da IA, o e-mail sai antes do Slack, e a instrução não conta como trava | aceita |
 | [0104](0104-datadog-acorda-a-ia-por-um-workflow.md) | O Datadog entra na nossa AWS por uma role, sem chave guardada nele, e só publica num tópico | aceita |
 | [0105](0105-a-ia-le-os-traces-pela-api-do-datadog.md) | O serviço recebe uma chave do Datadog que só lê traces, e o nosso código tira o IP de quem chamou | aceita, exceto em como a chave chega ao serviço |
+| [0107](0107-a-ia-le-a-aws-pela-role-do-pod.md) | Duas das três permissões alcançam a conta inteira, porque a AWS não deixa limitar: quem limita é o nosso código, e o IP público vira `[ip]` | aceita |
 
 ### Serviços
 
@@ -460,6 +463,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0104](0104-datadog-acorda-a-ia-por-um-workflow.md) | O Datadog acorda a IA por um workflow | 28/12 |
 | [0105](0105-a-ia-le-os-traces-pela-api-do-datadog.md) | A IA lê os traces pela API do Datadog, com uma chave que só lê | 28/12 |
 | [0106](0106-datadog-ao-lado-da-addons.md) | A stage `datadog` roda ao lado da `addons` | 28/12 |
+| [0107](0107-a-ia-le-a-aws-pela-role-do-pod.md) | A IA lê a AWS pela role do pod, com três permissões de leitura | 28/12 |
 
 ---
 
