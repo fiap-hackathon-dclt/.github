@@ -67,3 +67,4 @@ Seções: **Sintoma · Investigação · Causa · Solução · Como verificar.**
 | [0051](0051-senha-do-banco-no-texto-do-erro.md) | Com a `DATABASE_URL` mal escrita, o `ngo-service` escrevia a senha do banco no log | `solidarytech-microservices` |
 | [0052](0052-workflow-do-datadog-nao-preenche-os-campos.md) | O workflow do Datadog mandou os nomes dos campos no lugar dos valores, porque a mensagem misturava as duas formas de preenchê-los | `solidarytech-iac` |
 | [0053](0053-ia-troca-total-por-minuto.md) | A IA contou o total de 5 minutos e escreveu "por minuto", cinco vezes mais que o real | `solidarytech-microservices` |
+| [0054](0054-mascara-do-email-quebra-o-registro.md) | A máscara do e-mail trocou um pedaço dos PRs e o registro da análise deixou de abrir, porque ela rodava depois da conversão para JSON | `solidarytech-microservices` |
