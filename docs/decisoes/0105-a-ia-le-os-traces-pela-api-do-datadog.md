@@ -1,8 +1,10 @@
 # 0105 — A IA lê os traces pela API do Datadog, com uma chave que só lê
 
-**Status:** aceita · **Domínio:** AIOps · Observabilidade · Segurança · IaC · **Data:** 28/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita, exceto em como a chave chega ao serviço, superada pela [0106](0106-datadog-ao-lado-da-addons.md) · **Domínio:** AIOps · Observabilidade · Segurança · IaC · **Data:** 28/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 28/12, às 8h45, a conta de teste aceitou o Terraform criar a chave. Falta a IA ler os traces
 
 > Responde como ler o Datadog, em aberto desde a [0099](0099-perguntas-fixas-e-depois-a-ia-livre.md).
+
+> **28/12/2026, superada em parte pela [0106](0106-datadog-ao-lado-da-addons.md).** Caiu: a chave opcional, num segredo separado. Ela entra na lista que o serviço já tem, e a stage `datadog` passa a rodar antes de o cluster pedir por ela. Continua valendo: ler pela API, os dois passos e a chave que só lê.
 
 ## Contexto
 
@@ -51,6 +53,9 @@ Os traces só existem no Datadog.
 ## O que esta decisão não resolve
 
 - **Se a conta de teste aceita que o Terraform crie a chave.** Só o apply confirma
+
+  > 28/12/2026 — aceita ([PR #47](https://github.com/fiap-hackathon-dclt/solidarytech-iac/pull/47)).
+
 - **Se a análise melhora de verdade.** Só uma falha real mostra ([0082](0082-falha-provocada-depois-do-ciclo-de-itsm.md))
 
 ## Onde aprofundar

@@ -1,11 +1,13 @@
 # 0065 — Stage `datadog` no IaC e o monitor de queda total do cluster
 
-**Status:** aceita, exceto em de onde o Terraform lê as keys, superada pela [0069](0069-terraform-do-datadog-le-as-keys-da-aws.md) · **Domínio:** IaC · CI/CD · Observabilidade · SRE · **Data:** 18/12/2026 · **Fase:** 5 · **Validação:** validada em 25/12. O [PR #29](https://github.com/fiap-hackathon-dclt/solidarytech-iac/pull/29) criou o stage, com o plan na matriz e o job depois do `addons`, e o merge criou o monitor no Datadog, em 24/12. No mesmo dia, num teste que parou o envio de propósito, o monitor avisou 10 min 12 s depois ([0072](0072-monitor-de-queda-total-avisa-pela-falta-de-dados.md)). O [destroy de 24/12](https://github.com/fiap-hackathon-dclt/solidarytech-iac/actions/runs/51695065977) seguiu a ordem: `datadog` (27 s), `addons` e `infra`. Na [subida de 25/12](https://github.com/fiap-hackathon-dclt/solidarytech-iac/actions/runs/51784026383), o monitor nasceu 3 min 30 s antes do primeiro dado e ficou quieto
+**Status:** aceita, exceto em de onde o Terraform lê as keys, superada pela [0069](0069-terraform-do-datadog-le-as-keys-da-aws.md), e na ordem do apply, superada pela [0106](0106-datadog-ao-lado-da-addons.md) · **Domínio:** IaC · CI/CD · Observabilidade · SRE · **Data:** 18/12/2026 · **Fase:** 5 · **Validação:** validada em 25/12. O [PR #29](https://github.com/fiap-hackathon-dclt/solidarytech-iac/pull/29) criou o stage, com o plan na matriz e o job depois do `addons`, e o merge criou o monitor no Datadog, em 24/12. No mesmo dia, num teste que parou o envio de propósito, o monitor avisou 10 min 12 s depois ([0072](0072-monitor-de-queda-total-avisa-pela-falta-de-dados.md)). O [destroy de 24/12](https://github.com/fiap-hackathon-dclt/solidarytech-iac/actions/runs/51695065977) seguiu a ordem: `datadog` (27 s), `addons` e `infra`. Na [subida de 25/12](https://github.com/fiap-hackathon-dclt/solidarytech-iac/actions/runs/51784026383), o monitor nasceu 3 min 30 s antes do primeiro dado e ficou quieto
 
 > **24/12/2026, superada em parte pela [0069](0069-terraform-do-datadog-le-as-keys-da-aws.md).**
 > - **O que caiu:** na D3, as keys lidas do environment `production`. O Terraform passa a ler as duas do Secrets Manager.
 > - **O que foi precisado:** na D1, a "esteira própria" é o `IaC — Observability`, pela [0070](0070-stage-datadog-no-apply-e-no-observability.md).
 > - **O que continua valendo:** o stage próprio, a ordem no apply e no destroy, o monitor de queda total e o uso da Application key.
+
+> **28/12/2026, superada em parte pela [0106](0106-datadog-ao-lado-da-addons.md).** Caiu: na D1, o apply depois do `addons`. A `datadog` passa a rodar ao lado dele, depois da `infra`. Continua valendo: a ordem no destroy e todo o resto.
 
 ## Contexto
 

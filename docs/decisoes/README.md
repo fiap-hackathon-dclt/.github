@@ -60,7 +60,8 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0102](0102-a-ia-grava-cada-passo-e-o-portal-vem-depois.md) | Uma tabela é a memória do serviço e guarda cada passo; o portal vem em fatias, sobre esses dados | aceita |
 | [0103](0103-os-guardrails-da-ia-ficam-no-codigo.md) | A IA não acessa nada: ela pede, e o nosso código consulta, dentro de limites | aceita |
 | [0104](0104-datadog-acorda-a-ia-por-um-workflow.md) | O Datadog publica no tópico por um workflow de um passo, e não pela integração pronta | aceita |
-| [0105](0105-a-ia-le-os-traces-pela-api-do-datadog.md) | Uma pergunta fixa e uma consulta livre sobre os traces, pela API, e não pelo MCP Server | aceita |
+| [0105](0105-a-ia-le-os-traces-pela-api-do-datadog.md) | Uma pergunta fixa e uma consulta livre sobre os traces, pela API, e não pelo MCP Server | aceita, exceto em como a chave chega ao serviço |
+| [0106](0106-datadog-ao-lado-da-addons.md) | A chave dos traces chega na mesma lista do Slack e da OpenAI; sem ela, a IA não sobe | aceita |
 
 ### CI/CD
 
@@ -86,10 +87,11 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0041](0041-workflow-proprio-para-a-observabilidade.md) | `IaC — Observability`, separado da `foundation`: trocar a key do Datadog não roda o Terraform da plataforma | aceita |
 | [0042](0042-environment-production-e-o-que-muda-producao.md) | Todo job que muda produção declara o environment: a aba *Deployments* vira o histórico de applies e destroys | aceita |
 | [0043](0043-destroy-agendado-so-de-madrugada.md) | O agendado confere a hora em Brasília e só derruba entre 00:00 e 06:59; o GitHub chegou a entregá-lo 9 horas atrasado | aceita |
-| [0065](0065-stage-datadog-e-monitor-de-queda-total.md) | O stage `datadog` entra na matriz do plan, como job depois do `addons` no apply e como o primeiro a cair no destroy, com uma esteira própria para `datadog/**` | aceita, exceto em de onde o Terraform lê as keys |
+| [0065](0065-stage-datadog-e-monitor-de-queda-total.md) | O stage `datadog` entra na matriz do plan, como job depois do `addons` no apply e como o primeiro a cair no destroy, com uma esteira própria para `datadog/**` | aceita, exceto em de onde o Terraform lê as keys e na ordem do apply |
 | [0069](0069-terraform-do-datadog-le-as-keys-da-aws.md) | O `IaC — Observability` grava também a Application key do Datadog; a biblioteca de workflows não muda | aceita |
 | [0070](0070-stage-datadog-no-apply-e-no-observability.md) | O `datadog` entra no `IaC — Apply` e no `IaC — Observability`, na mesma fila | aceita, exceto na checagem do cluster |
 | [0071](0071-plan-do-datadog-com-a-permissao-que-ja-existe.md) | O `datadog` entra na matriz do plan como não obrigatório: a consulta errada aparece no PR, e a falha não trava o merge | aceita |
+| [0106](0106-datadog-ao-lado-da-addons.md) | Dois jobs da esteira de subida passam a rodar juntos; o destroy continua em fila, com a `datadog` primeiro | aceita |
 
 ### GitOps
 
@@ -174,13 +176,14 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0053](0053-allowlist-em-prefix-list-liberada-por-script.md) | A prefix list da allowlist no `foundation`, com as entradas fora do Terraform; o destroy a esvazia | aceita |
 | [0054](0054-trafego-sintetico-com-k6-no-fargate.md) | O gerador de tráfego no Fargate (ARM64), no stage `infra`: nasce no apply, morre no destroy, e grava o IP do NAT na allowlist | aceita, exceto no Fargate, no script, no liga e desliga, na taxa e na proporção das chamadas |
 | [0057](0057-thanos-receive-com-disco-e-desligamento-antes-do-destroy.md) | O driver EBS CSI volta a ser ligado no `infra`, e a esteira de destroy ganha um passo: desligar o Receive e apagar o PVC antes de derrubar o cluster | aceita |
-| [0065](0065-stage-datadog-e-monitor-de-queda-total.md) | Stage `datadog`, com state próprio: os monitores nascem com o ambiente e caem antes dele | aceita, exceto em de onde o Terraform lê as keys |
+| [0065](0065-stage-datadog-e-monitor-de-queda-total.md) | Stage `datadog`, com state próprio: os monitores nascem com o ambiente e caem antes dele | aceita, exceto em de onde o Terraform lê as keys e na ordem do apply |
 | [0069](0069-terraform-do-datadog-le-as-keys-da-aws.md) | O stage `datadog` lê as keys com `ephemeral`: o valor não vai para o state nem para o plan | aceita |
 | [0070](0070-stage-datadog-no-apply-e-no-observability.md) | Um stage, duas esteiras: mudar um alerta não roda a cadeia da infra nem sobe o cluster | aceita, exceto na checagem do cluster |
 | [0075](0075-lista-de-voluntarios-por-indice-e-com-todas-as-paginas.md) | A tabela de voluntários ganha um índice por ONG, e a role só pode consultar esse índice | aceita |
 | [0092](0092-pagerduty-em-stage-propria-fora-do-destroy.md) | Stage `pagerduty`, com state próprio, a segunda que nunca é destruída; o plan dela não reprova PR | aceita |
 | [0104](0104-datadog-acorda-a-ia-por-um-workflow.md) | A conexão, a role e o workflow ficam na stage `datadog`; a cada conta nova, um passo manual libera a Application key | aceita |
-| [0105](0105-a-ia-le-os-traces-pela-api-do-datadog.md) | O Terraform cria a chave de leitura na stage `datadog`, e o valor fica no state | aceita |
+| [0105](0105-a-ia-le-os-traces-pela-api-do-datadog.md) | O Terraform cria a chave de leitura na stage `datadog`, e o valor fica no state | aceita, exceto em como a chave chega ao serviço |
+| [0106](0106-datadog-ao-lado-da-addons.md) | No apply, a `datadog` espera só a `infra`: a chave que ela cria tem de existir antes de o Argo CD pedir | aceita |
 
 ### ITSM
 
@@ -229,7 +232,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0061](0061-regras-de-gravacao-a-mao-e-30-dias-pela-razao-das-somas.md) | A conta do SLI vive numa série gravada só; nenhuma janela de 1 dia ou mais roda no Prometheus, que só guarda o dia | aceita |
 | [0062](0062-sete-alertas-do-slo-no-grafana.md) | Os alertas de SLO no Grafana, pelo Thanos Query, que já deduplica as réplicas e tem o mês; sem Alertmanager | aceita, exceto no tempo da sonda |
 | [0063](0063-health-check-pelo-blackbox-numa-rota-de-dependencias.md) | A sonda sai pelo NAT e volta pela URL pública; a rota dela fica fora da telemetria do SLI | aceita |
-| [0065](0065-stage-datadog-e-monitor-de-queda-total.md) | O sinal de vida do cluster é a `otel.datadog_exporter.metrics.running`, que o exporter já manda: a ausência dela é a queda total | aceita, exceto em de onde o Terraform lê as keys |
+| [0065](0065-stage-datadog-e-monitor-de-queda-total.md) | O sinal de vida do cluster é a `otel.datadog_exporter.metrics.running`, que o exporter já manda: a ausência dela é a queda total | aceita, exceto em de onde o Terraform lê as keys e na ordem do apply |
 | [0070](0070-stage-datadog-no-apply-e-no-observability.md) | Os monitores nascem com o ambiente; a conta do Datadog é trocada com ele desligado | aceita, exceto na checagem do cluster |
 | [0072](0072-monitor-de-queda-total-avisa-pela-falta-de-dados.md) | O monitor de queda total avisa por `NO DATA`, de 10 a 11 min depois da queda, e fica quieto na subida | aceita |
 | [0073](0073-golden-signals-no-datadog.md) | O Datadog passa a receber também as métricas dos pods, pelo Collector, e as do RDS e do SQS, pela integração com a AWS | aceita |
@@ -250,7 +253,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0099](0099-perguntas-fixas-e-depois-a-ia-livre.md) | O que a IA lê: Prometheus, Thanos, Loki, cluster, GitHub e AWS; o Datadog é opcional, e é o único com os traces | aceita |
 | [0100](0100-o-alerta-acorda-a-ia-por-sns-sqs-e-keda.md) | Os alertas graves ganham um segundo destino, sem mexer no Slack nem no PagerDuty; o Datadog passa a publicar na AWS | aceita, exceto em como o Datadog publica |
 | [0104](0104-datadog-acorda-a-ia-por-um-workflow.md) | Os seis monitores graves chamam um workflow, que manda a mesma mensagem do Grafana | aceita |
-| [0105](0105-a-ia-le-os-traces-pela-api-do-datadog.md) | O trace mostra a etapa que demorou ou falhou, inclusive na fila e no DynamoDB, que as métricas não cobrem | aceita |
+| [0105](0105-a-ia-le-os-traces-pela-api-do-datadog.md) | O trace mostra a etapa que demorou ou falhou, inclusive na fila e no DynamoDB, que as métricas não cobrem | aceita, exceto em como a chave chega ao serviço |
 
 ### Segurança
 
@@ -286,7 +289,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0101](0101-openai-com-o-modelo-luna.md) | Os dados do incidente saem da AWS: senhas são mascaradas antes, e a chave fica no Secrets Manager | aceita, exceto na máscara |
 | [0103](0103-os-guardrails-da-ia-ficam-no-codigo.md) | O que precisa valer sempre é garantido por permissão ou por código: a senha sai antes da IA, o e-mail sai antes do Slack, e a instrução não conta como trava | aceita |
 | [0104](0104-datadog-acorda-a-ia-por-um-workflow.md) | O Datadog entra na nossa AWS por uma role, sem chave guardada nele, e só publica num tópico | aceita |
-| [0105](0105-a-ia-le-os-traces-pela-api-do-datadog.md) | O serviço recebe uma chave do Datadog que só lê traces, e o nosso código tira o IP de quem chamou | aceita |
+| [0105](0105-a-ia-le-os-traces-pela-api-do-datadog.md) | O serviço recebe uma chave do Datadog que só lê traces, e o nosso código tira o IP de quem chamou | aceita, exceto em como a chave chega ao serviço |
 
 ### Serviços
 
@@ -324,7 +327,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0062](0062-sete-alertas-do-slo-no-grafana.md) | Burn rate rápido e lento pelo Workbook (com a ressalva das ~300 h), aviso com 50% do budget e sonda em 2 min | aceita, exceto no tempo da sonda |
 | [0063](0063-health-check-pelo-blackbox-numa-rota-de-dependencias.md) | Health check pelo Blackbox numa rota de dependências: distingue "serviço fora" de "banco fora", sem depender do tráfego | aceita |
 | [0064](0064-sem-status-page.md) | Sem status page: ela comunica, não detecta, e as opções esbarram na allowlist ou trazem uma ferramenta a mais | aceita |
-| [0065](0065-stage-datadog-e-monitor-de-queda-total.md) | A queda total do cluster é detectada por ausência, no Datadog, por um monitor que cai antes do ambiente no destroy | aceita, exceto em de onde o Terraform lê as keys |
+| [0065](0065-stage-datadog-e-monitor-de-queda-total.md) | A queda total do cluster é detectada por ausência, no Datadog, por um monitor que cai antes do ambiente no destroy | aceita, exceto em de onde o Terraform lê as keys e na ordem do apply |
 | [0066](0066-dashboard-sre-com-cinco-paineis-por-slo.md) | Dashboard só com SLI, SLO e budget: SLI contra a meta, budget consumido, burn rate e o consumo ao longo do mês | aceita |
 | [0072](0072-monitor-de-queda-total-avisa-pela-falta-de-dados.md) | A queda total vira aviso pela falta de dados, sem alarme falso quando o ambiente sobe | aceita |
 | [0073](0073-golden-signals-no-datadog.md) | Latência, tráfego, erros e saturação viram monitores para os 4 serviços e a fila das doações, em três etapas | aceita |
@@ -456,6 +459,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0103](0103-os-guardrails-da-ia-ficam-no-codigo.md) | Os guardrails da IA ficam no código, e não só na instrução | 27/12 |
 | [0104](0104-datadog-acorda-a-ia-por-um-workflow.md) | O Datadog acorda a IA por um workflow | 28/12 |
 | [0105](0105-a-ia-le-os-traces-pela-api-do-datadog.md) | A IA lê os traces pela API do Datadog, com uma chave que só lê | 28/12 |
+| [0106](0106-datadog-ao-lado-da-addons.md) | A stage `datadog` roda ao lado da `addons` | 28/12 |
 
 ---
 
