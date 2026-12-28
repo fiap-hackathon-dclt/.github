@@ -1,6 +1,6 @@
 # 0099 — A investigação tem perguntas fixas e, depois, a IA livre
 
-**Status:** aceita · **Domínio:** AIOps · Observabilidade · **Data:** 27/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 28/12, com um alerta falso e o serviço saudável, a IA fez 11 consultas em 25 s e respondeu que não achou a causa. As evidências que citou batem com os dados gravados. Falta uma falha real, e faltam as fontes GitHub, AWS e Datadog
+**Status:** aceita · **Domínio:** AIOps · Observabilidade · **Data:** 27/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 28/12, com um alerta falso e o serviço saudável, a IA fez 11 consultas em 25 s e respondeu que não achou a causa. As evidências que citou batem com os dados gravados. Os traces e o GitHub já entraram. Falta uma falha real, e falta a AWS
 
 ## Contexto
 
@@ -35,6 +35,15 @@ A [0032](0032-copiloto-de-troubleshooting-com-ia.md) preferia um fluxo fixo, com
 | **GitHub** | Deploys, Terraform, ADRs e desafios. Os repositórios são públicos, e não precisa de senha |
 | **AWS** | O que mudou na conta, e o estado do banco e da fila |
 | **Datadog, opcional** | Os traces, que só existem lá |
+
+> 28/12/2026 — o GitHub entrou ([microservices#28](https://github.com/fiap-hackathon-dclt/solidarytech-microservices/pull/28)), com pergunta fixa e consulta livre, sem senha:
+>
+> - **Em todo alerta:** o que entrou na `main` do gitops, do iac e do microservices, e as execuções do Terraform, desde 1 h antes.
+> - **Quando a IA pede:** as linhas alteradas de uma mudança. Só abre o que está na `main`, porque o GitHub entrega sem senha até o commit de um PR que qualquer pessoa abriu.
+> - **O limite é de 60 pedidos por hora.** Uma análise gasta 4, e cada mudança aberta, mais 2.
+> - **As ADRs e os desafios ficam de fora por enquanto.** Com eles, a falha provocada mediria se a IA acha a resposta escrita, e não se ela investiga.
+>
+> No alerta de teste das 13h04, a mensagem trouxe as quatro mudanças da última hora. A IA abriu duas delas e concluiu certo que só mexiam no próprio `aiops-service`. Ela também errou uma unidade ([desafio 0053](../desafios/0053-ia-troca-total-por-minuto.md)).
 
 **Os limites:**
 
