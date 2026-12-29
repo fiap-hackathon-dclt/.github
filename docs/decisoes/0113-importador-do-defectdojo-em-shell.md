@@ -1,6 +1,8 @@
 # 0113 — O importador do DefectDojo é um script em shell
 
-**Status:** aceita · **Domínio:** Segurança · GitOps · **Data:** 29/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita, até o importador sair, pela 0115 · **Domínio:** Segurança · GitOps · **Data:** 29/12/2026 · **Fase:** 5 · **Validação:** não validada
+
+> **29/12/2026 — superada em parte pela [0115](0115-reescanear-o-que-esta-em-producao.md).** O importador fica no ar até o reescaneamento ser provado em produção, e depois sai. Continuam valendo, no script novo: o shell num ConfigMap, a entrada com o `admin` e um envio por vez.
 
 ## Contexto
 

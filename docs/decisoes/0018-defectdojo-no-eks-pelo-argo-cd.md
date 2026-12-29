@@ -1,12 +1,14 @@
 # 0018 — DefectDojo no EKS, pelo Argo CD, como destino dos achados que não bloqueiam
 
-**Status:** aceita, exceto no produto por repositório, superado pela 0022, e na perda da triagem com o cluster, superada pela 0111 · **Domínio:** Segurança · GitOps · **Data:** 28/11/2026 · **Fase:** 5
+**Status:** aceita, exceto no produto por repositório, superado pela 0022, na perda da triagem com o cluster, superada pela 0111, e nos relatórios das esteiras, superados pela 0115 · **Domínio:** Segurança · GitOps · **Data:** 28/11/2026 · **Fase:** 5
 
 > **28/11/2026 — superada em parte pela [0022](0022-relatorios-antes-dos-gates-e-produto-por-servico.md).** Caiu: cada repositório ser um produto. Continua valendo: o DefectDojo pelo Argo CD, cada ferramenta como um teste, nada bloqueado por ele e o DR fora do escopo.
 
 > **29/12/2026 — superada em parte pela [0111](0111-disco-e-senhas-do-defectdojo-fora-do-destroy.md).** Caiu: perder a triagem com o cluster e contar com o reenvio das esteiras para refazer o estado. Continua valendo: o DefectDojo pelo Argo CD, cada ferramenta como um teste, nada bloqueado por ele e o DR fora do escopo.
 
 > **29/12/2026:** a [0112](0112-servicos-e-gitops-no-defectdojo.md) define a ordem de entrada: os serviços, depois o GitOps. O IaC fica para o refinamento.
+
+> **29/12/2026 — superada em parte pela [0115](0115-reescanear-o-que-esta-em-producao.md).** Caiu: receber os relatórios de todos os scanners e repositórios. Passa a receber só o que um CronJob encontrar nas imagens em produção. Continua valendo: o DefectDojo pelo Argo CD, sem bloquear nada, com o gate na esteira.
 
 ## Contexto
 

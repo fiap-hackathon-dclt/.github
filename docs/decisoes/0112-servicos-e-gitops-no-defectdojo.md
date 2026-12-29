@@ -1,8 +1,10 @@
 # 0112 — Os serviços entram primeiro no DefectDojo, e o GitOps em seguida
 
-**Status:** aceita · **Domínio:** Segurança · CI/CD · **Data:** 29/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita, exceto na entrada pelas esteiras, superada pela 0115 · **Domínio:** Segurança · CI/CD · **Data:** 29/12/2026 · **Fase:** 5 · **Validação:** não validada
 
 > Restringe a [0018](0018-defectdojo-no-eks-pelo-argo-cd.md), que previa os relatórios de todos os repositórios.
+
+> **29/12/2026 — superada em parte pela [0115](0115-reescanear-o-que-esta-em-producao.md).** Caiu: a ordem de entrada dos relatórios das esteiras. Só a do `aiops-service` chegou a ser ligada, e as outras quatro e o GitOps não entram. Os achados do GitOps continuam sem lugar de triagem.
 
 ## Contexto
 

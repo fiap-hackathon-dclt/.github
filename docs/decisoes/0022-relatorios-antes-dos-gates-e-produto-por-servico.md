@@ -1,6 +1,8 @@
 # 0022 — Relatórios antes dos gates, e o produto no DefectDojo é o serviço
 
-**Status:** aceita · **Domínio:** Segurança · CI/CD · **Validação:** não validada · **Data:** 28/11/2026 · **Fase:** 5
+**Status:** aceita, exceto no envio pela esteira, superado pela 0115 · **Domínio:** Segurança · CI/CD · **Validação:** não validada · **Data:** 28/11/2026 · **Fase:** 5
+
+> **29/12/2026 — superada em parte pela [0115](0115-reescanear-o-que-esta-em-producao.md).** Caiu: o envio dos relatórios ao S3 pela esteira. Continua valendo: cada serviço é um produto, e a esteira reprova em falha crítica e em segredo vazado.
 
 ## Contexto
 
