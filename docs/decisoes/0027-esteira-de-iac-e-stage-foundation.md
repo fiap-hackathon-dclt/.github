@@ -2,6 +2,8 @@
 
 **Status:** aceita · **Domínio:** IaC · CI/CD · Segurança · **Data:** 01/12/2026 · **Fase:** 5 · **Validação:** validada em 01/12: plan e apply verdes, com 11 recursos criados, e as 4 imagens publicadas no ECR pela role de CI
 
+> **29/12/2026.** Com o fim do DefectDojo ([0116](0116-defectdojo-aposentado.md)), a role de CI perde a permissão de gravar no bucket de relatórios. O resto da decisão não muda.
+
 ## Contexto
 
 O bootstrap ([0024](0024-bootstrap-em-bash.md)) deixou o backend, as duas roles de IaC e o token do GitHub prontos. Os workflows de Terraform do `reusable-workflows` ainda eram os do ToggleMaster:

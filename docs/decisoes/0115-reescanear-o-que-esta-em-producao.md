@@ -1,8 +1,10 @@
 # 0115 — A esteira barra o que entra, e o DefectDojo acompanha o que está em produção
 
-**Status:** aceita · **Domínio:** Segurança · CI/CD · GitOps · **Data:** 29/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** superada por [0116](0116-defectdojo-aposentado.md) · **Domínio:** Segurança · CI/CD · GitOps · **Data:** 29/12/2026 · **Fase:** 5 · **Validação:** não validada
 
 > Supera em parte a [0018](0018-defectdojo-no-eks-pelo-argo-cd.md), a [0019](0019-relatorios-no-s3-importados-pelo-keda.md), a [0022](0022-relatorios-antes-dos-gates-e-produto-por-servico.md), a [0112](0112-servicos-e-gitops-no-defectdojo.md) e a [0113](0113-importador-do-defectdojo-em-shell.md): o DefectDojo deixa de receber os relatórios das esteiras.
+
+> **29/12/2026, superada pela [0116](0116-defectdojo-aposentado.md).** O CronJob sai junto com o DefectDojo. Continua valendo: a esteira barra o que entra. Volta a ficar sem dono a falha publicada depois do merge.
 
 ## Contexto
 

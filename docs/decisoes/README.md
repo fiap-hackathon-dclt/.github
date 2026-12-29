@@ -72,9 +72,9 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0001](0001-servicos-juntos-plataforma-separada.md) | Serviços juntos exigem CI por subdiretório e filtro de caminho por serviço | aceita, exceto no `.github` |
 | [0002](0002-base-do-togglemaster-copiada-para-a-org.md) | Os workflows do ToggleMaster são copiados e adaptados aqui, por tag nova | aceita |
 | [0005](0005-imagens-minimas-com-cache.md) | O build da imagem no CI ganha cache de camadas por serviço | aceita |
-| [0019](0019-relatorios-no-s3-importados-pelo-keda.md) | A esteira grava os relatórios dos scanners no S3, só no push para a `main`, sem bloquear | aceita, exceto no caminho dos relatórios, no acesso só por `port-forward` e na esteira como origem |
+| [0019](0019-relatorios-no-s3-importados-pelo-keda.md) | A esteira grava os relatórios dos scanners no S3, só no push para a `main`, sem bloquear | superada por 0116 |
 | [0021](0021-workflows-reutilizaveis-v1.md) | `reusable-workflows` v1.0.0: por subdiretório, Go do `go.mod`, `publish` opcional, cache por serviço | aceita |
-| [0022](0022-relatorios-antes-dos-gates-e-produto-por-servico.md) | Cada scanner gera o relatório antes do gate, para um CRITICAL não deixar de ser enviado | aceita, exceto no envio pela esteira |
+| [0022](0022-relatorios-antes-dos-gates-e-produto-por-servico.md) | Cada scanner gera o relatório antes do gate, para um CRITICAL não deixar de ser enviado | superada por 0116 |
 | [0023](0023-testes-fora-do-bandit.md) | No `python-ci` v1.1.0, o Bandit ignora `tests/` e `conftest.py` | aceita |
 | [0025](0025-variables-pelo-terraform-segredos-na-aws.md) | As variables das esteiras são gravadas pelo provider `github` do Terraform, sem cópia manual | aceita, exceto nos segredos que uma pessoa digita |
 | [0027](0027-esteira-de-iac-e-stage-foundation.md) | `reusable-workflows` v2.0.0: plan sem resumo por IA, Terraform 1.17.2 e state com KMS; plan no PR, apply no merge | aceita |
@@ -95,15 +95,16 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0071](0071-plan-do-datadog-com-a-permissao-que-ja-existe.md) | O `datadog` entra na matriz do plan como não obrigatório: a consulta errada aparece no PR, e a falha não trava o merge | aceita |
 | [0106](0106-datadog-ao-lado-da-addons.md) | Dois jobs da esteira de subida passam a rodar juntos; o destroy continua em fila, com a `datadog` primeiro | aceita |
 | [0110](0110-destroy-so-pelo-botao.md) | O `iac-destroy` perde o agendamento e a trava da madrugada: dos 51 agendados que chegaram, nenhum veio na hora | aceita |
-| [0112](0112-servicos-e-gitops-no-defectdojo.md) | As esteiras dos 5 serviços passam a enviar os relatórios; a do GitOps vem em seguida, e a do IaC fica para depois | aceita, exceto na entrada pelas esteiras |
-| [0115](0115-reescanear-o-que-esta-em-producao.md) | A esteira só barra: o envio de relatórios ao DefectDojo sai depois que o CronJob for provado | aceita |
+| [0112](0112-servicos-e-gitops-no-defectdojo.md) | As esteiras dos 5 serviços passam a enviar os relatórios; a do GitOps vem em seguida, e a do IaC fica para depois | superada por 0116 |
+| [0115](0115-reescanear-o-que-esta-em-producao.md) | A esteira só barra: o envio de relatórios ao DefectDojo sai depois que o CronJob for provado | superada por 0116 |
+| [0116](0116-defectdojo-aposentado.md) | Cada scanner volta a rodar uma vez só, direto no gate; o Gosec e o Bandit continuam só informando | aceita |
 
 ### GitOps
 
 | # | Decisão | Status |
 |---|---|---|
 | [0001](0001-servicos-juntos-plataforma-separada.md) | O estado desejado do cluster tem repositório próprio, e o CD escreve nele | aceita, exceto no `.github` |
-| [0018](0018-defectdojo-no-eks-pelo-argo-cd.md) | O DefectDojo entra pelo chart oficial, gerido pelo Argo CD | aceita, exceto no produto por repositório, na perda da triagem com o cluster e nos relatórios das esteiras |
+| [0018](0018-defectdojo-no-eks-pelo-argo-cd.md) | O DefectDojo entra pelo chart oficial, gerido pelo Argo CD | superada por 0116 |
 | [0031](0031-stage-addons.md) | O Argo CD sobe com a root application em `applications/` do `solidarytech-gitops`: tudo o que estiver lá entra no cluster | aceita, exceto em quem grava a senha do Argo CD e no acesso só por túnel |
 | [0034](0034-gitops-servicos-no-cluster.md) | Layout do ToggleMaster: um chart base, um values por serviço, onde o CD grava a tag; segredo, migration e `Deployment` em ondas | aceita, exceto no acesso só por `ClusterIP` |
 | [0035](0035-cd-automatico-com-deploy-key-no-ssm.md) | A `main` do gitops só aceita PR validado, com uma exceção: a deploy key do CD, que grava a tag direto | aceita, exceto no ruleset do gitops |
@@ -122,9 +123,10 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0066](0066-dashboard-sre-com-cinco-paineis-por-slo.md) | O primeiro dashboard próprio: um JSON num ConfigMap lido pelo sidecar. Uma mudança feita na tela some no próximo sync | aceita |
 | [0068](0068-pod-espera-o-alb-antes-de-encerrar.md) | O chart base ganha `preStop` de 15 s e prazo de 45 s para encerrar: vale para os quatro serviços, sem mexer no código deles | aceita |
 | [0076](0076-so-o-cadastro-de-voluntarios-e-publicado.md) | O chart base deixa escolher o tipo de caminho do Ingress: o `volunteer-service` publica só `/volunteers`, exato | aceita, exceto na divisão das chamadas |
-| [0113](0113-importador-do-defectdojo-em-shell.md) | Um script num ConfigMap, na imagem oficial da AWS CLI, sem imagem própria | aceita, até o importador sair |
-| [0114](0114-defectdojo-pelo-dominio.md) | O Ingress do DefectDojo entra no ALB compartilhado, com as mesmas anotações do Grafana | aceita |
-| [0115](0115-reescanear-o-que-esta-em-producao.md) | Um CronJob no chart do DefectDojo lê na `main` do gitops as tags em produção e entrega direto na API interna | aceita |
+| [0113](0113-importador-do-defectdojo-em-shell.md) | Um script num ConfigMap, na imagem oficial da AWS CLI, sem imagem própria | superada por 0116 |
+| [0114](0114-defectdojo-pelo-dominio.md) | O Ingress do DefectDojo entra no ALB compartilhado, com as mesmas anotações do Grafana | superada por 0116 |
+| [0115](0115-reescanear-o-que-esta-em-producao.md) | Um CronJob no chart do DefectDojo lê na `main` do gitops as tags em produção e entrega direto na API interna | superada por 0116 |
+| [0116](0116-defectdojo-aposentado.md) | A aplicação do DefectDojo, o importador e o CronJob saem do cluster; o KEDA fica, para o `aiops-service` | aceita |
 
 ### Documentação
 
@@ -164,7 +166,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0067](0067-portal-de-finops-e-aiops-reutilizavel.md) | Ideia em aberto: um portal fino de FinOps e AIOps, reutilizável, para depois do obrigatório. Traz o alerta de que a recomendação nativa da AWS pode vir vazia num ambiente recriado todo dia | proposta |
 | [0101](0101-openai-com-o-modelo-luna.md) | ~US$ 0,01 por análise, contra ~US$ 0,25 num modelo maior; o gasto é gravado a cada uma, com aviso aos US$ 4 dos US$ 5 | aceita, exceto na máscara |
 | [0110](0110-destroy-so-pelo-botao.md) | Sem destroy automático, um ambiente esquecido custa cerca de US$ 13 por dia (US$ 0,54 por hora, medido) até alguém derrubar | aceita |
-| [0111](0111-disco-e-senhas-do-defectdojo-fora-do-destroy.md) | Um disco de 10 GB guardado, ~US$ 0,80 por mês, contra ~US$ 14 de um RDS sempre ligado | aceita |
+| [0111](0111-disco-e-senhas-do-defectdojo-fora-do-destroy.md) | Um disco de 10 GB guardado, ~US$ 0,80 por mês, contra ~US$ 14 de um RDS sempre ligado | superada por 0116 |
 
 ### IaC
 
@@ -173,7 +175,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0002](0002-base-do-togglemaster-copiada-para-a-org.md) | Os módulos do ToggleMaster são copiados para a org, consumidos sempre por tag | aceita |
 | [0003](0003-dr-em-warm-standby-em-outra-regiao.md) | A região é parâmetro desde o primeiro módulo; estado da região secundária independente | aceita |
 | [0012](0012-totais-do-consumidor-no-dynamodb.md) | Uma tabela pelo módulo `dynamodb`, sob demanda, acessada pelo papel IAM do pod, sem senha | aceita, exceto no modelo da causa e do marcador |
-| [0019](0019-relatorios-no-s3-importados-pelo-keda.md) | O bucket de relatórios e a fila de notificação ficam no stage de infra; o bucket tem `force_destroy` | aceita, exceto no caminho dos relatórios, no acesso só por `port-forward` e na esteira como origem |
+| [0019](0019-relatorios-no-s3-importados-pelo-keda.md) | O bucket de relatórios e a fila de notificação ficam no stage de infra; o bucket tem `force_destroy` | superada por 0116 |
 | [0020](0020-keda-na-plataforma.md) | O KEDA entra na plataforma; o operador tem papel IAM próprio, só para ler o tamanho da fila | aceita |
 | [0024](0024-bootstrap-em-bash.md) | O backend e as roles da esteira de IaC nascem de um script bash local e idempotente; o resto, no Terraform | aceita, exceto no token do GitHub |
 | [0026](0026-provider-aws-6-e-modulos-v1.md) | Provider AWS `~> 6.0`, Terraform `~> 1.17`; módulos na `v1.0.0`, com os exemplos validando o código local | aceita |
@@ -196,8 +198,9 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0106](0106-datadog-ao-lado-da-addons.md) | No apply, a `datadog` espera só a `infra`: a chave que ela cria tem de existir antes de o Argo CD pedir | aceita |
 | [0107](0107-a-ia-le-a-aws-pela-role-do-pod.md) | A role do `aiops-service`, na stage `infra`, ganha três ações de leitura | aceita |
 | [0109](0109-dashboard-de-incidente-no-datadog.md) | O primeiro dashboard do Datadog entra na stage `datadog` como o JSON exportado da tela, e não em HCL | aceita |
-| [0111](0111-disco-e-senhas-do-defectdojo-fora-do-destroy.md) | O disco e as senhas do DefectDojo nascem na stage `foundation`; o banco roda num pod, em cima desse disco | aceita |
-| [0114](0114-defectdojo-pelo-dominio.md) | Um host a mais na stage `foundation`, com o certificado dele | aceita |
+| [0111](0111-disco-e-senhas-do-defectdojo-fora-do-destroy.md) | O disco e as senhas do DefectDojo nascem na stage `foundation`; o banco roda num pod, em cima desse disco | superada por 0116 |
+| [0114](0114-defectdojo-pelo-dominio.md) | Um host a mais na stage `foundation`, com o certificado dele | superada por 0116 |
+| [0116](0116-defectdojo-aposentado.md) | Saem o bucket, a fila, o disco, o segredo, o certificado e as duas roles que só o DefectDojo usava | aceita |
 
 ### ITSM
 
@@ -275,9 +278,9 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | # | Decisão | Status |
 |---|---|---|
 | [0007](0007-imagem-base-por-tag-e-digest.md) | O digest torna a base imutável: tag reapontada na origem não chega ao build | aceita |
-| [0018](0018-defectdojo-no-eks-pelo-argo-cd.md) | O DefectDojo é o destino dos achados que não bloqueiam; o gate continua na esteira | aceita, exceto no produto por repositório, na perda da triagem com o cluster e nos relatórios das esteiras |
-| [0019](0019-relatorios-no-s3-importados-pelo-keda.md) | Nada fica exposto: a esteira grava no S3, o cluster importa, e a interface só abre por port-forward | aceita, exceto no caminho dos relatórios, no acesso só por `port-forward` e na esteira como origem |
-| [0022](0022-relatorios-antes-dos-gates-e-produto-por-servico.md) | Cada serviço é um produto no DefectDojo; o achado mais grave é enviado antes de o gate reprovar | aceita, exceto no envio pela esteira |
+| [0018](0018-defectdojo-no-eks-pelo-argo-cd.md) | O DefectDojo é o destino dos achados que não bloqueiam; o gate continua na esteira | superada por 0116 |
+| [0019](0019-relatorios-no-s3-importados-pelo-keda.md) | Nada fica exposto: a esteira grava no S3, o cluster importa, e a interface só abre por port-forward | superada por 0116 |
+| [0022](0022-relatorios-antes-dos-gates-e-produto-por-servico.md) | Cada serviço é um produto no DefectDojo; o achado mais grave é enviado antes de o gate reprovar | superada por 0116 |
 | [0023](0023-testes-fora-do-bandit.md) | Os `assert` dos testes deixam de afogar o achado real do Bandit: de 17 e 19 achados para 1 | aceita |
 | [0024](0024-bootstrap-em-bash.md) | Duas roles de IaC: só leitura no PR, admin só na `main`; `sub` exata, sem curinga | aceita, exceto no token do GitHub |
 | [0025](0025-variables-pelo-terraform-segredos-na-aws.md) | O GitHub guarda só variables; os segredos ficam no SSM e a esteira os busca depois do OIDC | aceita, exceto nos segredos que uma pessoa digita |
@@ -306,11 +309,12 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0104](0104-datadog-acorda-a-ia-por-um-workflow.md) | O Datadog entra na nossa AWS por uma role, sem chave guardada nele, e só publica num tópico | aceita |
 | [0105](0105-a-ia-le-os-traces-pela-api-do-datadog.md) | O serviço recebe uma chave do Datadog que só lê traces, e o nosso código tira o IP de quem chamou | aceita, exceto em como a chave chega ao serviço |
 | [0107](0107-a-ia-le-a-aws-pela-role-do-pod.md) | Duas das três permissões alcançam a conta inteira, porque a AWS não deixa limitar: quem limita é o nosso código, e o IP público vira `[ip]` | aceita |
-| [0111](0111-disco-e-senhas-do-defectdojo-fora-do-destroy.md) | A triagem e as datas de correção dos achados atravessam o destroy de toda noite | aceita |
-| [0112](0112-servicos-e-gitops-no-defectdojo.md) | Os 199 achados de configuração do GitOps, que não reprovam e ninguém acompanha, ganham um lugar para triagem | aceita, exceto na entrada pelas esteiras |
-| [0113](0113-importador-do-defectdojo-em-shell.md) | O relatório só sai da fila depois de o DefectDojo aceitar; na quinta falha, vai para a DLQ | aceita, até o importador sair |
-| [0114](0114-defectdojo-pelo-dominio.md) | A lista de falhas do sistema abre só para IP liberado e com senha; o importador segue na rede interna | aceita |
-| [0115](0115-reescanear-o-que-esta-em-producao.md) | A falha publicada depois do merge passa a ser encontrada: as imagens em produção são escaneadas a cada 4 horas | aceita |
+| [0111](0111-disco-e-senhas-do-defectdojo-fora-do-destroy.md) | A triagem e as datas de correção dos achados atravessam o destroy de toda noite | superada por 0116 |
+| [0112](0112-servicos-e-gitops-no-defectdojo.md) | Os 199 achados de configuração do GitOps, que não reprovam e ninguém acompanha, ganham um lugar para triagem | superada por 0116 |
+| [0113](0113-importador-do-defectdojo-em-shell.md) | O relatório só sai da fila depois de o DefectDojo aceitar; na quinta falha, vai para a DLQ | superada por 0116 |
+| [0114](0114-defectdojo-pelo-dominio.md) | A lista de falhas do sistema abre só para IP liberado e com senha; o importador segue na rede interna | superada por 0116 |
+| [0115](0115-reescanear-o-que-esta-em-producao.md) | A falha publicada depois do merge passa a ser encontrada: as imagens em produção são escaneadas a cada 4 horas | superada por 0116 |
+| [0116](0116-defectdojo-aposentado.md) | A esteira continua barrando segredo vazado e falha crítica; a falha publicada depois do merge volta a não ter quem a encontre | aceita |
 
 ### Serviços
 
@@ -491,6 +495,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0113](0113-importador-do-defectdojo-em-shell.md) | O importador do DefectDojo é um script em shell | 29/12 |
 | [0114](0114-defectdojo-pelo-dominio.md) | O DefectDojo abre pelo domínio, só para IP liberado | 29/12 |
 | [0115](0115-reescanear-o-que-esta-em-producao.md) | A esteira barra o que entra, e o DefectDojo acompanha o que está em produção | 29/12 |
+| [0116](0116-defectdojo-aposentado.md) | O DefectDojo sai da plataforma | 29/12 |
 
 ---
 

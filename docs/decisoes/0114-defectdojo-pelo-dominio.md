@@ -1,8 +1,10 @@
 # 0114 — O DefectDojo abre pelo domínio, só para IP liberado
 
-**Status:** aceita · **Domínio:** Segurança · IaC · GitOps · **Data:** 29/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** superada por [0116](0116-defectdojo-aposentado.md) · **Domínio:** Segurança · IaC · GitOps · **Data:** 29/12/2026 · **Fase:** 5 · **Validação:** não validada
 
 > Supera em parte a [0019](0019-relatorios-no-s3-importados-pelo-keda.md): a interface deixa de abrir só por `port-forward`.
+
+> **29/12/2026, superada pela [0116](0116-defectdojo-aposentado.md).** O endereço e o certificado saem junto com o DefectDojo. A entrada pelo domínio, com o `admin`, funcionou em 29/12, às 15h04.
 
 ## Contexto
 

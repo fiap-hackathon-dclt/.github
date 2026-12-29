@@ -6,6 +6,8 @@
 > - **O que caiu:** "um apply por stage" e o destroy só por botão. Os workflows passam a ser um por ciclo de vida, no desenho do ToggleMaster (`iac-apply.yml`, `iac-destroy.yml` e `iac-foundation.yml`), e o destroy também roda todo dia à 01:00, sem aprovação.
 > - **O que continua valendo:** o resto da stage; a separação entre a `foundation` e a cadeia que sobe e desce; o grupo de concorrência comum entre apply e destroy; a leitura dos segredos pela role de plan.
 
+> **29/12/2026.** Com o fim do DefectDojo ([0116](0116-defectdojo-aposentado.md)), saem da stage o bucket e a fila de relatórios. O resto da decisão não muda.
+
 ## Contexto
 
 Com a `foundation` aplicada, faltava onde os serviços rodarem:

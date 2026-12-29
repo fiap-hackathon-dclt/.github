@@ -1,8 +1,10 @@
 # 0111 — O disco e as senhas do DefectDojo ficam fora do destroy
 
-**Status:** aceita · **Domínio:** Segurança · IaC · FinOps · **Data:** 29/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** superada por [0116](0116-defectdojo-aposentado.md) · **Domínio:** Segurança · IaC · FinOps · **Data:** 29/12/2026 · **Fase:** 5 · **Validação:** não validada
 
 > Supera em parte a [0018](0018-defectdojo-no-eks-pelo-argo-cd.md): a triagem deixa de se perder com o cluster.
+
+> **29/12/2026, superada pela [0116](0116-defectdojo-aposentado.md).** O disco e as senhas saem junto com o DefectDojo. A travessia de um destroy não chegou a ser provada.
 
 ## Contexto
 

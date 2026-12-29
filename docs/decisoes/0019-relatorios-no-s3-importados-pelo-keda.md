@@ -1,12 +1,14 @@
 # 0019 — Relatórios dos scanners no S3, importados no DefectDojo por um Job do KEDA
 
-**Status:** aceita, exceto no caminho dos relatórios, superado pela 0022, no acesso só por `port-forward`, superado pela 0114, e na esteira como origem, superada pela 0115 · **Domínio:** Segurança · CI/CD · IaC · **Validação:** não validada · **Data:** 28/11/2026 · **Fase:** 5
+**Status:** superada por [0116](0116-defectdojo-aposentado.md) · **Domínio:** Segurança · CI/CD · IaC · **Validação:** não validada · **Data:** 28/11/2026 · **Fase:** 5
 
 > **28/11/2026 — superada em parte pela [0022](0022-relatorios-antes-dos-gates-e-produto-por-servico.md).** Caiu: o caminho `<repositório>/<commit>/<ferramenta>.json`, que passa a ter o serviço. Continua valendo: nada exposto, a esteira grava no S3, o KEDA importa, e o bucket e a fila ficam no stage de infra.
 
 > **29/12/2026 — superada em parte pela [0114](0114-defectdojo-pelo-dominio.md).** Caiu: a interface só por `kubectl port-forward`. Continua valendo: a esteira grava no S3, o cluster busca os relatórios, e ninguém de fora chama a API do DefectDojo.
 
 > **29/12/2026 — superada em parte pela [0115](0115-reescanear-o-que-esta-em-producao.md).** Caiu: a esteira como origem dos relatórios. O bucket, a fila e o importador continuam no ar até o reescaneamento ser provado em produção, e depois saem. Continua valendo: ninguém de fora chama a API do DefectDojo.
+
+> **29/12/2026, superada pela [0116](0116-defectdojo-aposentado.md).** O bucket, a fila e o importador saem junto com o DefectDojo. O caminho chegou a funcionar: quatro relatórios do `aiops-service` foram importados em 29/12.
 
 ## Contexto
 
