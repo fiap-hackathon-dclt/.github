@@ -32,6 +32,7 @@ O DefectDojo nasceria vazio toda manhã e mostraria só os serviços com merge n
 ## Consequências
 
 - Custa cerca de US$ 0,80 por mês, com 10 GB a US$ 0,08 por GB
+  > 29/12/2026: faltava o segredo com as senhas, mais US$ 0,40 por mês. O total é de cerca de US$ 1,20.
 - A triagem, o histórico e as datas de correção atravessam os destroys
 - **O disco fica preso a uma zona da AWS.** O banco só sobe num nó dela. Com um nó fixo em cada uma das duas zonas, funciona; sem o nó daquela zona, o DefectDojo espera outro subir lá
 - A limpeza de discos órfãos do destroy não alcança esse disco: ela só olha os que o driver EBS CSI criou ([0057](0057-thanos-receive-com-disco-e-desligamento-antes-do-destroy.md))
