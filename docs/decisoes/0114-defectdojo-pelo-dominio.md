@@ -12,6 +12,7 @@ A 0019 escolheu o `port-forward` porque o projeto não teria domínio nem HTTPS:
 
 - **O endereço é `defectdojo.solidarytech.vitaolabs.com.br`,** com certificado próprio, no mesmo ALB e com a mesma lista de IPs do Grafana e do Argo CD
 - **A pessoa entra com o usuário `admin`** e a senha gerada pelo Terraform, guardada na AWS junto das outras do DefectDojo ([0111](0111-disco-e-senhas-do-defectdojo-fora-do-destroy.md))
+  > 29/12/2026: a senha do `admin` passa a ser digitada no environment `production` do GitHub, como a do Grafana e a do Argo CD ([0040](0040-segredo-digitado-entra-pelo-github.md)), e fica num segredo próprio na AWS. As outras seis, que só as máquinas usam, seguem geradas pelo Terraform. O DefectDojo só lê a do `admin` na primeira instalação: para trocar, é preciso mudar na tela dele e no GitHub.
 - **O importador continua na rede interna.** Ele não passa pelo domínio, e a esteira segue sem chamar o DefectDojo
 
 ## Alternativas descartadas
