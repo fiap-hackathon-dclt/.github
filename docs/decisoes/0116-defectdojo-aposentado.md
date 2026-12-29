@@ -1,6 +1,6 @@
 # 0116 — O DefectDojo sai da plataforma
 
-**Status:** aceita · **Domínio:** Segurança · CI/CD · IaC · GitOps · **Data:** 29/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita · **Domínio:** Segurança · CI/CD · IaC · GitOps · **Data:** 29/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 29/12, às 19h55, depois do [gitops#48](https://github.com/fiap-hackathon-dclt/solidarytech-gitops/pull/48) e do [iac#57](https://github.com/fiap-hackathon-dclt/solidarytech-iac/pull/57), nada do DefectDojo rodava no cluster, e o apply tinha destruído 18 recursos na `infra` e 6 na `foundation`. As 15 aplicações do Argo CD estavam saudáveis, e a API, o Grafana e o Argo CD respondiam. Falta a parte das esteiras: a tag nova do `reusable-workflows` e a troca nos cinco serviços
 
 > Supera por inteiro a [0018](0018-defectdojo-no-eks-pelo-argo-cd.md), a [0019](0019-relatorios-no-s3-importados-pelo-keda.md), a [0022](0022-relatorios-antes-dos-gates-e-produto-por-servico.md) e as [0111](0111-disco-e-senhas-do-defectdojo-fora-do-destroy.md) a [0115](0115-reescanear-o-que-esta-em-producao.md). Muda um ponto da [0020](0020-keda-na-plataforma.md), da [0027](0027-esteira-de-iac-e-stage-foundation.md) e da [0029](0029-stage-infra.md).
 
