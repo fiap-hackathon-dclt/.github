@@ -26,7 +26,18 @@ A ordem no módulo. Quando a AWS calcula o limite dos nós, a delegação de pre
 
 ## Solução
 
-Decidida em 29/12 e ainda não aplicada: o módulo `eks` ganha a opção `before_compute`, na v1.4.0, e o `vpc-cni` passa a nascer antes dos nós. Só vale para nós novos, então a prova sai na primeira subida com ela.
+O módulo `eks` ganhou a opção `before_compute`, na v1.4.0 ([PR #5](https://github.com/fiap-hackathon-dclt/terraform-aws-modules/pull/5)), e o `cluster.tf` a liga no `vpc-cni` ([PR #54](https://github.com/fiap-hackathon-dclt/solidarytech-iac/pull/54)). O add-on passa a nascer antes dos nós. Só vale para nós novos, então o PR foi mergeado com o ambiente derrubado, e a prova saiu na subida seguinte:
+
+| 29/12/2026 | Subida da manhã | Subida da tarde, com a correção |
+|---|---|---|
+| Node group criado | 9h46min29 | 14h11min41 |
+| Add-on `vpc-cni` criado | 9h48min21, depois dos nós | 14h11min06, antes dos nós |
+| Limite de pods por nó | 29 | **110** |
+| Memória livre para pods, por nó | 7.249.736 Ki | 7.249.736 Ki |
+
+A memória reservada pelo sistema não mudou. Agora o que limita cada nó é a memória e a CPU, e não a quantidade de pods.
+
+**O que ainda não foi provado:** o destroy com a ordem nova.
 
 ## Como verificar
 

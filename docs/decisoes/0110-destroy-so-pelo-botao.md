@@ -1,6 +1,6 @@
 # 0110 — O destroy só roda pelo botão
 
-**Status:** aceita · **Domínio:** CI/CD · FinOps · **Data:** 29/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita · **Domínio:** CI/CD · FinOps · **Data:** 29/12/2026 · **Fase:** 5 · **Validação:** validada em 29/12. O destroy pelo botão rodou das 12h42 às 13h05 (23 min), com todos os jobs verdes, e nenhum cluster sobrou
 
 > Supera a [0033](0033-destroy-agendado-em-duas-tentativas.md) e a [0043](0043-destroy-agendado-so-de-madrugada.md) por inteiro, e a [0030](0030-esteira-de-iac-por-ciclo-de-vida.md) na parte do destroy agendado.
 
