@@ -2,6 +2,8 @@
 
 **Status:** aceita · **Domínio:** CI/CD · Segurança · **Data:** 04/12/2026 · **Fase:** 5 · **Validação:** validada em 07/12. Em 04/12, a aba *Deployments* do `solidarytech-iac` registrou 10 execuções no `production`, todas da `main`. Entre elas estão os applies da `foundation`, da `infra` e da `addons` depois do merge do PR #12 (`3fbeae8`), e os jobs `secrets` dos dois workflows. O environment tem só a regra de branch `main`, e os 5 secrets digitados estão nele, nenhum no repositório. O destroy manual de 04/12 às 17:02 em Brasília registrou os dois jobs, `addons` e `infra`, cada um com o link da execução
 
+> **29/12/2026:** o destroy agendado saiu pela [0110](0110-destroy-so-pelo-botao.md). O destroy manual continua declarando o `production`, e o resto desta ADR não muda.
+
 ## Contexto
 
 O environment `production` nasceu para a aprovação do destroy manual ([0030](0030-esteira-de-iac-por-ciclo-de-vida.md)). Por isso, o destroy agendado não o declarava: de madrugada não haveria quem aprovasse. A aprovação saiu na [0039](0039-environment-production-sem-aprovacao.md), e a [0040](0040-segredo-digitado-entra-pelo-github.md) pôs nele os segredos que uma pessoa digita.

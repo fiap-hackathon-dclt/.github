@@ -35,6 +35,8 @@ Pendente. Em 04/12, a investigação foi adiada. Ficaram propostos dois passos: 
 
 **Enquanto a causa não for achada, o ambiente não cai sozinho à noite:** o destroy precisa ser disparado à mão ao fim de cada dia de trabalho.
 
+> **29/12/2026: encerrado sem achar a causa.** Até esta manhã, 51 agendados chegaram, com 5 h 14 min a 20 h 05 min de atraso, e nenhum de madrugada. O destroy agendado foi retirado: só o botão derruba o ambiente ([ADR 0110](../decisoes/0110-destroy-so-pelo-botao.md)). O workflow sentinela não foi feito.
+
 ## Como verificar
 
 `gh run list --workflow iac-destroy.yml --event schedule` mostra execuções nas madrugadas, e o cluster não existe de manhã.

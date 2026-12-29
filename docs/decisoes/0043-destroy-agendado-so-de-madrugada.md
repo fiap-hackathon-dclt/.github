@@ -1,6 +1,8 @@
 # 0043 — O destroy agendado só derruba de madrugada
 
-**Status:** aceita · **Domínio:** CI/CD · FinOps · **Data:** 04/12/2026 · **Fase:** 5 · **Validação:** parcial em 07/12. Os 4 agendados de 05 e 06/12 chegaram às 10h e às 11h em Brasília, com cerca de 9 horas de atraso. Todos terminaram verdes, com o aviso "fora da madrugada: o ambiente fica de pé", e o job `cluster`, a `addons` e a `infra` foram pulados. Falta: um agendado chegando dentro da janela e seguindo para o destroy
+**Status:** superada por [0110](0110-destroy-so-pelo-botao.md) · **Domínio:** CI/CD · FinOps · **Data:** 04/12/2026 · **Fase:** 5 · **Validação:** parcial em 07/12. Os 4 agendados de 05 e 06/12 chegaram às 10h e às 11h em Brasília, com cerca de 9 horas de atraso. Todos terminaram verdes, com o aviso "fora da madrugada: o ambiente fica de pé", e o job `cluster`, a `addons` e a `infra` foram pulados. Falta: um agendado chegando dentro da janela e seguindo para o destroy
+
+> **29/12/2026, superada pela [0110](0110-destroy-so-pelo-botao.md).** A trava fez o papel dela: depois de 04/12, nenhum agendado atrasado derrubou o ambiente. Mas nenhum chegou dentro da janela, então o agendado também nunca protegeu o custo, e saiu.
 
 ## Contexto
 

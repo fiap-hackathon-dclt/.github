@@ -79,8 +79,8 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0025](0025-variables-pelo-terraform-segredos-na-aws.md) | As variables das esteiras são gravadas pelo provider `github` do Terraform, sem cópia manual | aceita, exceto nos segredos que uma pessoa digita |
 | [0027](0027-esteira-de-iac-e-stage-foundation.md) | `reusable-workflows` v2.0.0: plan sem resumo por IA, Terraform 1.17.2 e state com KMS; plan no PR, apply no merge | aceita |
 | [0028](0028-alpine-atualizado-a-cada-build.md) | `python-ci` v2.1.0: o estágio final das imagens Python é refeito a cada build, sem cache | aceita |
-| [0030](0030-esteira-de-iac-por-ciclo-de-vida.md) | Um workflow de IaC por ciclo de vida, no desenho do ToggleMaster: `iac-apply`, `iac-destroy` e `iac-foundation` | aceita, exceto no horário do destroy agendado, na aprovação do destroy manual e na expressão do environment |
-| [0033](0033-destroy-agendado-em-duas-tentativas.md) | O `schedule` do GitHub não é garantido: o destroy roda fora do minuto cheio e com uma segunda tentativa | aceita |
+| [0030](0030-esteira-de-iac-por-ciclo-de-vida.md) | Um workflow de IaC por ciclo de vida, no desenho do ToggleMaster: `iac-apply`, `iac-destroy` e `iac-foundation` | aceita, exceto no destroy agendado, na aprovação do destroy manual e na expressão do environment |
+| [0033](0033-destroy-agendado-em-duas-tentativas.md) | O `schedule` do GitHub não é garantido: o destroy roda fora do minuto cheio e com uma segunda tentativa | superada por 0110 |
 | [0035](0035-cd-automatico-com-deploy-key-no-ssm.md) | O CD é um job no workflow do CI, depois da imagem publicada; o `cd.yml` v3.0.0 lê a chave no SSM e tenta o push até 3 vezes | aceita, exceto no ruleset do gitops |
 | [0036](0036-dois-rulesets-na-main-do-gitops.md) | O check `Validate manifests` é obrigatório nos PRs do gitops, sem exigir a branch atualizada: cada deploy desatualizaria todos os PRs | aceita |
 | [0037](0037-ci-e-cd-no-mesmo-workflow-por-servico.md) | CI e CD no mesmo arquivo por serviço, com o nome do serviço: o deploy fica preso à execução que testou a imagem, sem o `workflow_run` do ToggleMaster | aceita |
@@ -88,12 +88,13 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0040](0040-segredo-digitado-entra-pelo-github.md) | O `IaC — Foundation` ganha o botão e um job que copia os segredos do environment `production` para a AWS antes do Terraform | aceita, exceto no workflow da conta do Datadog |
 | [0041](0041-workflow-proprio-para-a-observabilidade.md) | `IaC — Observability`, separado da `foundation`: trocar a key do Datadog não roda o Terraform da plataforma | aceita |
 | [0042](0042-environment-production-e-o-que-muda-producao.md) | Todo job que muda produção declara o environment: a aba *Deployments* vira o histórico de applies e destroys | aceita |
-| [0043](0043-destroy-agendado-so-de-madrugada.md) | O agendado confere a hora em Brasília e só derruba entre 00:00 e 06:59; o GitHub chegou a entregá-lo 9 horas atrasado | aceita |
+| [0043](0043-destroy-agendado-so-de-madrugada.md) | O agendado confere a hora em Brasília e só derruba entre 00:00 e 06:59; o GitHub chegou a entregá-lo 9 horas atrasado | superada por 0110 |
 | [0065](0065-stage-datadog-e-monitor-de-queda-total.md) | O stage `datadog` entra na matriz do plan, como job depois do `addons` no apply e como o primeiro a cair no destroy, com uma esteira própria para `datadog/**` | aceita, exceto em de onde o Terraform lê as keys e na ordem do apply |
 | [0069](0069-terraform-do-datadog-le-as-keys-da-aws.md) | O `IaC — Observability` grava também a Application key do Datadog; a biblioteca de workflows não muda | aceita |
 | [0070](0070-stage-datadog-no-apply-e-no-observability.md) | O `datadog` entra no `IaC — Apply` e no `IaC — Observability`, na mesma fila | aceita, exceto na checagem do cluster |
 | [0071](0071-plan-do-datadog-com-a-permissao-que-ja-existe.md) | O `datadog` entra na matriz do plan como não obrigatório: a consulta errada aparece no PR, e a falha não trava o merge | aceita |
 | [0106](0106-datadog-ao-lado-da-addons.md) | Dois jobs da esteira de subida passam a rodar juntos; o destroy continua em fila, com a `datadog` primeiro | aceita |
+| [0110](0110-destroy-so-pelo-botao.md) | O `iac-destroy` perde o agendamento e a trava da madrugada: dos 51 agendados que chegaram, nenhum veio na hora | aceita |
 
 ### GitOps
 
@@ -145,18 +146,19 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0016](0016-ranking-le-so-o-dia-e-marcador-expira.md) | O ranking lê uma partição, não a tabela inteira; o TTL apaga os marcadores sem custo | aceita |
 | [0020](0020-keda-na-plataforma.md) | O importador do DefectDojo é um ScaledJob: zero pods enquanto ninguém roda a esteira | aceita |
 | [0029](0029-stage-infra.md) | US$ 0,35/h ligada, medido: um NAT, EKS fora do suporte estendido, banco `db.t4g.micro` e os recursos de log e monitoramento com custo deixados de fora | aceita, exceto nos workflows de apply e destroy |
-| [0030](0030-esteira-de-iac-por-ciclo-de-vida.md) | Destroy agendado toda noite: um esquecimento custa no máximo até a 01:00, e não US$ 8,40 por dia | aceita, exceto no horário do destroy agendado, na aprovação do destroy manual e na expressão do environment |
+| [0030](0030-esteira-de-iac-por-ciclo-de-vida.md) | Destroy agendado toda noite: um esquecimento custa no máximo até a 01:00, e não US$ 8,40 por dia | aceita, exceto no destroy agendado, na aprovação do destroy manual e na expressão do environment |
 | [0031](0031-stage-addons.md) | O Karpenter só sobe spot, com teto de 16 vCPU: a base on-demand é o node group fixo | aceita, exceto em quem grava a senha do Argo CD e no acesso só por túnel |
-| [0033](0033-destroy-agendado-em-duas-tentativas.md) | A previsão da 0030 falhou na primeira noite: com duas tentativas, um esquecimento custa até a 01:23, ou até as 02:47 | aceita |
+| [0033](0033-destroy-agendado-em-duas-tentativas.md) | A previsão da 0030 falhou na primeira noite: com duas tentativas, um esquecimento custa até a 01:23, ou até as 02:47 | superada por 0110 |
 | [0034](0034-gitops-servicos-no-cluster.md) | Requests e limits de cada serviço no values, ponto de partida para o rightsizing por commit; sem autoscaling até haver métrica | aceita, exceto no acesso só por `ClusterIP` |
 | [0038](0038-observabilidade-collector-no-meio-pilha-no-gitops.md) | Prometheus e Loki sem disco: sem EBS CSI, sem volume para guardar dados que morrem no destroy da madrugada | aceita, exceto no disco do Prometheus |
-| [0043](0043-destroy-agendado-so-de-madrugada.md) | Um agendado atrasado não derruba o ambiente em uso; a rede de segurança de custo continua furada e o destroy manual ao fim do dia segue necessário | aceita |
+| [0043](0043-destroy-agendado-so-de-madrugada.md) | Um agendado atrasado não derruba o ambiente em uso; a rede de segurança de custo continua furada e o destroy manual ao fim do dia segue necessário | superada por 0110 |
 | [0047](0047-metricas-http-no-padrao-estavel.md) | Sem o rótulo `http_host` do padrão antigo, um cliente não cria séries novas no Prometheus só por mandar outro `Host`; sem `http/dup`, nada em dobro | aceita |
 | [0055](0055-trafego-sintetico-com-k6-num-pod-no-cluster.md) | Custo a mais perto de zero: o pod cabe na sobra do node group, contra uns US$ 3/mês do Fargate | aceita |
 | [0056](0056-thanos-sem-disco-antes-do-slo.md) | Sem EBS: um disco não guardaria nada entre os destroys e deixaria volumes pagos; o histórico no S3 sai por ~US$ 0,30/mês (medido, com as duas réplicas), contra ~US$ 248 no Managed Prometheus | aceita, exceto no sidecar, na perda no destroy, no disco do Receive e no chart guardado |
 | [0057](0057-thanos-receive-com-disco-e-desligamento-antes-do-destroy.md) | Um disco gp3 de ~10 GiB no Receive, ~US$ 0,30/mês, apagado no destroy para não ficar órfão e pago | aceita |
 | [0067](0067-portal-de-finops-e-aiops-reutilizavel.md) | Ideia em aberto: um portal fino de FinOps e AIOps, reutilizável, para depois do obrigatório. Traz o alerta de que a recomendação nativa da AWS pode vir vazia num ambiente recriado todo dia | proposta |
 | [0101](0101-openai-com-o-modelo-luna.md) | ~US$ 0,01 por análise, contra ~US$ 0,25 num modelo maior; o gasto é gravado a cada uma, com aviso aos US$ 4 dos US$ 5 | aceita, exceto na máscara |
+| [0110](0110-destroy-so-pelo-botao.md) | Sem destroy automático, um ambiente esquecido custa cerca de US$ 13 por dia (US$ 0,54 por hora, medido) até alguém derrubar | aceita |
 
 ### IaC
 
@@ -470,6 +472,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0107](0107-a-ia-le-a-aws-pela-role-do-pod.md) | A IA lê a AWS pela role do pod, com três permissões de leitura | 28/12 |
 | [0108](0108-falha-escondida-numa-funcionalidade-com-flag.md) | A falha provocada é um defeito escondido numa funcionalidade, com liga e desliga | 28/12 |
 | [0109](0109-dashboard-de-incidente-no-datadog.md) | Um dashboard de incidente no Datadog, como JSON exportado | 28/12 |
+| [0110](0110-destroy-so-pelo-botao.md) | O destroy só roda pelo botão | 29/12 |
 
 ---
 

@@ -1,6 +1,8 @@
 # 0033 — O destroy agendado fora do minuto cheio, em duas tentativas
 
-**Status:** aceita · **Domínio:** CI/CD · FinOps · **Data:** 03/12/2026 · **Fase:** 5 · **Validação:** falhou em 04/12: nenhuma das duas tentativas disparou, e a causa provável do minuto cheio foi desmentida ([desafio 0021](../desafios/0021-agendado-nunca-disparou-neste-repositorio.md))
+**Status:** superada por [0110](0110-destroy-so-pelo-botao.md) · **Domínio:** CI/CD · FinOps · **Data:** 03/12/2026 · **Fase:** 5 · **Validação:** falhou em 04/12: nenhuma das duas tentativas disparou, e a causa provável do minuto cheio foi desmentida ([desafio 0021](../desafios/0021-agendado-nunca-disparou-neste-repositorio.md))
+
+> **29/12/2026, superada pela [0110](0110-destroy-so-pelo-botao.md).** O destroy agendado saiu: dos 51 disparos que chegaram, nenhum veio na hora marcada. O menor atraso foi de 5 h 14 min.
 
 ## Contexto
 

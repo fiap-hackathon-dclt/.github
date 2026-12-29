@@ -104,7 +104,7 @@ O código de partida é o fornecido pelo curso em [`dougls/hackathon-DCLT`](http
 ```
 código ─ PR ─▶ esteira (testes, Gitleaks, Gosec/Bandit, Trivy) ─▶ imagem no ECR
                   └─ o CD grava a tag no solidarytech-gitops ─▶ Argo CD ─▶ EKS 1.37 (Karpenter)
-Terraform ─ plan no PR, apply no merge ─▶ AWS; o ambiente é destruído toda noite e recriado de manhã
+Terraform ─ plan no PR, apply no merge ─▶ AWS; o ambiente sobe e cai pelo botão, no começo e no fim do dia
 usuário (IP liberado) ─▶ api.solidarytech.vitaolabs.com.br ─▶ ALB ─▶ serviços
 serviços ─ OpenTelemetry ─▶ Collector ─┬─▶ Prometheus ×2 ─ remote_write ─▶ Thanos ─▶ S3 (sobrevive ao destroy)
                                        ├─▶ Loki (logs)                       └─▶ Grafana
