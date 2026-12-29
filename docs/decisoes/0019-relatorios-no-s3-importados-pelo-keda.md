@@ -1,8 +1,10 @@
 # 0019 — Relatórios dos scanners no S3, importados no DefectDojo por um Job do KEDA
 
-**Status:** aceita, exceto no caminho dos relatórios, superado pela 0022 · **Domínio:** Segurança · CI/CD · IaC · **Validação:** não validada · **Data:** 28/11/2026 · **Fase:** 5
+**Status:** aceita, exceto no caminho dos relatórios, superado pela 0022, e no acesso só por `port-forward`, superado pela 0114 · **Domínio:** Segurança · CI/CD · IaC · **Validação:** não validada · **Data:** 28/11/2026 · **Fase:** 5
 
 > **28/11/2026 — superada em parte pela [0022](0022-relatorios-antes-dos-gates-e-produto-por-servico.md).** Caiu: o caminho `<repositório>/<commit>/<ferramenta>.json`, que passa a ter o serviço. Continua valendo: nada exposto, a esteira grava no S3, o KEDA importa, e o bucket e a fila ficam no stage de infra.
+
+> **29/12/2026 — superada em parte pela [0114](0114-defectdojo-pelo-dominio.md).** Caiu: a interface só por `kubectl port-forward`. Continua valendo: a esteira grava no S3, o cluster busca os relatórios, e ninguém de fora chama a API do DefectDojo.
 
 ## Contexto
 
@@ -57,6 +59,9 @@ push na main → scanners → aws s3 cp (papel OIDC da esteira, só escrita)
 
 - A linguagem e o código do importador
 - Como o importador traduz o caminho do arquivo em produto e tipo de scan no DefectDojo
+
+  > 29/12/2026 — respondidas pela [0113](0113-importador-do-defectdojo-em-shell.md): um script em shell, e o nome do arquivo define o tipo de scan.
+
 - Por quantos dias os relatórios ficam no bucket
 - Uma *dead-letter queue* para um relatório que nunca consegue ser importado
 
