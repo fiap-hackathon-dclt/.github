@@ -37,6 +37,7 @@ A parte difícil é do próprio DefectDojo. Conferido no código da versão 3.6.
 - Um importador quebrado não para nada: os relatórios esperam na fila ou na DLQ
 - No histórico do DefectDojo, a importação e a triagem aparecem com o mesmo nome, `admin`
 - **A senha do `admin` precisa ser informada na instalação.** Sem ela, o DefectDojo gera uma e a escreve no log, que vai para o Loki e o Datadog
+  > 29/12/2026: medido na instalação, o log do DefectDojo não vai para o Loki nem para o Datadog. Só os quatro serviços mandam logs para lá. A senha continua obrigatória, porque o log ainda pode ser lido no cluster.
 
 ## O que esta decisão não resolve
 
