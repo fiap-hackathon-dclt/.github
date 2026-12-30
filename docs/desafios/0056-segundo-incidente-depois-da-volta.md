@@ -35,11 +35,11 @@ A solução serve para as duas, porque tira a descida do caminho.
 
 **O que não deu para ver:** a hora exata de cada entrega. O registro do PagerDuty mostra só os minutos, e os envios do webhook não aparecem na busca de eventos do Datadog. A ordem vem do registro do PagerDuty, e o atraso, do workflow.
 
-**O risco maior é o #18 não fechar sozinho.** A recuperação já tinha passado, e não viria outra. De madrugada, o celular tocaria a cada 5 min, até 10 vezes, por um serviço que já voltou, e o incidente só fecharia sozinho em 4 h ([0094](../decisoes/0094-pagerduty-recebe-so-o-que-toca.md)).
+**O risco maior é o #18 não fechar sozinho.** Se a recuperação já tinha passado, não viria outra. De madrugada, o celular tocaria a cada 5 min, até 10 vezes, por um serviço que já voltou, e o incidente só fecharia sozinho em 4 h ([0094](../decisoes/0094-pagerduty-recebe-so-o-que-toca.md)).
 
 ## Solução
 
-**No [iac#58](https://github.com/fiap-hackathon-dclt/solidarytech-iac/pull/58), ainda sem merge.** O monitor de erro ganha um [limite de recuperação](https://docs.datadoghq.com/monitors/guide/recovery-thresholds/) de 5%, igual ao do aviso. Depois de chegar a SEV1, ele só sai dali quando o erro cai a 5%, direto para o normal. A descida por SEV2, que chamava de novo, deixa de existir. Vale para os 4 serviços, que usam o mesmo código.
+**No ar desde 30/12, 11h32, pelo [iac#58](https://github.com/fiap-hackathon-dclt/solidarytech-iac/pull/58). Falta a prova numa falha real.** O monitor de erro ganha um [limite de recuperação](https://docs.datadoghq.com/monitors/guide/recovery-thresholds/) de 5%, igual ao do aviso. Depois de chegar a SEV1, ele só sai dali quando o erro cai a 5%, direto para o normal. A descida por SEV2, que chamava de novo, deixa de existir. Vale para os 4 serviços, que usam o mesmo código.
 
 **O que foi descartado:** calar só o aviso da descida, com a condição `is_alert_to_warning` em volta da `is_warning`. A [documentação](https://docs.datadoghq.com/monitors/notify/variables/) diz que condições de estado não se combinam. O validador aceitou o texto, mas isso não prova o efeito, e o SEV2 poderia parar de tocar sem erro nenhum.
 

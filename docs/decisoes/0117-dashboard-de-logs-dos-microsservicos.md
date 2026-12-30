@@ -1,6 +1,6 @@
 # 0117 — Dashboard de logs dos microsserviços, no Grafana
 
-**Status:** aceita · **Domínio:** Observabilidade · **Data:** 30/12/2026 · **Fase:** 5 · **Validação:** parcial. Num Grafana de teste, da mesma versão e com os logs do cluster, as contagens bateram com as do Loki, os filtros funcionaram e o link saiu com o código do trace. Falta ver a tela no Grafana do cluster
+**Status:** aceita · **Domínio:** Observabilidade · **Data:** 30/12/2026 · **Fase:** 5 · **Validação:** validada em 30/12. No ar às 11h32, pelo [gitops#50](https://github.com/fiap-hackathon-dclt/solidarytech-gitops/pull/50), sem reiniciar o Loki nem o Grafana. A tela foi conferida no Grafana do cluster, e as contagens batem com as do Loki: 171 erros no `donation-service` e 34 no `analytics-service`. Os filtros e o código do trace no link foram testados num Grafana à parte, da mesma versão
 
 ## Contexto
 
