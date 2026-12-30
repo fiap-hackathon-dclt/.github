@@ -272,6 +272,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0104](0104-datadog-acorda-a-ia-por-um-workflow.md) | Os seis monitores graves chamam um workflow, que manda a mesma mensagem do Grafana | aceita |
 | [0105](0105-a-ia-le-os-traces-pela-api-do-datadog.md) | O trace mostra a etapa que demorou ou falhou, inclusive na fila e no DynamoDB, que as métricas não cobrem | aceita, exceto em como a chave chega ao serviço |
 | [0109](0109-dashboard-de-incidente-no-datadog.md) | Uma tela para acompanhar um incidente no `donation-service`: quebrou, desde quando, onde, por quê e se espalhou; SLO e budget continuam no Grafana | aceita |
+| [0117](0117-dashboard-de-logs-dos-microsservicos.md) | Uma tela para os logs dos 4 microsserviços, com o motivo do erro à vista e um link para o trace; os logs do resto do cluster ficam de fora | aceita |
 
 ### Segurança
 
@@ -496,6 +497,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0114](0114-defectdojo-pelo-dominio.md) | O DefectDojo abre pelo domínio, só para IP liberado | 29/12 |
 | [0115](0115-reescanear-o-que-esta-em-producao.md) | A esteira barra o que entra, e o DefectDojo acompanha o que está em produção | 29/12 |
 | [0116](0116-defectdojo-aposentado.md) | O DefectDojo sai da plataforma | 29/12 |
+| [0117](0117-dashboard-de-logs-dos-microsservicos.md) | Dashboard de logs dos microsserviços, no Grafana | 30/12 |
 
 ---
 
