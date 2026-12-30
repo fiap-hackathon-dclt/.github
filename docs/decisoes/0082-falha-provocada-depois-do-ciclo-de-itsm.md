@@ -1,6 +1,6 @@
 # 0082 — A falha provocada fica para depois do ciclo de ITSM
 
-**Status:** aceita · **Domínio:** SRE · **Data:** 25/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita · **Domínio:** SRE · **Data:** 25/12/2026 · **Fase:** 5 · **Validação:** validada em 30/12. A falha foi provocada com o ciclo de ITSM no ar, e uma só provou o alerta, o chamado e a recuperação. O resultado está na [0108](0108-falha-escondida-numa-funcionalidade-com-flag.md#o-resultado-em-30122026)
 
 ## Contexto
 

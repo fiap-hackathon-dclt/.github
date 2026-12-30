@@ -1,6 +1,6 @@
 # 0089 — A IA do Datadog vigia deploys e logs, e avisa sem chamar
 
-**Status:** aceita · **Domínio:** ITSM · Observabilidade · SRE · **Data:** 26/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 26/12, o [PR #36](https://github.com/fiap-hackathon-dclt/solidarytech-iac/pull/36) criou os dois monitores, e os 17 estavam em OK. Falta ver cada um disparar, na falha provocada ([0082](0082-falha-provocada-depois-do-ciclo-de-itsm.md))
+**Status:** aceita · **Domínio:** ITSM · Observabilidade · SRE · **Data:** 26/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 26/12, o [PR #36](https://github.com/fiap-hackathon-dclt/solidarytech-iac/pull/36) criou os dois monitores, e os 17 estavam em OK. Em 30/12, na falha provocada ([0108](0108-falha-escondida-numa-funcionalidade-com-flag.md)), o de comportamento fora do normal disparou. Falta o de deploy com defeito
 
 > **26/12/2026 — ampliada antes do código.** A primeira versão dizia que o Watchdog não tinha achado nada nesta conta. Tinha: em 24/12, percebeu sozinho a alta de erros do [desafio 0044](../desafios/0044-permissao-certa-e-acesso-negado.md).
 > - **O que mudou:** o segundo monitor da X1 cobre também erro e latência dos serviços, e não só os logs.
@@ -68,6 +68,9 @@ O relatório diz "antecipar", e não "prever". Nada disso adivinha a falha: só 
 
 - **Se o deploy com defeito vai ser marcado.** Em 24/12, o Datadog analisou por 1 hora a versão que falhou, com 43 erros em 61 chamadas, e não a marcou. A documentação dá dois motivos que servem: o erro passou em 5 min, e só havia uma versão anterior. A prova pede mais de 10 min de erro e mais deploys antes
 - **Se o segundo monitor recebe o achado.** A busca é a mesma do modelo oficial do Datadog, mas o achado de 24/12 não apareceu na busca de eventos, que é o que o monitor escuta. Só a próxima falha vai dizer
+
+  > 30/12/2026 — recebe. Às 10h02min12, ele avisou da alta de erros no `POST /donations`, quase 7 min depois do monitor com limite. Na falha que cresce aos poucos, o limite chegou antes.
+
 - **Até quando dá para testar.** Os primeiros dados são de 24/12, e 14 dias dariam 07/01. Falta confirmar. Numa conta nova, os deploys anteriores começam do zero
 - **Qual defeito pôr na versão.** Ele precisa passar nos testes da esteira e falhar só em parte das chamadas
 - **A ligação do Datadog com o Slack** ([0083](0083-pagerduty-chama-e-slack-recebe-tudo.md)). Sem ela, o achado aparece só na tela

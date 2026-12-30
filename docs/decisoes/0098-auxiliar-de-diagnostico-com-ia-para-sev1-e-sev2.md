@@ -1,6 +1,6 @@
 # 0098 — Um auxiliar de diagnóstico com IA, só para SEV1 e SEV2
 
-**Status:** aceita · **Domínio:** AIOps · ITSM · Serviços · **Data:** 27/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 28/12, a primeira análise com a IA saiu para o Slack 78 s depois do alerta de teste. Falta um alerta real
+**Status:** aceita · **Domínio:** AIOps · ITSM · Serviços · **Data:** 27/12/2026 · **Fase:** 5 · **Validação:** validada em 30/12. Na falha provocada, o diagnóstico chegou ao Slack 2 min 46 s depois do SEV2, com a causa certa, e o usuário reverteu o PR que ela apontou ([0108](0108-falha-escondida-numa-funcionalidade-com-flag.md#o-resultado-em-30122026)). Em 28/12, num alerta de teste, a primeira análise tinha levado 78 s
 
 > Tira do papel o diagnóstico da [0032](0032-copiloto-de-troubleshooting-com-ia.md). O resto do desenho está em quatro ADRs: como investiga ([0099](0099-perguntas-fixas-e-depois-a-ia-livre.md)), como acorda ([0100](0100-o-alerta-acorda-a-ia-por-sns-sqs-e-keda.md)), qual modelo ([0101](0101-openai-com-o-modelo-luna.md)) e o que guarda ([0102](0102-a-ia-grava-cada-passo-e-o-portal-vem-depois.md)).
 

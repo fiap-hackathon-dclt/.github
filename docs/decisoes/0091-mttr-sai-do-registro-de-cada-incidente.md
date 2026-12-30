@@ -1,6 +1,6 @@
 # 0091 — O MTTR sai do registro de cada incidente, e não do PagerDuty
 
-**Status:** aceita · **Domínio:** SRE · ITSM · **Data:** 26/12/2026 · **Fase:** 5 · **Validação:** não validada. O primeiro registro com os quatro horários sai da falha provocada ([0082](0082-falha-provocada-depois-do-ciclo-de-itsm.md))
+**Status:** aceita · **Domínio:** SRE · ITSM · **Data:** 26/12/2026 · **Fase:** 5 · **Validação:** validada em 30/12. O primeiro registro com os quatro horários é o da falha provocada: 17 min, do começo à volta ([0108](0108-falha-escondida-numa-funcionalidade-com-flag.md#o-resultado-em-30122026))
 
 > Muda em parte a [0083](0083-pagerduty-chama-e-slack-recebe-tudo.md), que dava como certo que o MTTR sairia do PagerDuty. O usuário notou que as alternativas nunca tinham sido discutidas.
 
@@ -48,6 +48,9 @@ No primeiro caso, o monitor olha os últimos minutos e demora a ver a melhora. N
 - **Num incidente que atravessa a noite, o intervalo desligado é descontado.** Em 24/12, foram 12 h, das 21h35 às 9h35. O relógio do PagerDuty contaria todas
 - **Num vazamento lento, o começo é aproximado.** Naquele dia, a parcela de requisições lentas passou de 1% às 17h, oscilou e só ficou acima a partir das 18h15
 - **O atraso do "resolvido" deixa de pesar.** O Grafana pode levar até 5 min para avisar que passou ([0087](0087-o-mesmo-aviso-uma-vez-por-subida.md)), e isso não entra mais na conta
+
+  > 30/12/2026 — em parte. O erro é medido numa janela de 5 min, e a medida só voltou à meta 5 min depois de o defeito sair dos pods. Esse atraso continua na conta.
+
 - **Os horários têm prazo para ser copiados.** O Thanos guarda 30 dias, e os prazos de post-mortem da 0084 cabem nisso
 - **A precisão é de 1 a 2 min,** porque a métrica sai a cada 60 s e é lida a cada 30 s
 - **A média, sozinha, engana.** Serão poucos incidentes, e um [relatório do Google](https://sre.google/resources/practices-and-processes/incident-metrics-in-sre/) mostra que o MTTR serve mal para ver tendência. O relatório leva a média e os pedaços de cada caso

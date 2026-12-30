@@ -1,6 +1,6 @@
 # 0062 — Sete alertas no Grafana: burn rate, consumo do budget e sonda
 
-**Status:** aceita, exceto no tempo da sonda, superada pela [0085](0085-um-incidente-por-falha.md) · **Domínio:** SRE · Observabilidade · **Data:** 18/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 20/12, os 7 alertas carregaram no Grafana do cluster e fizeram 21 avaliações sem falha, todos em "normal". Com dados simulados, num Grafana da mesma versão, cada um disparou e parou quando devia. Em 24/12, dois dispararam no cluster: o da sonda, na subida do ambiente, e o do budget de latência, ao passar de 50%. Falta ver um de burn rate no cluster
+**Status:** aceita, exceto no tempo da sonda, superada pela [0085](0085-um-incidente-por-falha.md) · **Domínio:** SRE · Observabilidade · **Data:** 18/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 20/12, os 7 alertas carregaram no Grafana do cluster e fizeram 21 avaliações sem falha, todos em "normal". Com dados simulados, num Grafana da mesma versão, cada um disparou e parou quando devia. Em 24/12, dois dispararam no cluster: o da sonda, na subida do ambiente, e o do budget de latência, ao passar de 50%. Em 30/12, na falha provocada ([0108](0108-falha-escondida-numa-funcionalidade-com-flag.md)), dispararam os três de erro: os dois de burn rate e o do budget. Faltam os dois de burn rate de latência
 
 > **20/12/2026 — completada na etapa do código, com a aprovação do usuário.** Nenhum limiar mudou. Dois comportamentos foram definidos:
 >

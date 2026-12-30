@@ -1,6 +1,6 @@
 # 0099 — A investigação tem perguntas fixas e, depois, a IA livre
 
-**Status:** aceita · **Domínio:** AIOps · Observabilidade · **Data:** 27/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 28/12, com um alerta falso e o serviço saudável, a IA fez 11 consultas em 25 s e respondeu que não achou a causa. As evidências que citou batem com os dados gravados. Os traces, o GitHub e a AWS já entraram. No mesmo dia, em dois alertas falsos, ela avaliou certo os três PRs que recebeu. Falta uma falha real
+**Status:** aceita · **Domínio:** AIOps · Observabilidade · **Data:** 27/12/2026 · **Fase:** 5 · **Validação:** validada em 30/12. Em 28/12, com um alerta falso e o serviço saudável, a IA fez 11 consultas em 25 s e respondeu que não achou a causa. As evidências que citou batem com os dados gravados. Os traces, o GitHub e a AWS já entraram. No mesmo dia, em dois alertas falsos, ela avaliou certo os três PRs que recebeu. Em 30/12, na falha provocada ([0108](0108-falha-escondida-numa-funcionalidade-com-flag.md)), apontou os dois PRs certos com uma consulta livre só
 
 ## Contexto
 

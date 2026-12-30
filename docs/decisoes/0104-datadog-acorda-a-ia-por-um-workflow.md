@@ -1,6 +1,6 @@
 # 0104 — O Datadog acorda a IA por um workflow
 
-**Status:** aceita · **Domínio:** AIOps · IaC · Observabilidade · Segurança · **Data:** 28/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 28/12, às 8h22, um alerta de teste do monitor de erro do `donation-service` percorreu o caminho todo, com os seis campos preenchidos, e a análise chegou ao Slack 1 min 44 s depois do disparo. Falta ver um alerta real
+**Status:** aceita · **Domínio:** AIOps · IaC · Observabilidade · Segurança · **Data:** 28/12/2026 · **Fase:** 5 · **Validação:** validada em 30/12. Em 28/12, às 8h22, um alerta de teste do monitor de erro do `donation-service` percorreu o caminho todo, com os seis campos preenchidos, e a análise chegou ao Slack 1 min 44 s depois do disparo. Em 30/12, os três avisos de um alerta real passaram, na falha provocada ([0108](0108-falha-escondida-numa-funcionalidade-com-flag.md))
 
 > Supera em parte a [0100](0100-o-alerta-acorda-a-ia-por-sns-sqs-e-keda.md), em como o Datadog publica no tópico.
 
@@ -47,6 +47,8 @@ monitor SEV1 ou SEV2 ─→ workflow do Datadog ─→ role na AWS ─→ SNS �
 
 - **A queda total do cluster.** O Datadog publica o alerta, mas a IA roda no cluster que caiu. A mensagem espera na fila por até 1 h, e quem avisa é o PagerDuty
 - **Se um alerta real passa igual.** O teste usou o botão da tela, num só dos seis monitores
+
+  > 30/12/2026 — passa, no monitor de erro do `donation-service`. O workflow começa cerca de 1 min depois do alerta, e a execução que levou à análise durou 40 s.
 
 ## Onde aprofundar
 

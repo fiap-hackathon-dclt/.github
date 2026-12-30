@@ -1,6 +1,6 @@
 # 0085 — Um incidente por falha: antes de tocar, o alerta filho confere o pai
 
-**Status:** aceita · **Domínio:** ITSM · SRE · Observabilidade · **Data:** 25/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 25/12, no cluster, as duas sondas responderam 1 e os 8 alertas carregaram. No Datadog, o composto nasceu sem estado e ficou em OK depois de uma correção ([desafio 0045](../desafios/0045-composto-sem-estado.md)). Faltam as falhas provocadas
+**Status:** aceita · **Domínio:** ITSM · SRE · Observabilidade · **Data:** 25/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 25/12, no cluster, as duas sondas responderam 1 e os 8 alertas carregaram. No Datadog, o composto nasceu sem estado e ficou em OK depois de uma correção ([desafio 0045](../desafios/0045-composto-sem-estado.md)). Em 30/12, na primeira falha provocada, um alerta só abriu dois incidentes, porque dois avisos chegaram fora de ordem ([desafio 0056](../desafios/0056-segundo-incidente-depois-da-volta.md)). Faltam as falhas em que o pai e o filho disparam
 
 > Responde como evitar dois chamados pela mesma falha, em aberto desde a [0060](0060-o-alerta-nasce-onde-o-dado-mora.md). Muda em parte a [0062](0062-sete-alertas-do-slo-no-grafana.md), a [0080](0080-cada-alerta-tem-um-papel-chamar-ou-informar.md) e a [0084](0084-severidade-por-impacto-e-urgencia.md).
 

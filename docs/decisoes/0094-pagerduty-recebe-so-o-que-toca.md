@@ -1,6 +1,6 @@
 # 0094 — O PagerDuty recebe só o que toca, e toca a cada 5 minutos
 
-**Status:** aceita · **Domínio:** ITSM · **Data:** 26/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita · **Domínio:** ITSM · **Data:** 26/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 30/12, na falha provocada ([0108](0108-falha-escondida-numa-funcionalidade-com-flag.md)), o celular tocou às 9h56 e o incidente foi assumido às 9h57. Falta ver o segundo toque, a volta em 30 min e o fechamento em 4 h
 
 > Muda em parte a [0084](0084-severidade-por-impacto-e-urgencia.md), que mandava também o SEV3 para o PagerDuty. Responde, da [0092](0092-pagerduty-em-stage-propria-fora-do-destroy.md), em quanto tempo ele fecha um incidente esquecido.
 

@@ -1,6 +1,6 @@
 # 0084 — Quatro níveis de severidade, pelo impacto e pela urgência
 
-**Status:** aceita, exceto em quando o E3 toca, superada pela [0085](0085-um-incidente-por-falha.md), e em por onde o SEV3 avisa, superada pela [0094](0094-pagerduty-recebe-so-o-que-toca.md) · **Domínio:** ITSM · SRE · **Data:** 25/12/2026 · **Fase:** 5 · **Validação:** não validada
+**Status:** aceita, exceto em quando o E3 toca, superada pela [0085](0085-um-incidente-por-falha.md), e em por onde o SEV3 avisa, superada pela [0094](0094-pagerduty-recebe-so-o-que-toca.md) · **Domínio:** ITSM · SRE · **Data:** 25/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 30/12, na falha provocada ([0108](0108-falha-escondida-numa-funcionalidade-com-flag.md)), o erro do `donation-service` abriu como SEV2 ao passar de 5% e virou SEV1 ao passar de 10%. Os outros níveis ainda não apareceram numa falha
 
 > Responde a severidade, em aberto desde a [0060](0060-o-alerta-nasce-onde-o-dado-mora.md). Muda em parte a [0080](0080-cada-alerta-tem-um-papel-chamar-ou-informar.md): nem todo crítico toca de madrugada, e nem todo aviso só informa.
 

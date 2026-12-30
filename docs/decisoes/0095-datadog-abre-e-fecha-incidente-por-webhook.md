@@ -1,6 +1,6 @@
 # 0095 — O Datadog abre e fecha o incidente no PagerDuty por webhook
 
-**Status:** aceita · **Domínio:** ITSM · Segurança · **Data:** 26/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 27/12, às 8h39, um alerta de teste do Datadog abriu o incidente e tocou no aplicativo do celular. Falta ver o incidente fechar sozinho
+**Status:** aceita · **Domínio:** ITSM · Segurança · **Data:** 26/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 27/12, às 8h39, um alerta de teste do Datadog abriu o incidente e tocou no aplicativo do celular. Em 30/12, num alerta real, ele abriu e fechou sozinho, e a piora para SEV1 ficou no mesmo incidente. Mas um segundo abriu depois da volta: falta corrigir ([desafio 0056](../desafios/0056-segundo-incidente-depois-da-volta.md))
 
 > Responde onde fica o token do PagerDuty, em aberto desde a [0094](0094-pagerduty-recebe-so-o-que-toca.md).
 
@@ -52,6 +52,8 @@ Aqui, as keys do Datadog ficam fora do state do Terraform ([0069](0069-terraform
 ## O que esta decisão não resolve
 
 - **Se ele abre e fecha de verdade.** O *Test Notifications* do Datadog prova a abertura. O fechamento pode ter de esperar a falha provocada ([0082](0082-falha-provocada-depois-do-ciclo-de-itsm.md))
+
+  > 30/12/2026 — abre e fecha. O que faltou foi a ordem: na descida de SEV1 para SEV2, o aviso atrasado chegou depois da recuperação e abriu outro incidente ([desafio 0056](../desafios/0056-segundo-incidente-depois-da-volta.md)).
 
 ## Onde aprofundar
 

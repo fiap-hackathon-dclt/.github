@@ -69,3 +69,4 @@ Seções: **Sintoma · Investigação · Causa · Solução · Como verificar.**
 | [0053](0053-ia-troca-total-por-minuto.md) | A IA contou o total de 5 minutos e escreveu "por minuto", cinco vezes mais que o real | `solidarytech-microservices` |
 | [0054](0054-mascara-do-email-quebra-o-registro.md) | A máscara do e-mail trocou um pedaço dos PRs e o registro da análise deixou de abrir, porque ela rodava depois da conversão para JSON | `solidarytech-microservices` |
 | [0055](0055-nos-fixos-param-em-29-pods.md) | Os nós fixos aceitam 29 pods, mesmo com a delegação de prefixos ligada | `terraform-aws-modules`, `solidarytech-iac` |
+| [0056](0056-segundo-incidente-depois-da-volta.md) | O incidente fechou sozinho, e outro abriu na mesma hora: o aviso da descida chegou depois do da recuperação | `solidarytech-iac` |

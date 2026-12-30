@@ -1,6 +1,6 @@
 # 0105 — A IA lê os traces pela API do Datadog, com uma chave que só lê
 
-**Status:** aceita, exceto em como a chave chega ao serviço, superada pela [0106](0106-datadog-ao-lado-da-addons.md) · **Domínio:** AIOps · Observabilidade · Segurança · IaC · **Data:** 28/12/2026 · **Fase:** 5 · **Validação:** parcial. Em 28/12, às 11h39, num alerta de teste, a IA leu os traces quatro vezes de dentro do cluster, e os números que citou batem com os do Datadog. Falta ver uma falha real
+**Status:** aceita, exceto em como a chave chega ao serviço, superada pela [0106](0106-datadog-ao-lado-da-addons.md) · **Domínio:** AIOps · Observabilidade · Segurança · IaC · **Data:** 28/12/2026 · **Fase:** 5 · **Validação:** validada em 30/12. Em 28/12, às 11h39, num alerta de teste, a IA leu os traces quatro vezes de dentro do cluster, e os números que citou batem com os do Datadog. Em 30/12, na falha provocada ([0108](0108-falha-escondida-numa-funcionalidade-com-flag.md)), os traces serviram para descartar o banco e a fila: 0 falhas em 104 amostras de cada
 
 > Responde como ler o Datadog, em aberto desde a [0099](0099-perguntas-fixas-e-depois-a-ia-livre.md).
 
