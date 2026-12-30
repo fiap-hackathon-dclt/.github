@@ -1,6 +1,6 @@
 # 0118 — Dashboards do Grafana em pastas, uma por sistema
 
-**Status:** aceita · **Domínio:** Observabilidade · GitOps · **Data:** 30/12/2026 · **Fase:** 5 · **Validação:** parcial. Num Grafana de teste, da mesma versão e com os dashboards e os alertas do cluster, as duas pastas nasceram com 24 e 4 dashboards, e os 8 alertas entraram na pasta certa. Os arquivos foram postos à mão nas pastas: falta ver o sidecar criá-las no Grafana do cluster
+**Status:** aceita · **Domínio:** Observabilidade · GitOps · **Data:** 30/12/2026 · **Fase:** 5 · **Validação:** validada em 30/12. No ar às 11h59, pelo [gitops#51](https://github.com/fiap-hackathon-dclt/solidarytech-gitops/pull/51). No Grafana do cluster, o sidecar pôs 4 dashboards na `SolidaryTech` e 24 na `Cluster`. O Grafana conta 2 pastas e 28 dashboards, sem pasta repetida, e os 8 alertas estão carregados
 
 ## Contexto
 
