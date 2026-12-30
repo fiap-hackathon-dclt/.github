@@ -1,6 +1,6 @@
 # 0119 — O saldo do crédito da AWS no Slack, três vezes por dia
 
-**Status:** aceita · **Domínio:** FinOps · IaC · **Data:** 30/12/2026 · **Fase:** 5 · **Validação:** não validada na AWS. O código rodou fora dela em 30/12, só lendo a conta, e montou a mensagem certa
+**Status:** aceita · **Domínio:** FinOps · IaC · **Data:** 30/12/2026 · **Fase:** 5 · **Validação:** validada em 30/12. Às 14h10, rodou à mão na AWS, e a mensagem chegou ao `#custo`. Às 15h, rodou sozinha, em 2,3 s e sem erro, e a mensagem chegou de novo. Falta ver o aviso com o ambiente destruído e o que chama o canal, abaixo de US$ 20
 
 ## Contexto
 
