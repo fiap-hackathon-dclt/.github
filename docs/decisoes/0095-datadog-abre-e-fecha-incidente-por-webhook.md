@@ -53,7 +53,7 @@ Aqui, as keys do Datadog ficam fora do state do Terraform ([0069](0069-terraform
 
 - **Se ele abre e fecha de verdade.** O *Test Notifications* do Datadog prova a abertura. O fechamento pode ter de esperar a falha provocada ([0082](0082-falha-provocada-depois-do-ciclo-de-itsm.md))
 
-  > 30/12/2026 — abre e fecha. O que faltou foi a ordem: na descida de SEV1 para SEV2, o aviso atrasado chegou depois da recuperação e abriu outro incidente ([desafio 0056](../desafios/0056-segundo-incidente-depois-da-volta.md)).
+  > 30/12/2026 — abre e fecha. Faltou a volta: na descida de SEV1 para SEV2, o aviso chamou de novo, com o incidente já fechado, e abriu outro. A correção está no [iac#58](https://github.com/fiap-hackathon-dclt/solidarytech-iac/pull/58) ([desafio 0056](../desafios/0056-segundo-incidente-depois-da-volta.md)).
 
 ## Onde aprofundar
 

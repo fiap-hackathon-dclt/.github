@@ -24,7 +24,14 @@ Na falha provocada de 30/12 ([0108](../decisoes/0108-falha-escondida-numa-funcio
 
 ## Causa
 
-Os dois avisos chegaram fora de ordem. O "voltou" fechou o #17, e o "caiu para SEV2", que era 1 min mais velho, chegou logo depois. Sem um incidente aberto com aquele código, o PagerDuty criou o #18.
+**O certo:** a descida para SEV2 chamou o PagerDuty quando o #17 já estava fechado. Sem um incidente aberto com aquele código, ele criou o #18.
+
+**O que não dá para afirmar é quem fechou o #17.** Há duas explicações:
+
+- **Os avisos chegaram fora de ordem.** O "voltou" passou na frente do "caiu para SEV2", que era 1 min mais velho. Para isso, ele teria de sair em menos de 37 s, e os três avisos medidos levaram de 61 a 63 s.
+- **A própria descida fechou.** Ao sair do crítico, o Datadog teria acionado também quem escuta a recuperação. A documentação descreve isso para uma condição parecida, a `is_alert_recovery`, mas não para a `is_recovery`, que é a nossa.
+
+A solução serve para as duas, porque tira a descida do caminho.
 
 **O que não deu para ver:** a hora exata de cada entrega. O registro do PagerDuty mostra só os minutos, e os envios do webhook não aparecem na busca de eventos do Datadog. A ordem vem do registro do PagerDuty, e o atraso, do workflow.
 
@@ -32,11 +39,11 @@ Os dois avisos chegaram fora de ordem. O "voltou" fechou o #17, e o "caiu para S
 
 ## Solução
 
-**Em aberto.** A proposta é não abrir incidente na descida de SEV1 para SEV2. O Datadog tem uma [condição para isso](https://docs.datadoghq.com/monitors/notify/variables/#conditional-variables), a `is_alert_to_warning`. O Slack continuaria recebendo o aviso, e o #17 seguiria aberto até a recuperação, que é quem o fecha.
+**No [iac#58](https://github.com/fiap-hackathon-dclt/solidarytech-iac/pull/58), ainda sem merge.** O monitor de erro ganha um [limite de recuperação](https://docs.datadoghq.com/monitors/guide/recovery-thresholds/) de 5%, igual ao do aviso. Depois de chegar a SEV1, ele só sai dali quando o erro cai a 5%, direto para o normal. A descida por SEV2, que chamava de novo, deixa de existir. Vale para os 4 serviços, que usam o mesmo código.
 
-Só o monitor de erro do `donation-service` muda: é o único em que tanto o aviso quanto o crítico chamam o PagerDuty.
+**O que foi descartado:** calar só o aviso da descida, com a condição `is_alert_to_warning` em volta da `is_warning`. A [documentação](https://docs.datadoghq.com/monitors/notify/variables/) diz que condições de estado não se combinam. O validador aceitou o texto, mas isso não prova o efeito, e o SEV2 poderia parar de tocar sem erro nenhum.
 
-**O que a proposta não cobre:** uma falha que dure menos que o atraso de 1 min. O aviso dela também poderia chegar depois da recuperação.
+**O que a correção não cobre:** uma falha que dure menos que o atraso de 1 min. O aviso dela também poderia chegar depois da recuperação.
 
 ## Como verificar
 
