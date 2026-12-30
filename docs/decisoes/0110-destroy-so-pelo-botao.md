@@ -39,7 +39,7 @@ O `iac-destroy.yml` fica só com o disparo manual, digitando `DESTROY`. Saem os 
 
 ## O que esta decisão não resolve
 
-- **Ninguém avisa que o ambiente ficou ligado.** Um lembrete no fim do dia, que só avisa e não derruba, fica como ideia
+- **Ninguém avisa que o ambiente ficou ligado.** A [0119](0119-aviso-diario-do-credito-da-aws-no-slack.md) passou a cobrir isso: o aviso do crédito diz, às 9h, 15h e 18h, se há cluster no ar, sem derrubar nada
 
 ## Onde aprofundar
 
