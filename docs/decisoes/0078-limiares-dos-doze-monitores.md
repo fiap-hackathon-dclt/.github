@@ -34,6 +34,9 @@ O golden signal diz o que olhar, e não que número usar. O SRE Workbook separa 
 | **T1** | Doações publicadas menos processadas | 1 | acima de 10 | acima de 20 |
 
 - **Todos olham os últimos 5 min** e esperam 1 min pelos dados (`evaluation_delay`)
+
+  > 30/12/2026 — os 60 s ficam. A ideia era baixar para 30 s e adiantar o alerta e o diagnóstico da IA. Medido em três rodadas, com o tráfego do k6: a métrica chega completa ao Datadog entre 38 e 48 s depois, e nada aparece antes de 35 s. Com 30 s, o alerta sairia no máximo uns 10 s antes, e o T1 poderia dar alarme falso: as doações publicadas às vezes aparecem antes das processadas, com diferença passageira de até 7, e o aviso é acima de 10. Com 50 s, a folga sobre o pior caso seria de 2 s.
+
 - **O mesmo limiar vale para os 4 serviços,** porque hoje todas as rotas são da classe rápida
 - **Uma rota pesada, se surgir, ganha monitor próprio e sai do L1.** Misturada, ela distorceria o p95 do serviço inteiro
 
