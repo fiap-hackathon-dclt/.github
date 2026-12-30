@@ -20,20 +20,20 @@ Na falha provocada de 30/12 ([0108](../decisoes/0108-falha-escondida-numa-funcio
 - **Na volta, o alerta desce um degrau de cada vez.** Às 10h07min23, o erro caiu de 10%, e o monitor passou de SEV1 para SEV2. Às 10h08min23, caiu de 5%, e o monitor se recuperou.
 - **O aviso de SEV2 abre incidente mesmo na descida.** A mensagem do monitor chama o webhook `pagerduty-sev2` em todo aviso, sem olhar se o erro está subindo ou descendo.
 - **O Datadog demora cerca de 1 min para entregar um aviso.** O workflow que acorda a IA escuta os mesmos avisos e começou 62, 61 e 63 s depois de cada um. O da descida começou às 10h08min26, 3 s **depois** da recuperação.
+- **Esse minuto não é o nosso `evaluation_delay`.** Refiz a conta da taxa de erro com os dados da época. Nos quatro avisos, o resultado só bate com a janela que termina 60 s antes da hora do aviso. Ou seja, os nossos 60 s já tinham passado quando o monitor avaliou.
+- **O evento do Datadog guarda quem cada aviso chamou.** O da descida, às 10h07min23, chamou o `pagerduty-sev2`, o workflow e o Slack. O da recuperação, às 10h08min23, chamou o `pagerduty-fecha` e o Slack.
 - **Para o PagerDuty, um código já fechado não reabre.** A [documentação](https://docs.pagerduty.com/developer/send-alert-event) diz que um novo pedido de abertura com o mesmo código cria outro incidente.
 
 ## Causa
 
-**O certo:** a descida para SEV2 chamou o PagerDuty quando o #17 já estava fechado. Sem um incidente aberto com aquele código, ele criou o #18.
+**Os avisos chegaram fora de ordem.** O "voltou" passou na frente do "caiu para SEV2", que era 1 min mais velho:
 
-**O que não dá para afirmar é quem fechou o #17.** Há duas explicações:
+1. A recuperação fechou o #17. Dos dois avisos, só ela chamou o `pagerduty-fecha`.
+2. A descida chegou depois, com um pedido de abertura. Sem um incidente aberto com aquele código, o PagerDuty criou o #18.
 
-- **Os avisos chegaram fora de ordem.** O "voltou" passou na frente do "caiu para SEV2", que era 1 min mais velho. Para isso, ele teria de sair em menos de 37 s, e os três avisos medidos levaram de 61 a 63 s.
-- **A própria descida fechou.** Ao sair do crítico, o Datadog teria acionado também quem escuta a recuperação. A documentação descreve isso para uma condição parecida, a `is_alert_recovery`, mas não para a `is_recovery`, que é a nossa.
+Para o PagerDuty marcar 10h08, a recuperação saiu em menos de 37 s. Os três avisos medidos, todos de abertura, levaram de 61 a 63 s.
 
-A solução serve para as duas, porque tira a descida do caminho.
-
-**O que não deu para ver:** a hora exata de cada entrega. O registro do PagerDuty mostra só os minutos, e os envios do webhook não aparecem na busca de eventos do Datadog. A ordem vem do registro do PagerDuty, e o atraso, do workflow.
+**O que não deu para ver:** por que a recuperação sai mais rápido, e a hora exata de cada entrega. O registro do PagerDuty mostra só os minutos. O atraso vem do workflow, que escuta os mesmos avisos.
 
 **O risco maior é o #18 não fechar sozinho.** Se a recuperação já tinha passado, não viria outra. De madrugada, o celular tocaria a cada 5 min, até 10 vezes, por um serviço que já voltou, e o incidente só fecharia sozinho em 4 h ([0094](../decisoes/0094-pagerduty-recebe-so-o-que-toca.md)).
 
