@@ -52,6 +52,21 @@ A [0032](0032-copiloto-de-troubleshooting-com-ia.md) preferia um fluxo fixo, com
 > - **O custo:** cada análise passa de 4 para até 8 pedidos ao GitHub, e gastou cerca de US$ 0,003 nos dois testes.
 >
 > Foram descartadas a opção de só pedir na instrução, que ela pode não seguir, e a de recusar o diagnóstico até ela abrir todos, que gastaria tempo no meio de um incidente.
+>
+> 30/12/2026 — **a janela dos PRs passou de 1 h para 7 dias, e o limite, de 3 para 5** ([microservices#38](https://github.com/fiap-hackathon-dclt/solidarytech-microservices/pull/38)). Foi decisão do usuário, porque acontece muito de uma mudança degradar aos poucos. Com 1 h, ela já teria saído da lista quando o alerta tocasse.
+>
+> A conta usou o histórico de 16 a 30/12, com um alerta simulado por hora, das 9h às 19h. Das mudanças feitas no `donation-service` nos 7 dias anteriores, a IA abriria:
+>
+> | Janela | Limite | Mudanças vistas |
+> |---|---|---|
+> | 1 h | 3 PRs | 2% |
+> | 24 h | 3 PRs | 17% |
+> | **7 dias** | **5 PRs** | **97%** |
+> | 7 dias | 8 PRs | 100% |
+>
+> - **Os PRs da última hora vêm primeiro,** e os mais antigos ocupam as vagas que sobram. O da versão que está no ar continua entrando.
+> - **As mudanças na AWS e no Terraform** continuam com 1 h.
+> - **O custo:** cada análise passa a gastar de 4 a 10 pedidos ao GitHub. Nos dois alertas de teste com a janela nova, levou 27 s e 49 s, e custou US$ 0,0041 e US$ 0,0066.
 
 **Os limites:**
 
@@ -89,6 +104,15 @@ A [0032](0032-copiloto-de-troubleshooting-com-ia.md) preferia um fluxo fixo, com
 > No alerta de teste das 14h, a IA consultou a sonda, respondeu "Parece alarme falso", e a mensagem saiu com 952 letras. No teste das 13h04, no formato antigo, foram 2.139. O Datadog não respondeu a uma das perguntas em 10 s, e a análise seguiu e avisou.
 >
 > 28/12/2026 — a pedido do usuário, **a recomendação vem em duas partes** ([microservices#31](https://github.com/fiap-hackathon-dclt/solidarytech-microservices/pull/31)): "Agora", o que fazer para a falha parar, como reverter um PR, e "Depois, com calma", o trecho a corrigir. Nenhuma saiu ainda, porque os dois testes foram com alerta falso. A prova é a falha provocada ([0108](0108-falha-escondida-numa-funcionalidade-com-flag.md)).
+>
+> 30/12/2026 — a pedido do usuário, **a mensagem só descreve o PR que é a causa ou pode ser** ([microservices#39](https://github.com/fiap-hackathon-dclt/solidarytech-microservices/pull/39)). Com a janela de 7 dias, ela listava até 6 PRs, quase todos "sem relação".
+>
+> - **Os que a IA descartou viram uma contagem,** em toda mensagem, e não só no alarme falso.
+> - **O que ninguém analisou sai com o link,** como "sem análise", no lugar do antigo "não analisado". Ele não pode passar por "sem relação".
+> - **O PR grande, que chegou cortado à IA,** é contado como "só em parte".
+> - **O parecer e o motivo de cada um** ficam na tabela, por 1 ano.
+>
+> No alerta de teste das 18h02, saiu: "a IA analisou 5 (1 só em parte) e não achou relação com o problema". Falta ver, numa falha real, a mensagem com um PR descrito.
 
 **As três regras da mensagem:** toda hipótese vem com evidência, ela pode dizer "não sei", e ela diz o que não conseguiu consultar.
 
