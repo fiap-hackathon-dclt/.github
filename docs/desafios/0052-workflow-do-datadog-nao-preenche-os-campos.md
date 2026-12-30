@@ -42,6 +42,8 @@ severidade = "$${ Trigger.severidade }"
 inicio     = "$${ new Date().toISOString() }"
 ```
 
+> 30/12/2026 — o `inicio` mudou e agora leva a hora do aviso ([PR #60](https://github.com/fiap-hackathon-dclt/solidarytech-iac/pull/60)). A regra de usar só `${ }` continua valendo.
+
 O `$` dobrado é do Terraform: sem ele, o Terraform tentaria preencher o campo por conta própria.
 
 ## Como verificar

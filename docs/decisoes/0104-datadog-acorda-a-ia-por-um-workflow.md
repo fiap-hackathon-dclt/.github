@@ -20,6 +20,9 @@ monitor SEV1 ou SEV2 ─→ workflow do Datadog ─→ role na AWS ─→ SNS �
 
 - **Um workflow do Datadog, com um passo, publica no nosso tópico.** Os seis monitores graves o chamam, só quando disparam
 - **A mensagem é a mesma do Grafana,** campo por campo
+
+  > 30/12/2026 — o campo `inicio` levava a hora em que o workflow publicava. Agora leva a hora do aviso que chamou a IA ([PR #60](https://github.com/fiap-hackathon-dclt/solidarytech-iac/pull/60)), provado num alerta de teste. Não é a hora em que o alerta abriu: quatro dos seis monitores têm antes um aviso leve, que não chama a IA e pode durar horas. O limite é um SEV2 que só vire SEV1 depois de mais de 1 h: o "1 hora antes" da análise cai dentro da falha.
+
 - **O Datadog entra na AWS por uma role, sem chave guardada nele.** Ela só publica neste tópico e só usa a chave que o cifra
 - **Tudo fica na stage `datadog`** ([0065](0065-stage-datadog-e-monitor-de-queda-total.md)): nasce e morre com os monitores
 

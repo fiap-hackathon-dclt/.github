@@ -112,6 +112,9 @@ Do chamado à volta, o tempo foi gasto assim:
 - **Um segundo incidente abriu depois da volta** ([desafio 0056](../desafios/0056-segundo-incidente-depois-da-volta.md))
 - **A IA demora a começar.** Dos 2 min 46 s entre o alerta e o diagnóstico, 34 s são dela. O Datadog leva 62 s para iniciar o workflow e 40 s para executá-lo, e o Job nasce 30 s depois
 - **O "desde" da mensagem está errado:** ela escreveu 9h57, a hora do workflow, e o alerta abriu às 9h55
+
+  > 30/12/2026 — corrigido no [PR #60](https://github.com/fiap-hackathon-dclt/solidarytech-iac/pull/60) ([0104](0104-datadog-acorda-a-ia-por-um-workflow.md)). Num alerta de teste das 15h13min49, a mensagem disse "desde 15h13".
+
 - **"No ar" apareceu só no #33,** e o #43 também estava
 - **Três dos seis Jobs acharam a fila vazia**
 
