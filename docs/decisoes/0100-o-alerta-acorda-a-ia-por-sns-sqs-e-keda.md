@@ -45,6 +45,8 @@ Datadog ─┘                              └─→ termina e desliga
 
   > 27/12/2026 — medido: 59 s até o KEDA criar o pod e mais 11 s até o Slack. Na consulta feita 29 s depois do envio, o KEDA ainda viu a fila vazia: a contagem do SQS é aproximada e [pode atrasar](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_GetQueueAttributes.html). Conte com cerca de 1 min, e não 30 s.
 
+  > 30/12/2026 — o KEDA passou a olhar a cada 5 s ([PR #52](https://github.com/fiap-hackathon-dclt/solidarytech-gitops/pull/52)). Na falha provocada do mesmo dia ([0108](0108-falha-escondida-numa-funcionalidade-com-flag.md)), essa espera tinha sido de cerca de 30 s. Medido depois da troca, com dois alertas de teste: o Job nasceu 2 s depois do primeiro e 13 s depois do segundo, publicado com a IA já analisando o primeiro. O segundo esperou porque a contagem do SQS só mostrou a mensagem em análise mais de 10 s depois da leitura.
+
 - **O Grafana ganha uma permissão na AWS,** só para publicar neste tópico
 - **O Datadog ganha uma integração com a AWS, que hoje não existe.** É uma permissão para uma conta de fora, limitada a publicar neste tópico
 - **A volta ao normal também pode chegar na fila.** O serviço precisa reconhecê-la e não analisar
@@ -61,6 +63,8 @@ Datadog ─┘                              └─→ termina e desliga
 - **Se o serviço é um ScaledJob ou um ScaledObject.** A 0020 escolheu o ScaledJob para o importador de relatórios, um caso parecido
 
   > 27/12/2026 — `ScaledJob`, um pod por mensagem ([PR #39](https://github.com/fiap-hackathon-dclt/solidarytech-gitops/pull/39)). O serviço trabalha e sai, e um `Deployment` o subiria de novo, sem parar. São até 8 pods juntos, um por alerta grave que existe hoje, e 8 min no máximo para cada um, menos que os 10 min em que a fila esconde a mensagem. O KEDA conta só a mensagem que ninguém pegou: no padrão, um pod que morresse no meio faria nascer pods inúteis até ela reaparecer.
+
+  > 30/12/2026 — a conta mudou ([PR #52](https://github.com/fiap-hackathon-dclt/solidarytech-gitops/pull/52)): mensagens na fila ou em análise, menos todos os Jobs de pé. Olhando a cada 5 s, a conta anterior criaria um Job inútil a cada olhada, enquanto a contagem do SQS estivesse atrasada. O preço é o que ela evitava: se o pod morrer no meio, nasce um Job vazio atrás do outro por até 10 min, cerca de 16 pela conta. Eles não chamam a OpenAI, não escrevem no Slack e não gastam tentativa da fila. Mesmo sem falha, algum Job vazio ainda aparece: foi 1 nos dois alertas de teste, contra 3 em três alertas na manhã do mesmo dia.
 
 - **Onde a fila é criada,** e para onde vai a mensagem que falhar várias vezes
 
