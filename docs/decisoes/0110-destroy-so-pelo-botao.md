@@ -41,6 +41,8 @@ O `iac-destroy.yml` fica só com o disparo manual, digitando `DESTROY`. Saem os 
 
 - **Ninguém avisa que o ambiente ficou ligado.** A [0119](0119-aviso-diario-do-credito-da-aws-no-slack.md) passou a cobrir isso: o aviso do crédito diz, às 9h, 15h e 18h, se há cluster no ar, sem derrubar nada
 
+  > 30/12/2026 — o aviso passa a sair só às 8h (nota na [0119](0119-aviso-diario-do-credito-da-aws-no-slack.md)). Um ambiente esquecido à noite só aparece na manhã seguinte. Desligar no fim do dia volta a depender só de quem está usando.
+
 ## Onde aprofundar
 
 O [desafio 0021](../desafios/0021-agendado-nunca-disparou-neste-repositorio.md) e a seção "Esteira" do [README do `solidarytech-iac`](https://github.com/fiap-hackathon-dclt/solidarytech-iac#esteira).

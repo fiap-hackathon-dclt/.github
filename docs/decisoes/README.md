@@ -167,7 +167,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0101](0101-openai-com-o-modelo-luna.md) | ~US$ 0,01 por análise, contra ~US$ 0,25 num modelo maior; o gasto é gravado a cada uma, com aviso aos US$ 4 dos US$ 5 | aceita, exceto na máscara |
 | [0110](0110-destroy-so-pelo-botao.md) | Sem destroy automático, um ambiente esquecido custa cerca de US$ 13 por dia (US$ 0,54 por hora, medido) até alguém derrubar | aceita |
 | [0111](0111-disco-e-senhas-do-defectdojo-fora-do-destroy.md) | Um disco de 10 GB guardado, ~US$ 0,80 por mês, contra ~US$ 14 de um RDS sempre ligado | superada por 0116 |
-| [0119](0119-aviso-diario-do-credito-da-aws-no-slack.md) | O saldo do crédito da AWS chega ao Slack às 9h, 15h e 18h, com o gasto por dia e o lembrete do Destroy; abaixo de US$ 20, chama o canal | aceita |
+| [0119](0119-aviso-diario-do-credito-da-aws-no-slack.md) | O saldo do crédito da AWS chega ao Slack às 8h (eram três avisos por dia até 30/12), com o gasto por dia e se há cluster no ar; abaixo de US$ 20, chama o canal | aceita |
 
 ### IaC
 
@@ -502,7 +502,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0116](0116-defectdojo-aposentado.md) | O DefectDojo sai da plataforma | 29/12 |
 | [0117](0117-dashboard-de-logs-dos-microsservicos.md) | Dashboard de logs dos microsserviços, no Grafana | 30/12 |
 | [0118](0118-dashboards-do-grafana-em-pastas-por-sistema.md) | Dashboards do Grafana em pastas, uma por sistema | 30/12 |
-| [0119](0119-aviso-diario-do-credito-da-aws-no-slack.md) | O saldo do crédito da AWS no Slack, três vezes por dia | 30/12 |
+| [0119](0119-aviso-diario-do-credito-da-aws-no-slack.md) | O saldo do crédito da AWS no Slack, três vezes por dia (uma, às 8h, pela nota de 30/12) | 30/12 |
 
 ---
 

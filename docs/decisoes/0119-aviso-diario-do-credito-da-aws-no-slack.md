@@ -2,6 +2,14 @@
 
 **Status:** aceita · **Domínio:** FinOps · IaC · **Data:** 30/12/2026 · **Fase:** 5 · **Validação:** validada em 30/12. Às 14h10, rodou à mão na AWS, e a mensagem chegou ao `#custo`. Às 15h, rodou sozinha, em 2,3 s e sem erro, e a mensagem chegou de novo. Falta ver o aviso com o ambiente destruído e o que chama o canal, abaixo de US$ 20
 
+> **30/12/2026 — o aviso passa a sair uma vez por dia, às 8h de Brasília** ([iac#61](https://github.com/fiap-hackathon-dclt/solidarytech-iac/pull/61)). A mudança espera o merge, e falta ver a primeira mensagem das 8h.
+>
+> **O que caiu:** os horários das 9h, 15h e 18h, por decisão do usuário. O dado de custo da AWS leva cerca de um dia para atualizar (a documentação promete [ao menos uma vez a cada 24 horas](https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html)), e três avisos no dia repetem o mesmo número. Em 30/12, as mensagens das 14h11, das 15h e das 18h trouxeram os mesmos valores. Às 18h11, com o ambiente ligado desde as 9h, a AWS ainda mostrava só US$ 0,06 de gasto no dia.
+>
+> **O que se perde:** o lembrete do fim do dia para rodar o Destroy, e o usuário aceitou ficar sem ele. Um ambiente esquecido às 18h só aparece às 8h do dia seguinte, depois de gastar cerca de US$ 7,50. Como a mensagem agora sai de manhã, a frase mudou de "Terminou por hoje?" para "Se ninguém está usando, rode o Destroy".
+>
+> **O que continua:** a Lambda, o canal, o conteúdo da mensagem e o limite de US$ 20. As consultas de gasto caem de cerca de US$ 0,90 para US$ 0,30 por mês, e o sinal de que algo quebrou passa a ser a mensagem das 8h não chegar.
+
 ## Contexto
 
 O crédito da AWS paga o ambiente, e o que passa dele vai para o cartão do usuário. Ele percebeu que o saldo não baixava na tela e quis uma forma de acompanhar.
