@@ -1,6 +1,20 @@
 # 0120 — Blue/green no `donation-service`, com o teste antes da troca
 
-**Status:** aceita · **Domínio:** GitOps · SRE · **Data:** 31/12/2026 · **Fase:** 5 · **Validação:** não validada. Em 31/12, o Argo Rollouts estava instalado e saudável ([gitops#54](https://github.com/fiap-hackathon-dclt/solidarytech-gitops/pull/54)), e a mudança no `donation-service` ainda esperava o merge. Falta ver no cluster um deploy inteiro, uma versão barrada e uma volta à versão antiga
+**Status:** aceita · **Domínio:** GitOps · SRE · **Data:** 31/12/2026 · **Fase:** 5 · **Validação:** parcial, em 31/12. O primeiro deploy inteiro passou pelos quatro passos sem perder nenhum pedido ([microservices#41](https://github.com/fiap-hackathon-dclt/solidarytech-microservices/pull/41)). Falta ver uma versão barrada e uma volta à versão antiga
+
+> **31/12/2026 — o primeiro deploy em blue/green** ([microservices#41](https://github.com/fiap-hackathon-dclt/solidarytech-microservices/pull/41)), que trocou a versão do Go:
+>
+> | Hora | O que aconteceu |
+> |---|---|
+> | 15h25min06 | A cópia de teste começa a subir |
+> | 15h26min34 | O k6 aprova: 601 pedidos, 119 deles doações, nenhum erro e p95 de 8,6 ms |
+> | 15h26min55 | Os 2 pods novos aparecem saudáveis no ALB, ainda com 0% dos usuários |
+> | 15h27min47 | A troca: 100% dos usuários na versão nova, 2 min 41 s depois do começo |
+> | 15h37min47 | Fim da espera. Os pods antigos são desligados 30 s depois |
+>
+> - **Nenhum pedido se perdeu.** Entre 15h20 e 15h49 passaram 8.917 pedidos pelo ALB, sem nenhum erro 5xx, e o tráfego sintético não registrou falha
+> - **O ALB testa, sim, os pods de um grupo com 0% do tráfego.** Era a dúvida da nota abaixo
+> - **O teste ficou fora do SLO.** Os 601 pedidos saíram com o nome `solidarytech-teste`, que as regras não contam
 
 > **31/12/2026 — entra uma pausa de 1 min antes da troca** ([gitops#55](https://github.com/fiap-hackathon-dclt/solidarytech-gitops/pull/55)). A revisão do código mostrou que o Argo Rollouts vira a chave sem esperar o ALB aprovar os pods novos, e até uns 20 pedidos por deploy poderiam falhar. O passo 2 passa a ser "sobe inteira e espera 1 min", e o tempo até a troca vai de cerca de 2 para cerca de 3 min, por estimativa. Falta provar que o ALB testa os pods de um grupo com 0% do tráfego. O resto da decisão continua valendo.
 
