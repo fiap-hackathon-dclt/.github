@@ -127,6 +127,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0114](0114-defectdojo-pelo-dominio.md) | O Ingress do DefectDojo entra no ALB compartilhado, com as mesmas anotações do Grafana | superada por 0116 |
 | [0115](0115-reescanear-o-que-esta-em-producao.md) | Um CronJob no chart do DefectDojo lê na `main` do gitops as tags em produção e entrega direto na API interna | superada por 0116 |
 | [0116](0116-defectdojo-aposentado.md) | A aplicação do DefectDojo, o importador e o CronJob saem do cluster; o KEDA fica, para o `aiops-service` | aceita |
+| [0120](0120-blue-green-com-teste-antes-da-troca.md) | O `donation-service` troca de versão pelo Argo Rollouts, com o peso do ALB; o chart base ganha o formato novo, desligado para os outros serviços | aceita |
 
 ### Documentação
 
@@ -375,6 +376,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0068](0068-pod-espera-o-alb-antes-de-encerrar.md) | Um deploy deixa de derrubar doações: o pod antigo atende por mais 15 s enquanto o ALB para de usá-lo | aceita |
 | [0097](0097-uma-sonda-de-health-por-microsservico.md) | As sondas de dentro e as de fora, juntas, separam a queda de um serviço, da entrada e do cluster | aceita |
 | [0108](0108-falha-escondida-numa-funcionalidade-com-flag.md) | Uma trava de doação repetida com quatro defeitos, desligada por padrão: o erro sobe sozinho e passa pelo SEV2 antes do SEV1 | aceita |
+| [0120](0120-blue-green-com-teste-antes-da-troca.md) | Uma versão nova do `donation-service` só recebe usuários depois de passar no k6, numa cópia que não conta no SLO; a antiga fica 10 min de pé | aceita |
 
 ---
 
@@ -503,6 +505,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0117](0117-dashboard-de-logs-dos-microsservicos.md) | Dashboard de logs dos microsserviços, no Grafana | 30/12 |
 | [0118](0118-dashboards-do-grafana-em-pastas-por-sistema.md) | Dashboards do Grafana em pastas, uma por sistema | 30/12 |
 | [0119](0119-aviso-diario-do-credito-da-aws-no-slack.md) | O saldo do crédito da AWS no Slack, três vezes por dia (uma, às 8h, pela nota de 30/12) | 30/12 |
+| [0120](0120-blue-green-com-teste-antes-da-troca.md) | Blue/green no `donation-service`, com o teste antes da troca | 31/12 |
 
 ---
 
