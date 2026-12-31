@@ -2,6 +2,8 @@
 
 **Status:** aceita · **Domínio:** GitOps · SRE · **Data:** 31/12/2026 · **Fase:** 5 · **Validação:** não validada. Em 31/12, o Argo Rollouts estava instalado e saudável ([gitops#54](https://github.com/fiap-hackathon-dclt/solidarytech-gitops/pull/54)), e a mudança no `donation-service` ainda esperava o merge. Falta ver no cluster um deploy inteiro, uma versão barrada e uma volta à versão antiga
 
+> **31/12/2026 — entra uma pausa de 1 min antes da troca** ([gitops#55](https://github.com/fiap-hackathon-dclt/solidarytech-gitops/pull/55)). A revisão do código mostrou que o Argo Rollouts vira a chave sem esperar o ALB aprovar os pods novos, e até uns 20 pedidos por deploy poderiam falhar. O passo 2 passa a ser "sobe inteira e espera 1 min", e o tempo até a troca vai de cerca de 2 para cerca de 3 min, por estimativa. Falta provar que o ALB testa os pods de um grupo com 0% do tráfego. O resto da decisão continua valendo.
+
 ## Contexto
 
 Hoje os quatro microsserviços trocam de versão aos poucos, um pod por vez. A versão nova recebe usuários assim que responde ao `/health`, que não testa o banco nem uma doação. Uma versão que sobe bem e falha ao doar só é descoberta pelos usuários.
