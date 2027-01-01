@@ -170,6 +170,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0110](0110-destroy-so-pelo-botao.md) | Sem destroy automático, um ambiente esquecido custa cerca de US$ 13 por dia (US$ 0,54 por hora, medido) até alguém derrubar | aceita |
 | [0111](0111-disco-e-senhas-do-defectdojo-fora-do-destroy.md) | Um disco de 10 GB guardado, ~US$ 0,80 por mês, contra ~US$ 14 de um RDS sempre ligado | superada por 0116 |
 | [0119](0119-aviso-diario-do-credito-da-aws-no-slack.md) | O saldo do crédito da AWS chega ao Slack às 8h (eram três avisos por dia até 30/12), com o gasto por dia e se há cluster no ar; abaixo de US$ 20, chama o canal | aceita |
+| [0122](0122-observabilidade-no-mesmo-cluster.md) | Um segundo cluster custaria pelo menos US$ 0,27 por hora, metade a mais do que o ambiente inteiro gasta | aceita |
 
 ### IaC
 
@@ -278,6 +279,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0109](0109-dashboard-de-incidente-no-datadog.md) | Uma tela para acompanhar um incidente no `donation-service`: quebrou, desde quando, onde, por quê e se espalhou; SLO e budget continuam no Grafana | aceita |
 | [0117](0117-dashboard-de-logs-dos-microsservicos.md) | Uma tela para os logs dos 4 microsserviços, com o motivo do erro à vista e um link para o trace; os logs do resto do cluster ficam de fora | aceita |
 | [0118](0118-dashboards-do-grafana-em-pastas-por-sistema.md) | Uma pasta por sistema no Grafana: a `SolidaryTech` com os nossos dashboards e alertas, e a `Cluster` com os do chart | aceita |
+| [0122](0122-observabilidade-no-mesmo-cluster.md) | Prometheus, Thanos, Loki e Grafana ficam no cluster da aplicação; quem percebe a queda dele é o Datadog, que está fora | aceita |
 
 ### Segurança
 
@@ -509,6 +511,7 @@ As tabelas são escritas à mão: a descrição de cada linha diz por que aquela
 | [0119](0119-aviso-diario-do-credito-da-aws-no-slack.md) | O saldo do crédito da AWS no Slack, três vezes por dia (uma, às 8h, pela nota de 30/12) | 30/12 |
 | [0120](0120-blue-green-com-teste-antes-da-troca.md) | Blue/green no `donation-service`, com o teste antes da troca | 31/12 |
 | [0121](0121-blue-green-sai-do-projeto.md) | O blue/green sai do projeto | 31/12 |
+| [0122](0122-observabilidade-no-mesmo-cluster.md) | A observabilidade fica no mesmo cluster da aplicação | 01/01 |
 
 ---
 
