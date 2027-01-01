@@ -1,6 +1,8 @@
 # 0120 — Blue/green no `donation-service`, com o teste antes da troca
 
-**Status:** aceita · **Domínio:** GitOps · SRE · **Data:** 31/12/2026 · **Fase:** 5 · **Validação:** parcial, em 31/12. O primeiro deploy inteiro passou pelos quatro passos sem perder nenhum pedido ([microservices#41](https://github.com/fiap-hackathon-dclt/solidarytech-microservices/pull/41)). Falta ver uma versão barrada e uma volta à versão antiga
+**Status:** superada por [0121](0121-blue-green-sai-do-projeto.md) · **Domínio:** GitOps · SRE · **Data:** 31/12/2026 · **Fase:** 5 · **Validação:** validada em 31/12, antes da retirada: a troca sem perder pedido, uma versão barrada no teste e uma volta sozinha à versão antiga. Os números estão na 0121
+
+> **31/12/2026, superada pela [0121](0121-blue-green-sai-do-projeto.md).** O blue/green saiu por ser difícil de acompanhar na tela, e não por falhar: barrou uma versão antes dos usuários e desfez outra sozinho. Continua valendo, para o lab, a comparação com o canary e o cuidado de não usar a estratégia `blueGreen` direto com o ALB.
 
 > **31/12/2026 — o primeiro deploy em blue/green** ([microservices#41](https://github.com/fiap-hackathon-dclt/solidarytech-microservices/pull/41)), que trocou a versão do Go:
 >
